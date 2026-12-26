@@ -1,0 +1,79 @@
+{
+  "lang": {
+    "other": "EN",
+    "switch": "Schimbă limba în engleză"
+  },
+  "menu": {
+    "label": "Meniu",
+    "about": "Despre",
+    "soundOn": "Pornește sunetul",
+    "soundOff": "Oprește sunetul",
+    "sub": "Prima aplicație de sfințit cu 99% busuioc",
+    "go": "Sfințește",
+    "what": "Ce e asta?!"
+  },
+  "rank": {
+    "canon": "Rang canonic",
+    "yours": "Rangul tău",
+    "promoted": "Ai fost ridicat în rang!",
+    "leftMenu_one": "Încă {{count}} drac până la următorul rang",
+    "leftMenu_few": "Încă {{count}} draci până la următorul rang",
+    "leftMenu_other": "Încă {{count}} de draci până la următorul rang",
+    "leftEnd_one": "Mai ai {{count}} drac până la următorul rang",
+    "leftEnd_few": "Mai ai {{count}} draci până la următorul rang",
+    "leftEnd_other": "Mai ai {{count}} de draci până la următorul rang",
+    "top": "Mai sus de atât nu se poate.",
+    "names": [
+      "Enoriaș", "Enoriaș cu lumânare", "Babă din strană", "Aprinzător de lumânări", "Clopotar musculos",
+      "Cântăreț bisericesc afon", "Paracliser somnoros", "Purtător de prapur", "Ipodiacon", "Diacon cu voce de tunet",
+      "Preot de țară", "Preot cu Logan", "Duhovnic de bloc", "Sfințitor de mașini", "Protopop",
+      "Iconom stavrofor", "Exorcist de weekend", "Ieromonah", "Egumen", "Arhimandrit",
+      "Starețul muntelui", "Episcop vicar", "Episcop", "Arhiepiscop", "Mitropolit",
+      "Patriarh în probă", "Patriarh", "Sfânt în devenire", "Mega-preot", "Super-preot"
+    ]
+  },
+  "play": {
+    "label": "Sfințire",
+    "stop": "Oprește",
+    "basil": "Mănunchi de busuioc",
+    "grace": "Har",
+    "count_one": "{{count}} drac alungat",
+    "count_few": "{{count}} draci alungați",
+    "count_other": "{{count}} de draci alungați",
+    "go": "Sfințește!",
+    "hint": {
+      "motion": "Scutură telefonul cu râvnă!",
+      "touch": "Atinge ecranul cât de repede poți!",
+      "touchHttp": "Atinge rapid! Scuturatul cere HTTPS.",
+      "desk": "Dă click sau apasă Space, repede!"
+    }
+  },
+  "end": {
+    "label": "Rezultat",
+    "home": "Meniu",
+    "demon": "Un drac care plânge",
+    "won_one": "Ai alungat {{count}} drac",
+    "won_few": "Ai alungat {{count}} draci",
+    "won_other": "Ai alungat {{count}} de draci",
+    "again": "Încă am draci",
+    "share": "Share!!!"
+  },
+  "share": {
+    "text_one": "Am alungat {{count}} drac cu Busuioc Automat 3000! Rangul meu: {{rank}} ({{r}}/{{of}}).",
+    "text_few": "Am alungat {{count}} draci cu Busuioc Automat 3000! Rangul meu: {{rank}} ({{r}}/{{of}}).",
+    "text_other": "Am alungat {{count}} de draci cu Busuioc Automat 3000! Rangul meu: {{rank}} ({{r}}/{{of}}).",
+    "copied": "Copiat! Lipește-l unde vrei."
+  },
+  "sheet": {
+    "whatTitle": "Ce e asta?!",
+    "what1": "<b>Busuioc Automat 3000</b> e prima aplicație de sfințit cu 99% busuioc și 100% har.",
+    "what2": "Ia telefonul ca pe un mănunchi de busuioc și scutură-l cu râvnă 30 de secunde. Fiecare stropitură umple bara de har. Când bara ajunge la 100%, un drac o ia la fugă.",
+    "what3": "Cu cât alungi mai mulți draci, cu atât urci în rang: 30 de trepte, de la $t(rank.names.0) la $t(rank.names.29).",
+    "what4": "Pe calculator: dă click sau apasă Space. Ține telefonul strâns, nu răspundem de ecrane sparte.",
+    "aboutTitle": "Despre",
+    "about1": "Busuioc Automat 3000, versiunea web.",
+    "about2": "Scuturatul folosește senzorul de mișcare al telefonului. Pe iPhone, aplicația îți cere voie prima dată când apeși Sfințește.",
+    "about3": "Sunetele sunt cele din aplicația Busuioc Automat 3000 pentru Android.",
+    "ok": "Am înțeles"
+  }
+}

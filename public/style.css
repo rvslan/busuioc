@@ -78,6 +78,8 @@ img { max-width: 100%; display: block; }
 .sq:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 0 var(--edge), 1px 1px 0 2px var(--line); }
 .snd .off-ico, .snd.muted .on-ico { display: none; }
 .snd.muted .off-ico { display: block; }
+/* RO/EN: hand-lettered like the big buttons, on the left of the menu bar */
+.lang { margin-right: auto; padding-top: 4px; font: 400 26px/1 'Patrick Hand', 'Comic Sans MS', cursive; letter-spacing: .04em; color: var(--line); }
 
 .hand {
   display: block;

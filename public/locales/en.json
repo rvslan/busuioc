@@ -1,0 +1,74 @@
+{
+  "lang": {
+    "other": "RO",
+    "switch": "Switch language to Romanian"
+  },
+  "menu": {
+    "label": "Menu",
+    "about": "About",
+    "soundOn": "Turn sound on",
+    "soundOff": "Turn sound off",
+    "sub": "The first consecration app with 99% basil",
+    "go": "Consecrate",
+    "what": "What is this?!"
+  },
+  "rank": {
+    "canon": "Canonical rank",
+    "yours": "Your rank",
+    "promoted": "You have been promoted!",
+    "leftMenu_one": "{{count}} more devil to the next rank",
+    "leftMenu_other": "{{count}} more devils to the next rank",
+    "leftEnd_one": "{{count}} more devil to the next rank",
+    "leftEnd_other": "{{count}} more devils to the next rank",
+    "top": "You can't go any higher than this.",
+    "names": [
+      "Parishioner", "Parishioner with a Candle", "Choir-Stall Granny", "Candle Lighter", "Muscular Bell Ringer",
+      "Tone-Deaf Cantor", "Sleepy Sexton", "Banner Bearer", "Subdeacon", "Thunder-Voiced Deacon",
+      "Village Priest", "Priest with a Dacia", "Apartment-Block Confessor", "Car Blesser", "Archpriest",
+      "Cross-Bearing Economos", "Weekend Exorcist", "Hieromonk", "Hegumen", "Archimandrite",
+      "Elder of the Mountain", "Auxiliary Bishop", "Bishop", "Archbishop", "Metropolitan",
+      "Patriarch on Probation", "Patriarch", "Saint in the Making", "Mega-Priest", "Super-Priest"
+    ]
+  },
+  "play": {
+    "label": "Consecration",
+    "stop": "Stop",
+    "basil": "A bunch of basil",
+    "grace": "Grace",
+    "count_one": "{{count}} devil cast out",
+    "count_other": "{{count}} devils cast out",
+    "go": "Consecrate!",
+    "hint": {
+      "motion": "Shake your phone vigorously!",
+      "touch": "Tap the screen as fast as you can!",
+      "touchHttp": "Tap fast! Shaking needs HTTPS.",
+      "desk": "Click or press Space, fast!"
+    }
+  },
+  "end": {
+    "label": "Result",
+    "home": "Menu",
+    "demon": "A crying devil",
+    "won_one": "You cast out {{count}} devil",
+    "won_other": "You cast out {{count}} devils",
+    "again": "Still got devils",
+    "share": "Share!!!"
+  },
+  "share": {
+    "text_one": "I cast out {{count}} devil with Busuioc Automat 3000! My rank: {{rank}} ({{r}}/{{of}}).",
+    "text_other": "I cast out {{count}} devils with Busuioc Automat 3000! My rank: {{rank}} ({{r}}/{{of}}).",
+    "copied": "Copied! Paste it wherever you like."
+  },
+  "sheet": {
+    "whatTitle": "What is this?!",
+    "what1": "<b>Busuioc Automat 3000</b> (Automatic Basil 3000) is the first consecration app with 99% basil and 100% grace.",
+    "what2": "Hold the phone like a bunch of basil and shake it vigorously for 30 seconds. Every sprinkle fills the grace bar. When the bar reaches 100%, a devil takes flight.",
+    "what3": "The more devils you cast out, the higher your rank: 30 steps, from $t(rank.names.0) to $t(rank.names.29).",
+    "what4": "On a computer: click or press Space. Hold the phone tight: we are not responsible for broken screens.",
+    "aboutTitle": "About",
+    "about1": "Busuioc Automat 3000, the web version.",
+    "about2": "Shaking uses the phone's motion sensor. On iPhone, the app asks for permission the first time you press Consecrate.",
+    "about3": "The sounds are the ones from the Busuioc Automat 3000 app for Android.",
+    "ok": "Got it"
+  }
+}

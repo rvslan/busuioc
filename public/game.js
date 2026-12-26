@@ -16,20 +16,13 @@
   const STEP = 650, GO = 500;  // countdown: ms per number, ms on "Sfințește!"
   const KEY = 'busuioc-3000-v1';
 
-  // 30 ranks. Known from the app: 1, 5, 6 and 30. The others are stand-ins: replace them with the app's list.
-  const RANKS = [
-    'Enoriaș', 'Enoriaș cu lumânare', 'Babă din strană', 'Aprinzător de lumânări', 'Clopotar musculos',
-    'Cântăreț bisericesc afon', 'Paracliser somnoros', 'Purtător de prapur', 'Ipodiacon', 'Diacon cu voce de tunet',
-    'Preot de țară', 'Preot cu Logan', 'Duhovnic de bloc', 'Sfințitor de mașini', 'Protopop',
-    'Iconom stavrofor', 'Exorcist de weekend', 'Ieromonah', 'Egumen', 'Arhimandrit',
-    'Starețul muntelui', 'Episcop vicar', 'Episcop', 'Arhiepiscop', 'Mitropolit',
-    'Patriarh în probă', 'Patriarh', 'Sfânt în devenire', 'Mega-preot', 'Super-preot',
-  ];
+  // 30 ranks; their names are rank.names in locales/*.json.
+  const RANKS = 30;
   // Demons needed to leave rank r (1-based): rank 5 needs 70, rank 6 needs 80, as in the app.
   const need = r => 10 * (r + 2);
 
   /* ---------- saved progress ---------- */
-  const save = { draci: 0, best: 0, games: 0, mute: false };
+  const save = { draci: 0, best: 0, games: 0, mute: false, lang: null };   // lang: null follows the browser
   function load(d) {
     try { Object.assign(save, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* storage unavailable */ }
     if (d && d.save) Object.assign(save, d.save);
@@ -38,10 +31,9 @@
 
   function rankOf(total) {
     let r = 1, left = total;
-    while (r < RANKS.length && left >= need(r)) { left -= need(r); r++; }
-    return { r, name: RANKS[r - 1], have: left, need: r < RANKS.length ? need(r) : 0 };
+    while (r < RANKS && left >= need(r)) { left -= need(r); r++; }
+    return { r, name: t('rank.names', { returnObjects: true })[r - 1], have: left, need: r < RANKS ? need(r) : 0 };
   }
-  const draci = n => (n === 1 ? '1 drac' : `${n} ${n >= 20 ? 'de ' : ''}draci`);
   const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) { /* ignore */ } };
 
   /* ---------- elements ---------- */
@@ -55,18 +47,30 @@
     for (const s of [el.menu, el.play, el.end]) s.classList.toggle('on', s === screen);
   }
 
+  /* ---------- language: Romanian or English (i18next, see i18n.js) ---------- */
+  const t = (key, opts) => i18next.t(key, opts);
+  // The browser picks the language on the first visit; the RO/EN button's choice is saved and wins.
+  function setLang(code) {
+    return i18next.changeLanguage(I18N.LANGS.includes(code) ? code : 'en').then(() => {
+      document.documentElement.lang = i18next.language;
+      I18N.localize();
+      paintMute();
+      menuCard();
+    });
+  }
+
   /* ---------- rank card ---------- */
-  function card(p, total, { label, up = false, prefix }) {
+  function card(p, total, { label, up = false, end = false }) {
     const k = rankOf(total);
     $(p + '-card').classList.toggle('up', up);
     $(p + '-label').textContent = label;
-    $(p + '-badge').textContent = `${k.r} / ${RANKS.length}`;
+    $(p + '-badge').textContent = `${k.r} / ${RANKS}`;
     $(p + '-name').textContent = k.name;
     $(p + '-bar').style.width = k.need ? (k.have / k.need * 100).toFixed(1) + '%' : '100%';
-    $(p + '-left').textContent = k.need ? `${prefix} ${draci(k.need - k.have)} până la următorul rang` : 'Mai sus de atât nu se poate.';
+    $(p + '-left').textContent = k.need ? t(end ? 'rank.leftEnd' : 'rank.leftMenu', { count: k.need - k.have }) : t('rank.top');
     $(p + '-frac').textContent = k.need ? `${k.have}/${k.need}` : '';
   }
-  const menuCard = () => card('m', save.draci, { label: 'Rang canonic', prefix: 'Încă' });
+  const menuCard = () => card('m', save.draci, { label: t('rank.canon') });
 
   /* ---------- game state ---------- */
   const G = { on: false, busy: false, token: 0, t0: 0, sec: -1, n: 0, har: 0, hits: [], zeal: 0, zs: 0, mode: 'tap' };
@@ -199,7 +203,7 @@
     el.pct.textContent = Math.floor(G.har) + '%';
   }
   function drawCount() {
-    el.count.textContent = G.n === 1 ? '1 drac alungat' : `${draci(G.n)} alungați`;
+    el.count.textContent = t('play.count', { count: G.n });
   }
   function flee() {
     const b = rel(el.basil), img = document.createElement('img');
@@ -260,9 +264,9 @@
     if (token !== G.token) return;
     const touch = matchMedia('(pointer: coarse)').matches;
     G.mode = motionOk ? 'motion' : 'tap';
-    const hintFor = mode => (mode === 'motion' ? 'Scutură telefonul cu râvnă!'
-      : touch ? (window.isSecureContext ? 'Atinge ecranul cât de repede poți!' : 'Atinge rapid! Scuturatul cere HTTPS.')
-      : 'Dă click sau apasă Space, repede!');
+    const hintFor = mode => t('play.hint.' + (mode === 'motion' ? 'motion'
+      : touch ? (window.isSecureContext ? 'touch' : 'touchHttp')
+      : 'desk'));
     el.c3hint.textContent = hintFor(G.mode);
     S.chantStart((3 * STEP + GO) / 1000, ROUND);   // the chant starts half a second after the tap, as in the app
     for (const n of ['3', '2', '1']) {
@@ -272,7 +276,7 @@
     }
     if (G.mode === 'motion' && !M.got) G.mode = 'tap';   // no sensor data arrived: fall back to taps
     el.c3hint.textContent = hintFor(G.mode);
-    showCount('Sfințește!', true);
+    showCount(t('play.go'), true);
     await sleep(GO);
     if (token !== G.token) return;
     el.count3.hidden = true;
@@ -306,8 +310,8 @@
     if (G.n > save.best) save.best = G.n;
     store();
     const up = rankOf(save.draci).r > before;
-    $('won').textContent = `Ai alungat ${draci(G.n)}`;
-    card('e', save.draci, up ? { label: 'Ai fost ridicat în rang!', up: true, prefix: 'Mai ai' } : { label: 'Rangul tău', prefix: 'Mai ai' });
+    $('won').textContent = t('end.won', { count: G.n });
+    card('e', save.draci, { label: t(up ? 'rank.promoted' : 'rank.yours'), up, end: true });
     setTimeout(() => { if (!G.on && !G.busy) { show(el.end); $('again').focus({ preventScroll: true }); } }, 600);
   }
 
@@ -321,18 +325,18 @@
   async function share() {
     const k = rankOf(save.draci);
     const url = location.href.split('#')[0];
-    const text = `Am alungat ${draci(G.n)} cu Busuioc Automat 3000! Rangul meu: ${k.name} (${k.r}/${RANKS.length}).`;
+    const text = t('share.text', { count: G.n, rank: k.name, r: k.r, of: RANKS });
     if (navigator.share) {
       try { await navigator.share({ title: 'Busuioc Automat 3000', text, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
     }
-    try { await navigator.clipboard.writeText(`${text} ${url}`); toast('Copiat! Lipește-l unde vrei.'); } catch (e) { toast(text); }
+    try { await navigator.clipboard.writeText(`${text} ${url}`); toast(t('share.copied')); } catch (e) { toast(text); }
   }
 
   /* ---------- sheets ---------- */
   let sheetFrom = null;
   function openSheet(kind, from) {
     sheetFrom = from;
-    $('sh-h').textContent = kind === 'what' ? 'Ce e asta?!' : 'Despre';
+    $('sh-h').textContent = t(kind === 'what' ? 'sheet.whatTitle' : 'sheet.aboutTitle');
     $('sh-what').hidden = kind !== 'what';
     $('sh-about').hidden = kind === 'what';
     el.sheet.hidden = false;
@@ -346,9 +350,10 @@
     const b = $('snd1');
     b.classList.toggle('muted', save.mute);
     b.setAttribute('aria-pressed', String(save.mute));
-    b.setAttribute('aria-label', save.mute ? 'Pornește sunetul' : 'Oprește sunetul');
+    if (i18next.isInitialized) b.setAttribute('aria-label', t(save.mute ? 'menu.soundOn' : 'menu.soundOff'));
   }
   $('snd1').addEventListener('click', () => { save.mute = !save.mute; store(); S.init(); paintMute(); });
+  $('lang').addEventListener('click', () => { save.lang = i18next.language === 'ro' ? 'en' : 'ro'; store(); setLang(save.lang); });
   // every button clicks, like the app (this runs after the button's own handler)
   document.addEventListener('click', e => { if (e.target.closest('button')) { S.init(); S.click(); } });
   $('info').addEventListener('click', e => openSheet('about', e.currentTarget));
@@ -376,7 +381,8 @@
   function start(d) {
     load(d);
     paintMute();
-    menuCard();
+    // setLang also fills in the rank card. Without the locale files the menu keeps its Romanian text.
+    I18N.ready.then(() => setLang(save.lang || I18N.detect()), err => console.error('Translations did not load:', err));
     const hot = window.claude && window.claude.hot;
     if (hot && hot.snapshot) hot.snapshot(() => ({ save }));
   }

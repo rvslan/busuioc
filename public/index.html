@@ -16,21 +16,22 @@
 <main id="app">
 
   <!-- menu -->
-  <section id="menu" class="screen warm on" aria-label="Meniu">
+  <section id="menu" class="screen warm on" aria-label="Meniu" data-i18n="[aria-label]menu.label">
     <div class="bar end">
+      <button id="lang" class="sq lang" type="button" aria-label="Schimbă limba în engleză" title="Schimbă limba în engleză" data-i18n="lang.other;[aria-label]lang.switch;[title]lang.switch">EN</button>
       <button id="snd1" class="sq snd" type="button" aria-label="Sunet">
         <svg class="on-ico" viewBox="0 0 24 24"><path d="M6 17v-6a6 6 0 0 1 12 0v6l1.5 2h-15z"/><path d="M10 21.5a2 2 0 0 0 4 0M12 3v2"/></svg>
         <svg class="off-ico" viewBox="0 0 24 24"><path d="M6 17v-6a6 6 0 0 1 12 0v6l1.5 2h-15z"/><path d="M10 21.5a2 2 0 0 0 4 0M12 3v2M3.5 3.5l17 17"/></svg>
       </button>
-      <button id="info" class="sq" type="button" aria-label="Despre">
+      <button id="info" class="sq" type="button" aria-label="Despre" data-i18n="[aria-label]menu.about">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.6v.2"/></svg>
       </button>
     </div>
     <div class="hero"><img class="logo" src="img/logo.webp" width="760" height="680" alt="Busuioc Automat 3000"></div>
-    <p class="sub">Prima aplicație de sfințit cu 99% busuioc</p>
+    <p class="sub" data-i18n="menu.sub">Prima aplicație de sfințit cu 99% busuioc</p>
     <div class="btns">
-      <button id="go" class="hand" type="button">Sfințește</button>
-      <button id="what" class="hand" type="button">Ce e asta?!</button>
+      <button id="go" class="hand" type="button" data-i18n="menu.go">Sfințește</button>
+      <button id="what" class="hand" type="button" data-i18n="menu.what">Ce e asta?!</button>
     </div>
     <div class="card" id="m-card">
       <div class="c-top"><span class="c-label" id="m-label">Rang canonic</span><span class="badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M9 14l-1.5 7L12 19l4.5 2L15 14"/></svg><b id="m-badge">1 / 30</b></span></div>
@@ -41,9 +42,9 @@
   </section>
 
   <!-- play -->
-  <section id="play" class="screen green" aria-label="Sfințire">
+  <section id="play" class="screen green" aria-label="Sfințire" data-i18n="[aria-label]play.label">
     <div class="bar">
-      <button id="quit" class="sq" type="button" aria-label="Oprește">
+      <button id="quit" class="sq" type="button" aria-label="Oprește" data-i18n="[aria-label]play.stop">
         <svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg>
       </button>
       <div class="ring" id="ring">
@@ -52,12 +53,12 @@
       </div>
     </div>
     <div class="stage">
-      <div class="basil-box"><img class="basil" id="basil" src="img/basil.webp" width="348" height="636" alt="Mănunchi de busuioc"></div>
+      <div class="basil-box"><img class="basil" id="basil" src="img/basil.webp" width="348" height="636" alt="Mănunchi de busuioc" data-i18n="[alt]play.basil"></div>
       <p class="count" id="count">0 draci alungați</p>
       <p class="hint" id="hint"></p>
     </div>
     <div class="har">
-      <div class="har-top"><span>Har</span><b id="pct">0%</b></div>
+      <div class="har-top"><span data-i18n="play.grace">Har</span><b id="pct">0%</b></div>
       <div class="har-bar"><i id="har"></i></div>
     </div>
     <canvas id="fx"></canvas>
@@ -65,13 +66,13 @@
   </section>
 
   <!-- results -->
-  <section id="end" class="screen warm" aria-label="Rezultat">
+  <section id="end" class="screen warm" aria-label="Rezultat" data-i18n="[aria-label]end.label">
     <div class="bar">
-      <button id="home" class="sq" type="button" aria-label="Meniu">
+      <button id="home" class="sq" type="button" aria-label="Meniu" data-i18n="[aria-label]end.home">
         <svg viewBox="0 0 24 24"><path d="M12 1.5v4M10.3 3.2h3.4M8.2 9.6L12 5.8l3.8 3.8M4.5 21.5v-8l7.5-5.2 7.5 5.2v8zM10 21.5v-3.8a2 2 0 0 1 4 0v3.8M3 21.5h18"/></svg>
       </button>
     </div>
-    <div class="hero"><img class="demon" src="img/demon-cry.webp" width="368" height="436" alt="Un drac care plânge"></div>
+    <div class="hero"><img class="demon" src="img/demon-cry.webp" width="368" height="436" alt="Un drac care plânge" data-i18n="[alt]end.demon"></div>
     <h2 class="won" id="won">Ai alungat 0 draci</h2>
     <div class="card" id="e-card">
       <div class="c-top"><span class="c-label" id="e-label">Rangul tău</span><span class="badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M9 14l-1.5 7L12 19l4.5 2L15 14"/></svg><b id="e-badge">1 / 30</b></span></div>
@@ -80,8 +81,8 @@
       <div class="c-foot"><span id="e-left"></span><b id="e-frac"></b></div>
     </div>
     <div class="btns">
-      <button id="again" class="hand" type="button">Încă am draci</button>
-      <button id="share" class="hand" type="button">Share!!!</button>
+      <button id="again" class="hand" type="button" data-i18n="end.again">Încă am draci</button>
+      <button id="share" class="hand" type="button" data-i18n="end.share">Share!!!</button>
     </div>
   </section>
 
@@ -90,17 +91,17 @@
     <div class="panel">
       <h2 id="sh-h">Ce e asta?!</h2>
       <div id="sh-what">
-        <p><b>Busuioc Automat 3000</b> e prima aplicație de sfințit cu 99% busuioc și 100% har.</p>
-        <p>Ia telefonul ca pe un mănunchi de busuioc și scutură-l cu râvnă 30 de secunde. Fiecare stropitură umple bara de har. Când bara ajunge la 100%, un drac o ia la fugă.</p>
-        <p>Cu cât alungi mai mulți draci, cu atât urci în rang: 30 de trepte, de la Enoriaș la Super-preot.</p>
-        <p class="fine">Pe calculator: dă click sau apasă Space. Ține telefonul strâns, nu răspundem de ecrane sparte.</p>
+        <p data-i18n="[html]sheet.what1"><b>Busuioc Automat 3000</b> e prima aplicație de sfințit cu 99% busuioc și 100% har.</p>
+        <p data-i18n="sheet.what2">Ia telefonul ca pe un mănunchi de busuioc și scutură-l cu râvnă 30 de secunde. Fiecare stropitură umple bara de har. Când bara ajunge la 100%, un drac o ia la fugă.</p>
+        <p data-i18n="sheet.what3">Cu cât alungi mai mulți draci, cu atât urci în rang: 30 de trepte, de la Enoriaș la Super-preot.</p>
+        <p class="fine" data-i18n="sheet.what4">Pe calculator: dă click sau apasă Space. Ține telefonul strâns, nu răspundem de ecrane sparte.</p>
       </div>
       <div id="sh-about">
-        <p>Busuioc Automat 3000, versiunea web.</p>
-        <p>Scuturatul folosește senzorul de mișcare al telefonului. Pe iPhone, aplicația îți cere voie prima dată când apeși Sfințește.</p>
-        <p class="fine">Sunetele sunt cele din aplicația Busuioc Automat 3000 pentru Android.</p>
+        <p data-i18n="sheet.about1">Busuioc Automat 3000, versiunea web.</p>
+        <p data-i18n="sheet.about2">Scuturatul folosește senzorul de mișcare al telefonului. Pe iPhone, aplicația îți cere voie prima dată când apeși Sfințește.</p>
+        <p class="fine" data-i18n="sheet.about3">Sunetele sunt cele din aplicația Busuioc Automat 3000 pentru Android.</p>
       </div>
-      <button id="sh-ok" class="hand small" type="button">Am înțeles</button>
+      <button id="sh-ok" class="hand small" type="button" data-i18n="sheet.ok">Am înțeles</button>
     </div>
   </div>
 
@@ -108,6 +109,8 @@
 </main>
 
 <script src="sound.js"></script>
+<script src="vendor/i18next.min.js"></script>
+<script src="i18n.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

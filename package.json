@@ -10,6 +10,10 @@
   "scripts": {
     "dev": "node server.js",
     "dev:https": "node server.js --https",
-    "check": "node --check server.js && node --check public/sound.js && node --check public/game.js"
+    "check": "node --check server.js && node --check public/sound.js && node --check public/i18n.js && node --check public/game.js && node -e \"for (const l of ['ro', 'en']) JSON.parse(require('fs').readFileSync('public/locales/' + l + '.json', 'utf8'))\"",
+    "vendor": "cp node_modules/i18next/dist/umd/i18next.min.js public/vendor/ && cp node_modules/i18next/LICENSE public/vendor/i18next.LICENSE.txt"
+  },
+  "devDependencies": {
+    "i18next": "^27.2.17"
   }
 }

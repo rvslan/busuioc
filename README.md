@@ -31,12 +31,13 @@ Scutură cu credință și alungă toate grijile!
 
 ## Run it
 
-It's a Node.js project with no dependencies, so there's nothing to install. You need Node 18 or newer.
+You need Node 18 or newer. There's nothing to install to run it: the one library, i18next, is already copied into `public/vendor/`.
 
 ```sh
 npm run dev         # http://localhost:3000, tap mode on phones
 npm run dev:https   # https on port 3443, so phones allow the motion sensor
-npm run check       # syntax-check all scripts
+npm run check       # syntax-check all scripts and the locale files
+npm run vendor      # after npm install or an i18next update: copy its browser build to public/vendor/
 ```
 
 The server prints the address to open on your phone (same Wi-Fi). **Phones only give motion-sensor data to HTTPS pages.** That's why `dev:https` makes a self-signed certificate in `.certs/`. Your phone will warn that the certificate isn't trusted. For this local test that's expected: open the advanced options and continue to the page. On iPhone, the game asks for motion access when you tap **Sfințește**.
@@ -54,9 +55,25 @@ Either:
 
 ## Screens
 
-- **Menu:** logo, Sfințește, Ce e asta?!, the rank card (*Rang canonic*), sound toggle (bell) and an about panel (i).
+- **Menu:** logo, Sfințește, Ce e asta?!, the rank card (*Rang canonic*), the language button (RO/EN), sound toggle (bell) and an about panel (i).
 - **Play:** basil in the middle, a 30-second timer ring, a demon counter and the HAR bar. Each banished demon flies off the screen.
 - **Results:** the crying demon, "Ai alungat N draci", and the rank card. When you go up a rank the card turns green ("Ai fost ridicat în rang!"). Below are the Încă am draci and Share!!! buttons. Share uses the phone's share sheet, or copies the text where that isn't available.
+
+## Languages
+
+The game speaks Romanian and English.
+
+- **First visit:** the browser's language decides. Romanian (`ro`, `mo`) gets Romanian, anything else gets English. A browser that lists Romanian anywhere before English counts as Romanian.
+- **The RO/EN button** on the menu switches language. The button shows the language it switches to. The choice is saved on the device with the progress, and from then on it wins over the browser.
+
+The texts are in `public/locales/ro.json` and `public/locales/en.json`, loaded with [i18next](https://www.i18next.com/).
+
+- **Plurals** use i18next's endings. English has `_one` and `_other`. Romanian has `_one` (1 drac), `_few` (0, 2–19, 101–119: 2 draci) and `_other` (20 and up: 20 de draci).
+- **In `index.html`,** `data-i18n="key"` sets an element's text, `"[aria-label]key"` an attribute and `"[html]key"` its markup. Join several with `;`.
+- **`index.html` keeps the Romanian text,** so the page reads right before the files load and for search engines. Opened straight from disk, the files can't load: the menu stays Romanian and the texts during a round are blank. Use `npm run dev`.
+- **The English rank names** are translations of the Romanian stand-ins. Replace both lists with the app's ranks.
+
+To add a language, add `public/locales/xx.json` with the same keys, add `'xx'` to `LANGS` in `public/i18n.js`, and decide how the RO/EN button should cycle.
 
 ## Files
 
@@ -64,12 +81,15 @@ Either:
 |---|---|
 | `public/index.html` | The screens |
 | `public/style.css` | Layout and look |
-| `public/game.js` | Game logic: shake detection, har, demons, ranks, sharing, saving progress |
+| `public/game.js` | Game logic: shake detection, har, demons, ranks, sharing, saving progress, language choice |
+| `public/i18n.js` | Loads the locale files into i18next, picks the browser's language, fills in `data-i18n` texts |
+| `public/locales/` | `ro.json` and `en.json`: every text in the game |
+| `public/vendor/` | `i18next.min.js`, i18next's browser build, and its MIT license; copied by `npm run vendor` |
 | `public/sound.js` | Sound: plays the app's recordings, with a synthesized chant as a fallback |
 | `public/img/` | `logo.webp`, `demon-cry.webp`, `basil.webp` |
 | `public/sounds/` | The app's chant loop, jingle and click (see Sound) |
 | `server.js` | Local server (HTTP or HTTPS) for testing on a computer or phone |
-| `package.json` | npm scripts; no dependencies |
+| `package.json` | npm scripts; i18next as a dev dependency, only to refresh `public/vendor/` |
 | `vercel.json` | Vercel settings: serve `public/`, no build |
 
 **The images are stand-ins.** They were cut out of the Play Store screenshots, with the background removed. For sharper art, replace them with the original PNG or WebP files from the Android project, keeping the same file names. The page needs no other change.
