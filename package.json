@@ -1,0 +1,15 @@
+{
+  "name": "busuioc-automat-3000",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Busuioc Automat 3000 for the web: shake your phone like a bunch of basil and drive out the demons.",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "node server.js",
+    "dev:https": "node server.js --https",
+    "check": "node --check server.js && node --check public/sound.js && node --check public/game.js"
+  }
+}
