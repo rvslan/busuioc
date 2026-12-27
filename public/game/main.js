@@ -4,12 +4,14 @@
 // imps.js and boss.js (the devils on it), sprites.js (their drawings), loading.js (the menu's stuck
 // loading bar), egg.js (the logo's easter egg), days.js (holy days on the menu), lurk.js (the devil who
 // peeks in when the menu is left alone), poke.js (poking the crying devil on the results), pwa.js
-// (installing as an app, the offline copy). sound.js and i18n.js load first.
+// (installing as an app, the offline copy), dare.js (a friend's score to beat, from a shared link).
+// sound.js and i18n.js load first.
 import { RANKS } from './config.js';
 import { $, el, show, t, save, load, store, G, rankOf, menuCard } from './core.js';
 import { begin, pause, resume, quit, sprinkle } from './round.js';
 import { paintLoad } from './loading.js';
 import { paintDay } from './days.js';
+import { DARE, takeDare, paintDare } from './dare.js';
 import { install, paint as paintPwa } from './pwa.js';
 import './egg.js';
 import './lurk.js';
@@ -28,6 +30,7 @@ function setLang(code) {
     if (desc) desc.content = t('seo.description');
     I18N.localize();
     paintDay();
+    paintDare();
     paintLangs();
     paintMute();
     menuCard();
@@ -73,19 +76,20 @@ function toast(text) {
   clearTimeout(toastT);
   toastT = setTimeout(() => el.toast.classList.remove('on'), 2200);
 }
-// Shared links carry the sharer's language (?lang=ro), so friends get the game in it.
-const shareUrl = () => `${location.origin}${location.pathname}?lang=${i18next.language}`;
-async function shareOut(text, copied) {
-  const url = shareUrl();
+// Shared links carry the sharer's language (?lang=ro), so friends get the game in it, and from the
+// results the round's score (&draci=12): a challenge for whoever opens it (dare.js).
+const shareUrl = n => `${location.origin}${location.pathname}?lang=${i18next.language}${n > 0 ? `&${DARE}=${n}` : ''}`;
+async function shareOut(text, copied, n = 0) {
+  const url = shareUrl(n);
   if (navigator.share) {
     try { await navigator.share({ title: 'Busuioc Automat 3000', text, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
   }
   try { await navigator.clipboard.writeText(`${text} ${url}`); toast(copied); } catch (e) { toast(`${text} ${url}`); }
 }
-// results: your score and rank
+// results: your score and rank, and the score in the link
 function share() {
   const k = rankOf(save.draci);
-  shareOut(t('share.text', { count: G.n, rank: k.name, r: k.r, of: RANKS }), t('share.copied'));
+  shareOut(t('share.text', { count: G.n, rank: k.name, r: k.r, of: RANKS }), t('share.copied'), G.n);
 }
 // menu: an invitation to the game
 const shareGame = () => shareOut(t('share.invite'), t('share.linkCopied'));
@@ -156,6 +160,7 @@ if (document.readyState === 'complete') warm(); else addEventListener('load', wa
 
 function start(d) {
   load(d);
+  takeDare();
   paintMute();
   paintPwa();
   // setLang also fills in the rank card. Without the locale files the menu keeps its Romanian text.

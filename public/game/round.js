@@ -7,6 +7,7 @@ import {
 import { $, el, show, t, buzz, save, store, G, drawHar, drawCount, rankOf, card, menuCard } from './core.js';
 import { layout, hasParts, wipe, resetFx, drawParts, spray, burst, flee, calm } from './fx.js';
 import { strikeImps, stepImps, drawImps, killAllImps, impsLeft, impsDying, clearImps } from './imps.js';
+import { dareLine } from './dare.js';
 import { bossRound, startBoss, strikeBoss, stepBoss, drawBoss, bossLeaves, resetBoss, bossFighting, bossBusy, bossMoving, bossBeaten } from './boss.js';
 
 /* ---------- motion sensor ---------- */
@@ -365,9 +366,11 @@ function end() {
   const res = G.boss ? t(bossBeaten() ? 'boss.won' : 'boss.lost', { bonus: BOSS_BONUS }) : bossRound() ? t('boss.next') : '';
   el.bossRes.textContent = res;
   el.bossRes.hidden = !res;
-  // otherwise, a joke about the score
-  el.verdict.textContent = res ? '' : verdict(G.n);
-  el.verdict.hidden = !!res;
+  // a friend's score to beat (dare.js), even beside the boss's news; otherwise a joke about the score
+  const dare = dareLine(G.n);
+  el.verdict.textContent = dare || (res ? '' : verdict(G.n));
+  el.verdict.hidden = !dare && !!res;
+  el.verdict.classList.toggle('dare', !!dare);
   card('e', save.draci, { label: t(up ? 'rank.promoted' : 'rank.yours'), up, end: true });
   stamp(old > 0 && G.n > old ? old : null);
   setTimeout(() => {

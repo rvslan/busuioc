@@ -142,7 +142,7 @@ img { max-width: 100%; display: block; }
 .hero { flex: 1 1 auto; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
 .logo { width: min(100%, 380px); max-height: 100%; object-fit: contain; -webkit-touch-callout: none; }
 .sub { color: #b9b5c2; font-size: 16px; text-align: center; margin: 2px 0 12px; }
-.sub.day { color: var(--gold-hi); font-weight: 700; }   /* a holy day's joke (days.js) */
+.sub.day, .sub.dare { color: var(--gold-hi); font-weight: 700; text-wrap: balance; }   /* a holy day's joke (days.js), a friend's challenge (dare.js) */
 /* the loading bar that never finishes (loading.js sets --p, the progress in %) */
 .load {
   --p: 0;
@@ -257,6 +257,7 @@ img { max-width: 100%; display: block; }
 .boss-res[hidden], .verdict[hidden] { display: none; }
 /* the joke about the score: smaller, and it comes in just after the screen */
 .verdict { font-size: 15px; font-weight: 700; color: var(--cream); animation: up .4s ease-out .35s both; }
+.verdict.dare { color: var(--gold-hi); }   /* where you stand against a friend's score (dare.js) */
 /* a dying imp's last word: a little speech bubble that pops up and floats away */
 .cry {
   position: absolute; z-index: 4; margin: 0; padding: 4px 9px 3px;

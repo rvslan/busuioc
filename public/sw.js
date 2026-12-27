@@ -6,11 +6,12 @@
 // for its own alphabet, and the rest would add 1.3 MB to every copy.
 
 /* files: written by scripts/build-pages.js (npm run pages) */
-const VERSION = '5db889c5e50b';
+const VERSION = 'ac0d0048dd77';
 const FILES = [
   '/game/boss.js',
   '/game/config.js',
   '/game/core.js',
+  '/game/dare.js',
   '/game/days.js',
   '/game/egg.js',
   '/game/fx.js',

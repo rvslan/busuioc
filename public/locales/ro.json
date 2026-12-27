@@ -226,12 +226,21 @@
     "flee": "Gata, m-am cărat!"
   },
   "share": {
-    "text_one": "Am alungat {{count}} drac cu Busuioc Automat 3000! Rangul meu: {{rank}} ({{r}}/{{of}}).",
-    "text_few": "Am alungat {{count}} draci cu Busuioc Automat 3000! Rangul meu: {{rank}} ({{r}}/{{of}}).",
-    "text_other": "Am alungat {{count}} de draci cu Busuioc Automat 3000! Rangul meu: {{rank}} ({{r}}/{{of}}).",
+    "text_one": "Am alungat {{count}} drac cu Busuioc Automat 3000! Rangul meu: {{rank}} ({{r}}/{{of}}). Poți mai mult?",
+    "text_few": "Am alungat {{count}} draci cu Busuioc Automat 3000! Rangul meu: {{rank}} ({{r}}/{{of}}). Poți mai mult?",
+    "text_other": "Am alungat {{count}} de draci cu Busuioc Automat 3000! Rangul meu: {{rank}} ({{r}}/{{of}}). Poți mai mult?",
     "copied": "Copiat! Lipește-l unde vrei.",
     "invite": "Alungă dracii cu Busuioc Automat 3000, prima aplicație de sfințit cu 99% busuioc!",
     "linkCopied": "Link copiat! Trimite-l cuiva care are draci."
+  },
+  "dare": {
+    "menu_one": "Un prieten a alungat {{count}} drac. Tu câți alungi?",
+    "menu_few": "Un prieten a alungat {{count}} draci. Tu câți alungi?",
+    "menu_other": "Un prieten a alungat {{count}} de draci. Tu câți alungi?",
+    "won": "Ai bătut recordul prietenului ({{friend}})! Trimite-i-l pe al tău.",
+    "left_one": "Prietenul tău: {{friend}}. Mai ai {{count}} drac până îl întreci.",
+    "left_few": "Prietenul tău: {{friend}}. Mai ai {{count}} draci până îl întreci.",
+    "left_other": "Prietenul tău: {{friend}}. Mai ai {{count}} de draci până îl întreci."
   },
   "sheet": {
     "whatTitle": "Ce e asta?!",

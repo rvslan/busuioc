@@ -221,11 +221,18 @@
     "flee": "That's it, I'm out of here!"
   },
   "share": {
-    "text_one": "I cast out {{count}} devil with Busuioc Automat 3000! My rank: {{rank}} ({{r}}/{{of}}).",
-    "text_other": "I cast out {{count}} devils with Busuioc Automat 3000! My rank: {{rank}} ({{r}}/{{of}}).",
+    "text_one": "I cast out {{count}} devil with Busuioc Automat 3000! My rank: {{rank}} ({{r}}/{{of}}). Can you beat that?",
+    "text_other": "I cast out {{count}} devils with Busuioc Automat 3000! My rank: {{rank}} ({{r}}/{{of}}). Can you beat that?",
     "copied": "Copied! Paste it wherever you like.",
     "invite": "Cast out devils with Busuioc Automat 3000, the first consecration app with 99% basil!",
     "linkCopied": "Link copied! Send it to someone who has devils."
+  },
+  "dare": {
+    "menu_one": "A friend cast out {{count}} devil. How many can you?",
+    "menu_other": "A friend cast out {{count}} devils. How many can you?",
+    "won": "You beat your friend's {{friend}}! Send them yours.",
+    "left_one": "{{count}} more devil to beat your friend's {{friend}}.",
+    "left_other": "{{count}} more devils to beat your friend's {{friend}}."
   },
   "sheet": {
     "whatTitle": "What is this?!",
