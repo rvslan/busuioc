@@ -19,6 +19,13 @@ const I18N = (() => {
     return 'en';
   }
 
+  // ?lang=ro or ?lang=en in the address (any case, ro-RO works too); anything else is ignored
+  function fromUrl() {
+    const q = new URLSearchParams(location.search).get('lang');
+    const base = q && q.toLowerCase().split('-')[0];
+    return LANGS.includes(base) ? base : null;
+  }
+
   const load = code => fetch(`locales/${code}.json`).then(r => {
     if (!r.ok) throw new Error(`locales/${code}.json: HTTP ${r.status}`);
     return r.json();
@@ -45,5 +52,5 @@ const I18N = (() => {
     }
   }
 
-  return { LANGS, detect, ready, localize };
+  return { LANGS, detect, fromUrl, ready, localize };
 })();

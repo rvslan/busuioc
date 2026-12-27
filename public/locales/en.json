@@ -10,7 +10,8 @@
     "soundOff": "Turn sound off",
     "sub": "The first consecration app with 99% basil",
     "go": "Consecrate",
-    "what": "What is this?!"
+    "what": "What is this?!",
+    "share": "Share the game"
   },
   "rank": {
     "canon": "Canonical rank",
@@ -108,7 +109,9 @@
   "share": {
     "text_one": "I cast out {{count}} devil with Busuioc Automat 3000! My rank: {{rank}} ({{r}}/{{of}}).",
     "text_other": "I cast out {{count}} devils with Busuioc Automat 3000! My rank: {{rank}} ({{r}}/{{of}}).",
-    "copied": "Copied! Paste it wherever you like."
+    "copied": "Copied! Paste it wherever you like.",
+    "invite": "Cast out devils with Busuioc Automat 3000, the first consecration app with 99% basil!",
+    "linkCopied": "Link copied! Send it to someone who has devils."
   },
   "sheet": {
     "whatTitle": "What is this?!",

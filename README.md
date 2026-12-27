@@ -55,7 +55,7 @@ Either:
 
 ## Screens
 
-- **Menu:** logo, Sfințește, Ce e asta?!, the rank card (*Rang canonic*), the language button (RO/EN), sound toggle (bell) and an about panel (i).
+- **Menu:** logo, Sfințește, Ce e asta?!, the rank card (*Rang canonic*), the language button (RO/EN), a share button that sends a link to the game, sound toggle (bell) and an about panel (i).
 - **Play:** basil in the middle, a 30-second timer ring, a demon counter and the HAR bar. Each banished demon flies off the screen. In the last 5 seconds the timer turns red and the HAR bar pulses red.
 - **Pause:** the button at the top left (or P, or Esc on a computer) pauses the round. Switching to another app or tab pauses it too. The timer stops, the chant fades out, and the pause screen shows a random joke (`pause.jokes` in the locale files), the seconds left and the devils so far. *Continuă* picks up where you left off; *Las dracii în pace* gives up and goes back to the menu without counting the round. The button is off during the 3-2-1 countdown.
 - **Idle taunt:** 3 seconds without a shake or tap and a devil peeks in from the right with a speech bubble (`play.taunts` in the locale files). He tries another line every 4.5 seconds and ducks away at your next shake.
@@ -67,7 +67,9 @@ Either:
 The game speaks Romanian and English.
 
 - **First visit:** the browser's language decides. Romanian (`ro`, `mo`) gets Romanian, anything else gets English. A browser that lists Romanian anywhere before English counts as Romanian.
-- **The RO/EN button** on the menu switches language. The button shows the language it switches to. The choice is saved on the device with the progress, and from then on it wins over the browser.
+- **The RO/EN button** on the menu switches language. The button shows the language it switches to. The choice is saved on the device with the progress, and from then on it wins over the browser. It also puts the language in the address, so a copied address opens in it.
+- **A link with `?lang=ro` or `?lang=en`** opens the game in that language for that visit, ahead of the saved choice and the browser (`RO` and `ro-RO` work too; other values are ignored). It doesn't change the saved choice.
+- **Both share buttons** (the menu's and Share!!! on the results) send a link with the sharer's language, like `https://busuioc-automat-3000.vercel.app/?lang=ro`, so friends get the game the way you play it.
 
 The texts are in `public/locales/ro.json` and `public/locales/en.json`, loaded with [i18next](https://www.i18next.com/).
 

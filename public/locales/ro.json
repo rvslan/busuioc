@@ -10,7 +10,8 @@
     "soundOff": "Oprește sunetul",
     "sub": "Prima aplicație de sfințit cu 99% busuioc",
     "go": "Sfințește",
-    "what": "Ce e asta?!"
+    "what": "Ce e asta?!",
+    "share": "Trimite jocul"
   },
   "rank": {
     "canon": "Rang canonic",
@@ -114,7 +115,9 @@
     "text_one": "Am alungat {{count}} drac cu Busuioc Automat 3000! Rangul meu: {{rank}} ({{r}}/{{of}}).",
     "text_few": "Am alungat {{count}} draci cu Busuioc Automat 3000! Rangul meu: {{rank}} ({{r}}/{{of}}).",
     "text_other": "Am alungat {{count}} de draci cu Busuioc Automat 3000! Rangul meu: {{rank}} ({{r}}/{{of}}).",
-    "copied": "Copiat! Lipește-l unde vrei."
+    "copied": "Copiat! Lipește-l unde vrei.",
+    "invite": "Alungă dracii cu Busuioc Automat 3000, prima aplicație de sfințit cu 99% busuioc!",
+    "linkCopied": "Link copiat! Trimite-l cuiva care are draci."
   },
   "sheet": {
     "whatTitle": "Ce e asta?!",

@@ -430,15 +430,22 @@
     clearTimeout(toastT);
     toastT = setTimeout(() => el.toast.classList.remove('on'), 2200);
   }
-  async function share() {
-    const k = rankOf(save.draci);
-    const url = location.href.split('#')[0];
-    const text = t('share.text', { count: G.n, rank: k.name, r: k.r, of: RANKS });
+  // Shared links carry the sharer's language (?lang=ro), so friends get the game in it.
+  const shareUrl = () => `${location.origin}${location.pathname}?lang=${i18next.language}`;
+  async function shareOut(text, copied) {
+    const url = shareUrl();
     if (navigator.share) {
       try { await navigator.share({ title: 'Busuioc Automat 3000', text, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
     }
-    try { await navigator.clipboard.writeText(`${text} ${url}`); toast(t('share.copied')); } catch (e) { toast(text); }
+    try { await navigator.clipboard.writeText(`${text} ${url}`); toast(copied); } catch (e) { toast(`${text} ${url}`); }
   }
+  // results: your score and rank
+  function share() {
+    const k = rankOf(save.draci);
+    shareOut(t('share.text', { count: G.n, rank: k.name, r: k.r, of: RANKS }), t('share.copied'));
+  }
+  // menu: an invitation to the game
+  const shareGame = () => shareOut(t('share.invite'), t('share.linkCopied'));
 
   /* ---------- sheets ---------- */
   let sheetFrom = null;
@@ -461,7 +468,13 @@
     if (i18next.isInitialized) b.setAttribute('aria-label', t(save.mute ? 'menu.soundOn' : 'menu.soundOff'));
   }
   $('snd1').addEventListener('click', () => { save.mute = !save.mute; store(); S.init(); paintMute(); });
-  $('lang').addEventListener('click', () => { save.lang = i18next.language === 'ro' ? 'en' : 'ro'; store(); setLang(save.lang); });
+  $('lang').addEventListener('click', () => {
+    save.lang = i18next.language === 'ro' ? 'en' : 'ro';
+    store();
+    setLang(save.lang);
+    // keep the address in step, so a copied address opens in this language too
+    try { const u = new URL(location.href); u.searchParams.set('lang', save.lang); history.replaceState(history.state, '', u); } catch (e) { /* ignore */ }
+  });
   // every button clicks, like the app (this runs after the button's own handler)
   document.addEventListener('click', e => { if (e.target.closest('button')) { S.init(); S.click(); } });
   $('info').addEventListener('click', e => openSheet('about', e.currentTarget));
@@ -476,6 +489,7 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
   $('home').addEventListener('click', () => { show(el.menu); menuCard(); });
   $('share').addEventListener('click', share);
+  $('share-game').addEventListener('click', shareGame);
   el.play.addEventListener('pointerdown', e => {
     if (!G.on || e.target.closest('button')) return;
     e.preventDefault();
@@ -497,7 +511,8 @@
     load(d);
     paintMute();
     // setLang also fills in the rank card. Without the locale files the menu keeps its Romanian text.
-    I18N.ready.then(() => setLang(save.lang || I18N.detect()), err => console.error('Translations did not load:', err));
+    // ?lang=ro or ?lang=en in the address wins for this visit; then the saved choice, then the browser
+    I18N.ready.then(() => setLang(I18N.fromUrl() || save.lang || I18N.detect()), err => console.error('Translations did not load:', err));
     const hot = window.claude && window.claude.hot;
     if (hot && hot.snapshot) hot.snapshot(() => ({ save }));
   }
