@@ -20,6 +20,10 @@ export const MIRACLE_CHANCE = .4;   // share of rounds with a golden-leaf miracl
 export const MIRACLE_LEN = 3000;    // ms of double grace
 export const FORCE_MIRACLE = /[?&]miracle\b/.test(location.search);   // add ?miracle to the address to see it every round
 
+// the results screen's line about the score (end.verdicts in the locale files): each band and the fewest
+// demons it starts at. A fast tapper gets about 14 a round, hard shaking about 18.
+export const VERDICTS = [['none', 0], ['weak', 1], ['fair', 5], ['strong', 12], ['holy', 20]];
+
 // imps: the little devils around the basil (imps.js)
 export const IMPS = [3, 5];         // how many: when you shake gently .. hard
 export const IMP_HP = 2;            // splashes an imp takes before it goes up in smoke (some take one; the miracle kills at once)

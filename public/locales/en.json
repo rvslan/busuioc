@@ -167,7 +167,29 @@
     "won_one": "You cast out {{count}} devil",
     "won_other": "You cast out {{count}} devils",
     "again": "Still got devils",
-    "share": "Share!!!"
+    "share": "Share!!!",
+    "verdicts": {
+      "none": [
+        "The devils thank you for your hospitality.",
+        "The devils have moved in. Rent-free."
+      ],
+      "weak": [
+        "You sprinkled like at a christening, not an exorcism.",
+        "The devils laughed. One of them filmed it."
+      ],
+      "fair": [
+        "Not bad! The priest nods approvingly.",
+        "The devils have started packing."
+      ],
+      "strong": [
+        "The devils moved next door. The neighbours aren't pleased.",
+        "Grandma is proud of you."
+      ],
+      "holy": [
+        "The devils filed a complaint with Consumer Protection.",
+        "Your arm is now a holy relic."
+      ]
+    }
   },
   "share": {
     "text_one": "I cast out {{count}} devil with Busuioc Automat 3000! My rank: {{rank}} ({{r}}/{{of}}).",

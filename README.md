@@ -30,6 +30,7 @@ Prima și singura aplicație din lume care aduce sfințirea tradițională direc
 - Drăcușori care se adună în jurul busuiocului, sfârâie sub agheasmă și se fac nevăzuți într-un nor de fum, cu ultimul lor cuvânt: „Aoleu!”
 - La fiecare a 10-a rundă vine chiar Scaraoțchi, cu coroană și ochelari de soare: alungă-l înainte să expire timpul și primești 10 draci bonus.
 - Bara de har și un cronometru care se înroșește în ultimele secunde.
+- La final, o vorbă după scor: de la „Dracii îți mulțumesc pentru ospitalitate” până la „Dracii au depus plângere la Protecția Consumatorului”.
 - O bară de încărcare în meniu care rămâne la 99% pentru totdeauna: „Se sfințește serverul...”, „Se caută popa...”. Atinge-o de cinci ori și ajunge la 100%... o clipă.
 - Un secret în logo: atinge-l de șapte ori la rând, pe propria răspundere.
 - Pauza are sponsori: „Pauză oferită de Agheasma Premium™: acum cu 0% zahăr și 100% har.”
@@ -104,7 +105,7 @@ What only you can do:
 - **The boss:** every 10th round you finish, the devils' boss comes himself: *Scaraoțchi* in Romanian, Beelzebub in English, the archdevil or the "main devil" in the other languages (`boss.*` in the locale files). The countdown warns "Runda 10: vine chiar Scaraoțchi!", and the round before, the results say he is coming next. He drops in over the basil in a crown and sunglasses, fists on his hips, with a health bar at the top of the screen. Every shake or tap throws drops up at him (one more on a hard flick, one more during the miracle); he winces, his sunglasses fly up onto his forehead, and once he is half beaten he sways faster. No imps come while he is there. Drive him out (60 splashes) and he goes up in a big puff of smoke, his crown and sunglasses fly off, and he counts for 10 demons: *Scaraoțchi a fugit! +10*. If time runs out first, he laughs and flies off, and the results say he got away. A round you give up doesn't count, so he waits for you.
 - **Idle taunt:** 3 seconds without a shake or tap and a devil peeks in from the right with a speech bubble (`play.taunts` in the locale files). He tries another line every 4.5 seconds and ducks away at your next shake.
 - **Golden-leaf miracle:** in about 4 rounds out of 10, at a random moment, a golden leaf drifts onto the basil: *Minune! Har dublu!* For 3 seconds the basil and the HAR bar glow gold and every shake counts double. It scares off the taunting devil, too. Add `?miracle` to the address to get it 4 seconds into every round.
-- **Results:** the crying demon, "Ai alungat N draci", and the rank card. When you go up a rank the card turns green ("Ai fost ridicat în rang!"). Below are the Încă am draci and Share!!! buttons. Share uses the phone's share sheet, or copies the text where that isn't available.
+- **Results:** the crying demon, "Ai alungat N draci", a line about the score, and the rank card. The line comes from the score's band, two lines each (`end.verdicts` in the locale files, never the same line twice in a row): 0 demons, *Dracii îți mulțumesc pentru ospitalitate* ("The devils thank you for your hospitality"); 1 to 4, *Ai stropit ca la botez, nu ca la exorcizare*; 5 to 11, *Dracii au început să-și facă bagajele*; 12 to 19, *Bunica e mândră de tine*; 20 or more, *Dracii au depus plângere la Protecția Consumatorului*. In the boss's round and the round before it, his news takes its place. When you go up a rank the card turns green ("Ai fost ridicat în rang!"). Below are the Încă am draci and Share!!! buttons. Share uses the phone's share sheet, or copies the text where that isn't available.
 
 ## Languages
 
@@ -190,6 +191,7 @@ In `public/game/config.js`:
 - `MIRACLE_CHANCE`, `MIRACLE_LEN`: share of rounds with a golden-leaf miracle (0.4) and how long its double grace lasts (3000 ms).
 - `HAR_TAP`: % of the bar per tap. `HAR_SHAKE`: % per flick, from a soft flick to a hard one.
 - `SHAKE_ON` / `SHAKE_OFF`: how hard a flick must be, in m/s².
+- `VERDICTS`: the score bands for the results line, and the fewest demons each starts at (0, 1, 5, 12, 20). A fast tapper drives out about 14 demons a round, hard shaking about 18.
 - `BOSS_EVERY`, `BOSS_HP`, `BOSS_BONUS`: the boss comes every 10th round, takes 60 splashes, and counts for 10 demons when driven out. Add `?boss` to the address to get him every round.
 - `IMPS`: how many imps stand around the basil, from gentle to hard shaking (3 to 5). `IMP_HP`: splashes an imp takes (2; a quarter of them take one, and in the miracle every splash kills). `CRY_CHANCE`: share of dying imps that shout a last word (0.35).
 - `RANKS`: 40. The app has 30; the web version adds ten joke ranks: 8 (Paracliser cu aspirator), 9 to 13 (the candle seller with no change, the holy-water jerrycan hauler, the egg-tapping champion, the coliva eater, the relic-queue veteran), 21 (Sfințitor de Wi-Fi), 36 (Sfânt cu aureolă LED), 37 (Arhanghel stagiar) and 39 (Busuioc Automat 3000).

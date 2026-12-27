@@ -2,7 +2,7 @@
 // Every shake fills the grace (har) bar; each full bar drives out one demon (drac).
 import {
   ROUND, WARN, STEP, GO, SHAKE_ON, SHAKE_OFF, MIN_GAP, HAR_TAP, HAR_SHAKE, ZEAL_WINDOW, ZEAL_FULL,
-  IDLE, TAUNT_SWAP, MIRACLE_CHANCE, MIRACLE_LEN, FORCE_MIRACLE, BOSS_BONUS,
+  IDLE, TAUNT_SWAP, MIRACLE_CHANCE, MIRACLE_LEN, FORCE_MIRACLE, BOSS_BONUS, VERDICTS,
 } from './config.js';
 import { $, el, show, t, buzz, save, store, G, drawHar, drawCount, rankOf, card, menuCard } from './core.js';
 import { layout, hasParts, wipe, resetFx, drawParts, spray, burst, flee } from './fx.js';
@@ -282,6 +282,16 @@ export function quit() {
   menuCard();
 }
 
+// the joke about a score: one of its band's lines (end.verdicts), not the one shown last time
+let lastVerdict = '';
+function verdict(n) {
+  let band = VERDICTS[0][0];
+  for (const [name, min] of VERDICTS) if (n >= min) band = name;
+  const lines = t('end.verdicts.' + band, { returnObjects: true }).filter(l => l !== lastVerdict);
+  lastVerdict = lines[Math.floor(Math.random() * lines.length)];
+  return lastVerdict;
+}
+
 function end() {
   G.on = false;
   S.chantStop(.08);                // the app cuts the chant when the round ends
@@ -301,6 +311,9 @@ function end() {
   const res = G.boss ? t(bossBeaten() ? 'boss.won' : 'boss.lost', { bonus: BOSS_BONUS }) : bossRound() ? t('boss.next') : '';
   el.bossRes.textContent = res;
   el.bossRes.hidden = !res;
+  // otherwise, a joke about the score
+  el.verdict.textContent = res ? '' : verdict(G.n);
+  el.verdict.hidden = !!res;
   card('e', save.draci, { label: t(up ? 'rank.promoted' : 'rank.yours'), up, end: true });
   setTimeout(() => { if (!G.on && !G.busy) { show(el.end); $('again').focus({ preventScroll: true }); } }, 600);
 }

@@ -172,7 +172,29 @@
     "won_few": "Ai alungat {{count}} draci",
     "won_other": "Ai alungat {{count}} de draci",
     "again": "Încă am draci",
-    "share": "Share!!!"
+    "share": "Share!!!",
+    "verdicts": {
+      "none": [
+        "Dracii îți mulțumesc pentru ospitalitate.",
+        "Dracii s-au mutat la tine. Fără chirie."
+      ],
+      "weak": [
+        "Ai stropit ca la botez, nu ca la exorcizare.",
+        "Dracii au râs. Unul a filmat."
+      ],
+      "fair": [
+        "Nu-i rău! Părintele dă aprobator din cap.",
+        "Dracii au început să-și facă bagajele."
+      ],
+      "strong": [
+        "Dracii s-au mutat la vecini. Vecinii nu-s încântați.",
+        "Bunica e mândră de tine."
+      ],
+      "holy": [
+        "Dracii au depus plângere la Protecția Consumatorului.",
+        "Brațul tău e de acum relicvă."
+      ]
+    }
   },
   "share": {
     "text_one": "Am alungat {{count}} drac cu Busuioc Automat 3000! Rangul meu: {{rank}} ({{r}}/{{of}}).",
