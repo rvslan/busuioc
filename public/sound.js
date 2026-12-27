@@ -38,9 +38,12 @@ const S = {
   jingles: [],
   files: { loop: 'sounds/chant-loop.wav', jingle: 'sounds/jingle.wav', click: 'sounds/click.wav' },
 
-  // Fetch and decode right away. An OfflineAudioContext can decode before any tap; its buffers
-  // play in the live context later. Without one, decoding waits for init().
+  // Fetch and decode, once: when the page has loaded (see the end of this file), so the 1.5 MB of
+  // sound doesn't hold up the first screen, or at the first tap (init) if that comes sooner. An
+  // OfflineAudioContext can decode before any tap; its buffers play in the live context later.
+  // Without one, decoding waits for init().
   preload() {
+    if (this.ctxReady) return;
     const Off = window.OfflineAudioContext || window.webkitOfflineAudioContext;
     let off = null;
     try { off = Off ? new Off(1, 1, 44100) : null; } catch (e) { off = null; }
@@ -61,6 +64,7 @@ const S = {
   },
 
   init(ctx) {
+    this.preload();
     if (this.ctx) { if (this.ctx.state === 'suspended' && this.ctx.resume) this.ctx.resume(); return; }
     try { this.ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { this.ctx = null; return; }
     const c = this.ctx, comp = c.createDynamicsCompressor();
@@ -327,4 +331,4 @@ const S = {
     this.chantZeal(0);
   },
 };
-S.preload();
+if (document.readyState === 'complete') S.preload(); else addEventListener('load', () => S.preload(), { once: true });

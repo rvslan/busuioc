@@ -2,10 +2,11 @@
 // offline. Every version of the game gets its own copy, named after VERSION. A new version is
 // downloaded in the background and takes over when it is complete; pwa.js reloads the page next time it
 // comes back to the menu. Pages and files always come from one copy, so they never mix versions.
-// The Google fonts are kept as they are used, in a copy of their own.
+// The fonts (fonts/) are kept as they are used, in a copy of their own: a page needs only the files
+// for its own alphabet, and the rest would add 1.3 MB to every copy.
 
 /* files: written by scripts/build-pages.js (npm run pages) */
-const VERSION = '9e9bbbfe3774';
+const VERSION = 'a04e2623ed9f';
 const FILES = [
   '/game/boss.js',
   '/game/config.js',
@@ -25,6 +26,8 @@ const FILES = [
   '/img/basil.webp',
   '/img/demon-cry.webp',
   '/img/icon-192.png',
+  '/img/logo-400.webp',
+  '/img/logo-660.webp',
   '/img/logo.webp',
   '/index.bg.html',
   '/index.el.html',
@@ -53,7 +56,7 @@ const FILES = [
 ];
 /* /files */
 
-const GAME = 'busuioc-' + VERSION, FONTS = 'busuioc-fonts';
+const GAME = 'busuioc-' + VERSION, FONTS = 'busuioc-fonts-2';   // -2: from the site, not Google (the old copy is deleted)
 const LANGS = FILES.map(f => /^\/index\.(\w+)\.html$/.exec(f)).filter(Boolean).map(m => m[1]);
 const HAVE = new Set(FILES);
 
@@ -75,26 +78,20 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin === location.origin) {
+    if (url.pathname.startsWith('/fonts/')) { e.respondWith(font(e)); return; }
     // the pages as Vercel serves them: /?lang=el is index.el.html, / and anything else on it is index.html
     let path = url.pathname;
     if (req.mode === 'navigate' && path === '/') path = LANGS.includes(url.searchParams.get('lang')) ? `/index.${url.searchParams.get('lang')}.html` : '/index.html';
     if (HAVE.has(path)) e.respondWith(caches.match(path, { cacheName: GAME }).then(hit => hit || fetch(req)));
     return;
   }
-  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') e.respondWith(font(e));
 });
 
-// fonts: the kept one at once, refreshed in the background; the network the first time.
-// (The stylesheet link has no crossorigin, so its answer is opaque: it can be kept, not read.)
+// fonts: the kept copy once there is one (a font file never changes under its name); the network the first time.
 function font(e) {
   const req = e.request;
-  return caches.open(FONTS).then(c => c.match(req).then(hit => {
-    const net = fetch(req).then(res => {
-      if (res.ok || res.type === 'opaque') e.waitUntil(c.put(req, res.clone()));
-      return res;
-    });
-    if (!hit) return net;
-    e.waitUntil(net.catch(() => {}));
-    return hit;
-  }));
+  return caches.open(FONTS).then(c => c.match(req).then(hit => hit || fetch(req).then(res => {
+    if (res.ok) e.waitUntil(c.put(req, res.clone()));
+    return res;
+  })));
 }

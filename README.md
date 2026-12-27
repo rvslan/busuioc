@@ -79,7 +79,7 @@ The game is a PWA: it installs on the phone's home screen like an app and plays 
 
 - **The install banner:** after the first finished round, a card over the bottom of the menu says *Pune busuiocul la icoane* (keep the basil by the icons, where Orthodox homes keep it; `pwa.*` in the locale files). In Chrome and Edge, on Android and on computers, its **Instalează** button opens the browser's own install dialog. iPhone has no such dialog, so there the card shows where Safari keeps *Add to Home Screen* (the share button, under ⋯ on iOS 26). *Nu acum*, or *Am înțeles* on iPhone, puts it away for 30 days. The about sheet (i) keeps an *Instalează jocul pe telefon* button for later. Nothing shows once the game is installed, or in a browser that can't install it (Firefox, the built-in browsers of Facebook and Instagram).
 - **`public/manifest.webmanifest`** gives the app's name, icons (`img/icon-192.png`, `icon-512.png`, and `icon-maskable-512.png` for Android's round and squircle masks), dark colours and portrait screen. It opens at `/`, so it starts in the language last chosen.
-- **`public/sw.js`**, the service worker, keeps a copy of the whole game (about 2 MB, most of it the chant), so the installed app opens at once and plays offline in every language. `npm run pages` writes its list of files and `VERSION`, a hash of their contents. Each version has its own copy: a new one is downloaded in the background and takes over when it is complete, and an open app reloads into it the next time it comes back to the menu from the background. Pages and files always come from the same copy, so they never mix versions. The Google fonts are kept as they are used.
+- **`public/sw.js`**, the service worker, keeps a copy of the whole game (about 2 MB, most of it the chant), so the installed app opens at once and plays offline in every language. `npm run pages` writes its list of files and `VERSION`, a hash of their contents. Each version has its own copy: a new one is downloaded in the background and takes over when it is complete, and an open app reloads into it the next time it comes back to the menu from the background. Pages and files always come from the same copy, so they never mix versions. The fonts (`public/fonts/`) are kept as they are used, in a copy of their own: each page needs only its own alphabet's files, and all of them would add 1.3 MB.
 - **While developing** on your computer or local network (`npm run dev`), there is no service worker, so your edits show up at once. Add `?sw` to the address to try it locally; the next visit without it removes it.
 
 ## SEO
@@ -145,7 +145,7 @@ The texts are in `public/locales/<code>.json`, loaded with [i18next](https://www
 - **In `index.html`,** `data-i18n="key"` sets an element's text, `"[aria-label]key"` an attribute and `"[html]key"` its markup. Join several with `;`.
 - **`index.html` keeps the Romanian text,** so the page reads right before the files load. Each language also has its own pre-translated page (see SEO). Opened straight from disk, the game doesn't run (browsers don't load modules or locale files from `file://`): use `npm run dev`.
 - **The rank names** in the other languages are translations of the Romanian stand-ins and joke ranks, adapted to each country (Greek *κόλλυβα*, Bulgarian *помени*, Serbian *даће*, Russian and Ukrainian *поминки* for the funeral-feast regular). Replace all the lists with the app's ranks.
-- **Fonts:** Fredoka (titles, numbers) and Patrick Hand (the hand-lettered buttons) have no Greek or Cyrillic letters. In every language but Romanian and English, the missing letters come from Playpen Sans (titles), Neucha (Cyrillic buttons) and Mynerve (Greek buttons); Romanian and English pages never download them. Playpen Sans is a handwriting font: its д looks like g and its т like m, as in Russian italics, and in Serbian and Bulgarian it also switches to those countries' own handwritten letters (Serbian т looks like ш̄ and п like ū). To turn those Serbian and Bulgarian letters off, add `font-feature-settings: "locl" 0` to the `[lang]` rule at the top of `style.css`.
+- **Fonts:** Fredoka (titles, numbers) and Patrick Hand (the hand-lettered buttons) have no Greek or Cyrillic letters. In every language but Romanian and English, the missing letters come from Playpen Sans (titles), Neucha (Cyrillic buttons) and Mynerve (Greek buttons); Romanian and English pages never download them. All of them are served from the site, in `public/fonts/` (see Speed). Playpen Sans is a handwriting font: its д looks like g and its т like m, as in Russian italics, and in Serbian and Bulgarian it also switches to those countries' own handwritten letters (Serbian т looks like ш̄ and п like ū). To turn those Serbian and Bulgarian letters off, add `font-feature-settings: "locl" 0` to the `[lang]` rule at the top of `style.css`.
 
 To add a language: add `public/locales/xx.json` with the same keys as `en.json`, add it with its own name to `NAMES` in `public/i18n.js`, add it to `OG_LOCALE` in `scripts/build-pages.js`, and run `npm run pages` and `npm run check`. Greek and Cyrillic letters need nothing more. If its alphabet isn't Latin, Greek or Cyrillic, it also needs fonts. A Latin-alphabet language whose accents Fredoka lacks (as with ă, ș and ț) may look better added to the `[lang]:lang(ro), [lang]:lang(en)` rule in `style.css`.
 
@@ -176,7 +176,8 @@ To add a language: add `public/locales/xx.json` with the same keys as `en.json`,
 | `scripts/check-locales.js` | Part of `npm run check`: compares the locale files with `en.json` |
 | `public/vendor/` | `i18next.min.js`, i18next's browser build, and its MIT license; copied by `npm run vendor` |
 | `public/sound.js` | Sound: plays the app's recordings, with a synthesized chant as a fallback |
-| `public/img/` | `logo.webp`, `demon-cry.webp`, `basil.webp`; `share.jpg` (the 1200×630 link-preview image) and `icon-180.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` (phone, search and app icons), made from the same art |
+| `public/img/` | `logo.webp` (and `logo-400.webp`, `logo-660.webp`, smaller copies for phones; see Speed), `demon-cry.webp`, `basil.webp`; `share.jpg` (the 1200×630 link-preview image) and `icon-180.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` (phone, search and app icons), made from the same art |
+| `public/fonts/` | The fonts, one file per font and alphabet, and their license, `OFL.txt` (see Speed) |
 | `public/manifest.webmanifest` | The app's name, icons and colours, for installing (see Install and offline) |
 | `public/sw.js` | The service worker: the offline copy; its file list and version are written by `npm run pages` |
 | `public/index.<code>.html` | One page per language, written by `npm run pages` (see SEO): don't edit them by hand |
@@ -186,12 +187,20 @@ To add a language: add `public/locales/xx.json` with the same keys as `en.json`,
 | `public/sounds/` | The app's chant loop, jingle and click (see Sound) |
 | `server.js` | Local server (HTTP or HTTPS) for testing on a computer or phone |
 | `package.json` | npm scripts; i18next as a dev dependency, only to refresh `public/vendor/` |
-| `vercel.json` | Vercel settings: serve `public/`, no build; the cache header for the sounds and the `?lang=` routes |
+| `vercel.json` | Vercel settings: serve `public/`, no build; the cache headers for the sounds and the fonts, and the `?lang=` routes |
 
 **The basil is redrawn; the logo and demon are stand-ins.**
 
 - **The basil** is a cartoon drawing with dark outlines, to match the logo and the demon. `node art/draw-basil.mjs` draws it to `art/basil.svg`, and `public/img/basil.webp` is that drawing exported at 2× (696×1272). The script's header gives the export command. The game shows it at 348×636 or smaller and swings it around a point at 92% of its height, so a new drawing should keep that frame and keep the handle at the bottom.
-- **The logo and demon** were cut out of the Play Store screenshots, with the background removed. For sharper art, replace them with the original PNG or WebP files from the Android project, keeping the same file names. The page needs no other change.
+- **The logo and demon** were cut out of the Play Store screenshots, with the background removed. For sharper art, replace them with the original PNG or WebP files from the Android project, keeping the same file names, and make the logo's two smaller copies again (see Speed). The page needs no other change.
+
+## Speed
+
+The menu is built to load fast on a phone on a slow connection (Google PageSpeed Insights, mobile):
+
+- **Fonts from the site:** the fonts are Google Fonts files, copied into `public/fonts/` with their `@font-face` rules at the top of `style.css`, so the first screen waits for no other server. Each file holds one alphabet, as Google splits them, and a page downloads only the files for its letters: about 80 KB in English, 130 KB in Romanian. Only the files some text of the game needs are there. They are under the SIL Open Font License (`public/fonts/OFL.txt`). Vercel lets browsers keep them a year, so a changed font needs a new file name.
+- **The logo,** the biggest thing on the first screen, has `fetchpriority="high"` and comes in three widths (`srcset`): `logo-400.webp`, `logo-660.webp` and the 760 px `logo.webp`, so a phone downloads only the size it shows (the logo is at most 380 px wide). After changing `logo.webp`, make the copies again with `cwebp` (from libwebp): `dwebp img/logo.webp -o /tmp/logo.png`, then `cwebp -resize 400 0 -q 82 -alpha_q 70 -alpha_filter best -m 6 -metadata none /tmp/logo.png -o img/logo-400.webp`, and the same with `660` for `logo-660.webp`.
+- **Nothing the menu doesn't show:** the basil and the crying devil, on the play and results screens, have `loading="lazy"`, and `main.js` fetches them once the page has loaded. The sounds (1.5 MB) start loading then too, or at the first tap if that comes sooner (`sound.js`).
 
 ## Tuning
 
@@ -237,7 +246,7 @@ If the files can't load (for example when `index.html` is opened straight from d
 
 ## License
 
-The code is under the MIT license (see `LICENSE`). The images in `public/img/` and `art/`, the sounds in `public/sounds/`, and the Busuioc Automat 3000 name and logo are © 2026 RUSLAN, all rights reserved. They are not covered by the MIT license.
+The code is under the MIT license (see `LICENSE`). The images in `public/img/` and `art/`, the sounds in `public/sounds/`, and the Busuioc Automat 3000 name and logo are © 2026 RUSLAN, all rights reserved. They are not covered by the MIT license. The fonts in `public/fonts/` belong to their authors and are under the SIL Open Font License 1.1 (see `public/fonts/OFL.txt`), and i18next in `public/vendor/` is under its own MIT license.
 
 ## Keywords
 

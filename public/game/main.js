@@ -149,6 +149,11 @@ addEventListener('keydown', e => {
 });
 
 /* ---------- boot ---------- */
+// The play and results screens' pictures are loading="lazy" in index.html, so they don't hold up the
+// menu's first paint. Once the page has loaded, fetch them, ready for the first round.
+const warm = () => { for (const img of document.querySelectorAll('img[loading="lazy"]')) img.loading = 'eager'; };
+if (document.readyState === 'complete') warm(); else addEventListener('load', warm, { once: true });
+
 function start(d) {
   load(d);
   paintMute();

@@ -46,9 +46,6 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Busuioc">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Patrick+Hand&family=Playpen+Sans:wght@600;700&family=Neucha&family=Mynerve&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -69,7 +66,7 @@
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.6v.2"/></svg>
       </button>
     </div>
-    <div class="hero"><img class="logo" id="logo" src="img/logo.webp" width="760" height="680" alt="Busuioc Automat 3000" draggable="false"></div>
+    <div class="hero"><img class="logo" id="logo" src="img/logo.webp" srcset="img/logo-400.webp 400w, img/logo-660.webp 660w, img/logo.webp 760w" sizes="min(100vw - 44px, 380px)" width="760" height="680" alt="Busuioc Automat 3000" draggable="false" fetchpriority="high"></div>
     <!-- the logo's easter egg (egg.js): seven quick taps and the church lady scolds you, then throws her slipper -->
     <p class="say" id="egg-say" role="status"></p>
     <p class="sub" data-i18n="menu.sub">Перший застосунок для освячення з 99% базиліку</p>
@@ -134,7 +131,7 @@
       </div>
     </div>
     <div class="stage">
-      <div class="basil-box"><img class="basil" id="basil" src="img/basil.webp" width="348" height="636" alt="Пучок базиліку" data-i18n="[alt]play.basil"></div>
+      <div class="basil-box"><img class="basil" id="basil" src="img/basil.webp" width="348" height="636" loading="lazy" alt="Пучок базиліку" data-i18n="[alt]play.basil"></div>
       <p class="count" id="count">0 вигнаних чортів</p>
       <p class="hint" id="hint"></p>
     </div>
@@ -184,7 +181,7 @@
         <svg viewBox="0 0 24 24"><path d="M12 1.5v4M10.3 3.2h3.4M8.2 9.6L12 5.8l3.8 3.8M4.5 21.5v-8l7.5-5.2 7.5 5.2v8zM10 21.5v-3.8a2 2 0 0 1 4 0v3.8M3 21.5h18"/></svg>
       </button>
     </div>
-    <div class="hero"><img class="demon" src="img/demon-cry.webp" width="368" height="436" alt="Заплаканий чорт" data-i18n="[alt]end.demon" draggable="false"></div>
+    <div class="hero"><img class="demon" src="img/demon-cry.webp" width="368" height="436" loading="lazy" alt="Заплаканий чорт" data-i18n="[alt]end.demon" draggable="false"></div>
     <!-- poke the crying devil (poke.js): his line -->
     <p class="say cry-say" id="cry-say" role="status"></p>
     <h2 class="won" id="won">Мінус 0 чортів!</h2>
