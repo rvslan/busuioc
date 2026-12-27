@@ -30,6 +30,7 @@ Prima și singura aplicație din lume care aduce sfințirea tradițională direc
 - Drăcușori care se adună în jurul busuiocului, sfârâie sub agheasmă și se fac nevăzuți într-un nor de fum, cu ultimul lor cuvânt: „Aoleu!”
 - La fiecare a 10-a rundă vine chiar Scaraoțchi, cu coroană și ochelari de soare: alungă-l înainte să expire timpul și primești 10 draci bonus.
 - Bara de har și un cronometru care se înroșește în ultimele secunde.
+- O bară de încărcare în meniu care rămâne la 99% pentru totdeauna: „Se sfințește serverul...”, „Se caută popa...”. Atinge-o de cinci ori și ajunge la 100%... o clipă.
 - Butonul Share, ca să le trimiți prietenilor și familiei raportul de exorcizare.
 - Pe calculator sau pe un telefon fără senzor de mișcare, poți da click, atinge ecranul sau apăsa Space.
 
@@ -80,8 +81,9 @@ What only you can do:
 
 ## Screens
 
-- **Menu:** logo, Sfințește, Ce e asta?!, the rank card (*Rang canonic*), the language button (RO, EN, EL...: it opens the list of languages), a share button that sends a link to the game, sound toggle (bell) and an about panel (i).
+- **Menu:** logo, a loading bar that never finishes, Sfințește, Ce e asta?!, the rank card (*Rang canonic*), the language button (RO, EN, EL...: it opens the list of languages), a share button that sends a link to the game, sound toggle (bell) and an about panel (i).
 - **Play:** basil in the middle, a 30-second timer ring, a demon counter and the HAR bar. Each banished demon flies off the screen. In the last 5 seconds the timer turns red and the HAR bar pulses red.
+- **The loading bar:** under the title, a striped bar fills up and sticks at 99% for good, while its line keeps promising progress (`menu.loading` in the locale files: *Se sfințește serverul...*, *Se caută popa...*, *Aproape gata. Pe bune.*). A tap shakes it and shows the next line; every fifth tap it turns green at 100% (*Gata! ...glumeam*) and drops back to 99%. It starts over each time the menu comes back and is idle while you play. Screen readers skip it; with reduced motion it starts at 99% and doesn't shake.
 - **Pause:** the button at the top left (or P, or Esc on a computer) pauses the round. Switching to another app or tab pauses it too. The timer stops, the chant fades out, and the pause screen shows a random joke (`pause.jokes` in the locale files), the seconds left and the devils so far. *Continuă* picks up where you left off; *Las dracii în pace* gives up and goes back to the menu without counting the round. The button is off during the 3-2-1 countdown.
 - **Dying imps:** little green devils with pitchforks hop in from the edges and crowd around the basil: three, up to five while you shake hard. Every shake or tap throws drops at one of them (two on a hard flick or during the miracle). A hit imp winces and steams (*tsss*); one more and it goes up in a puff of smoke with X eyes, drops its pitchfork, and sometimes shouts a last word (`play.cries` in the locale files: *Aoleu!*, *Mă topesc!*). When the round ends, the ones left all go up in smoke together. They are only for show: the HAR bar still counts the demons. With reduced motion turned on in the phone's settings they fade in and out instead of hopping and spinning.
 - **The boss:** every 10th round you finish, the devils' boss comes himself: *Scaraoțchi* in Romanian, Beelzebub in English, the archdevil or the "main devil" in the other languages (`boss.*` in the locale files). The countdown warns "Runda 10: vine chiar Scaraoțchi!", and the round before, the results say he is coming next. He drops in over the basil in a crown and sunglasses, fists on his hips, with a health bar at the top of the screen. Every shake or tap throws drops up at him (one more on a hard flick, one more during the miracle); he winces, his sunglasses fly up onto his forehead, and once he is half beaten he sways faster. No imps come while he is there. Drive him out (60 splashes) and he goes up in a big puff of smoke, his crown and sunglasses fly off, and he counts for 10 demons: *Scaraoțchi a fugit! +10*. If time runs out first, he laughs and flies off, and the results say he got away. A round you give up doesn't count, so he waits for you.
@@ -136,6 +138,7 @@ To add a language: add `public/locales/xx.json` with the same keys as `en.json`,
 | `game/fx.js` | The effects canvas: water drops, sparkles, smoke, the fleeing demon |
 | `game/imps.js` | The little devils around the basil |
 | `game/boss.js` | The boss of every 10th round |
+| `game/loading.js` | The menu's loading bar, stuck at 99% |
 | `game/sprites.js` | Helpers that draw the devils in SVG and turn each drawing into a ready-to-draw canvas |
 | `scripts/check-modules.js` | Part of `npm run check`: each module's syntax, and that every import exists and is used |
 | `public/i18n.js` | The list of languages; loads the locale files into i18next, picks the browser's language, fills in `data-i18n` texts |

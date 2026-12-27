@@ -67,6 +67,12 @@
     </div>
     <div class="hero"><img class="logo" src="img/logo.webp" width="760" height="680" alt="Busuioc Automat 3000"></div>
     <p class="sub" data-i18n="menu.sub">Первое приложение для освящения с 99% базилика</p>
+    <!-- a joke: the bar fills up, then sticks at 99% for good (loading.js). The gold layer on top is
+         clipped to the progress, so its dark text shows on the gold and the light text on the track. -->
+    <div class="load" id="load" aria-hidden="true">
+      <div class="l-txt"><span class="l-msg" data-i18n="menu.loading.0">Загрузка благодати...</span><b class="l-pct">0%</b></div>
+      <div class="l-fill"><div class="l-txt"><span class="l-msg" data-i18n="menu.loading.0">Загрузка благодати...</span><b class="l-pct">0%</b></div></div>
+    </div>
     <div class="btns">
       <button id="go" class="hand" type="button" data-i18n="menu.go">Освяти</button>
       <button id="what" class="hand" type="button" data-i18n="menu.what">Что это?!</button>

@@ -11,7 +11,18 @@
     "sub": "The first consecration app with 99% basil",
     "go": "Consecrate",
     "what": "What is this?!",
-    "share": "Share the game"
+    "share": "Share the game",
+    "loading": [
+      "Loading grace...",
+      "Downloading basil...",
+      "Blessing the server...",
+      "Counting the devils...",
+      "Looking for the priest...",
+      "Awaiting the blessing...",
+      "Warming the holy water...",
+      "Almost done. Honestly."
+    ],
+    "loadDone": "Done! ...just kidding"
   },
   "rank": {
     "canon": "Canonical rank",

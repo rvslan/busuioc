@@ -11,7 +11,18 @@
     "sub": "Prima aplicație de sfințit cu 99% busuioc",
     "go": "Sfințește",
     "what": "Ce e asta?!",
-    "share": "Trimite jocul"
+    "share": "Trimite jocul",
+    "loading": [
+      "Se încarcă harul...",
+      "Se descarcă busuiocul...",
+      "Se sfințește serverul...",
+      "Se numără dracii...",
+      "Se caută popa...",
+      "Se așteaptă binecuvântarea...",
+      "Se încălzește agheasma...",
+      "Aproape gata. Pe bune."
+    ],
+    "loadDone": "Gata! ...glumeam"
   },
   "rank": {
     "canon": "Rang canonic",

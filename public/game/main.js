@@ -1,10 +1,12 @@
 // Busuioc Automat 3000, web version. Entry point: the menu, languages, sharing, the controls, boot.
 // Shake the phone (or tap) for 30 seconds to drive out demons; they raise your rank, 40 steps.
 // The modules: config.js (tuning), core.js (shared state), round.js (a round), fx.js (effects canvas),
-// imps.js and boss.js (the devils on it), sprites.js (their drawings). sound.js and i18n.js load first.
+// imps.js and boss.js (the devils on it), sprites.js (their drawings), loading.js (the menu's stuck
+// loading bar). sound.js and i18n.js load first.
 import { RANKS } from './config.js';
 import { $, el, show, t, save, load, store, G, rankOf, menuCard } from './core.js';
 import { begin, pause, resume, quit, sprinkle } from './round.js';
+import { paintLoad } from './loading.js';
 
 /* ---------- language (i18next, see i18n.js) ---------- */
 // The browser picks the language on the first visit; a choice from the language list is saved and wins.
@@ -21,6 +23,7 @@ function setLang(code) {
     paintLangs();
     paintMute();
     menuCard();
+    paintLoad();
   });
 }
 

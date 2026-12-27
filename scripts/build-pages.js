@@ -91,7 +91,7 @@ function seoBlock(code) {
 const SEO = /<!-- seo[\s\S]*?<!-- \/seo -->/;
 
 // Fill in the texts the browser would: every data-i18n element (see localize in i18n.js), plus the
-// texts game.js writes at start (the rank card, the counters, the language button).
+// texts the game writes at start (the rank card, the counters, the language button).
 function translate(html, code) {
   const t = T[code];
   const parts = spec => spec.split(';').map(p => /^\s*(?:\[([\w-]+)\])?\s*(\S+)\s*$/.exec(p)).filter(Boolean).map(([, attr = 'text', key]) => ({ attr, key }));
