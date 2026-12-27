@@ -2,7 +2,7 @@
 //   chant-loop.wav  the chant that plays during a round, one seamless 16.796 s loop
 //   jingle.wav      the jingle bells (clopoței) played on every shake
 //   click.wav       the button click
-// The imps' sizzle and poof are synthesized here (hiss, sizzle, poof).
+// The imps' sizzle and poof and the boss's growl, defeat and laugh are synthesized here.
 // The three files keep the app's balance between them, so they all play at one volume (VOL).
 // Files are decoded as soon as the page loads; an AudioContext can only start from a tap,
 // so init() is called from a button. If the files can't load (for example when index.html
@@ -132,7 +132,7 @@ const S = {
     const c = this.ctx;
     if (!c || this.muted) return;
     if (!this.noiseBuf) {
-      const n = Math.floor(c.sampleRate * .5), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+      const n = Math.floor(c.sampleRate * 1.5), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
       for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
       this.noiseBuf = b;
     }
@@ -145,7 +145,7 @@ const S = {
     g.gain.setValueAtTime(vol, t);
     g.gain.exponentialRampToValueAtTime(.0001, t + dur);
     s.connect(f).connect(g).connect(this.master);
-    s.start(t, Math.random() * (.5 - dur - .03));
+    s.start(t, Math.random() * Math.max(0, 1.5 - dur - .03));
     s.stop(t + dur + .02);
   },
   // holy water on an imp: tsss
@@ -155,6 +155,22 @@ const S = {
     this.hiss(.24, { vol: .14, type: 'bandpass', freq: 1100, to: 260, q: 1.1 });
     const f = 1000 + Math.random() * 500;
     this.note(f, .17, { type: 'triangle', vol: .05, to: f * .35 });
+  },
+  // the boss arrives: a low growl over a rumble
+  boss() {
+    this.note(65, 1.1, { type: 'sawtooth', vol: .07, to: 48, attack: .08 });
+    this.note(69.5, 1.1, { type: 'sawtooth', vol: .07, to: 51, attack: .08 });
+    this.hiss(.9, { vol: .12, type: 'lowpass', freq: 420, to: 120, q: .9 });
+  },
+  // the boss is driven out: a big puff, a falling wail, then a little fanfare
+  bossDown() {
+    this.hiss(.5, { vol: .2, type: 'bandpass', freq: 900, to: 150, q: 1 });
+    this.note(700, .6, { type: 'triangle', vol: .07, to: 120 });
+    [784, 988, 1175, 1568].forEach((f, i) => this.note(f, .4, { type: 'triangle', vol: .07, at: .35 + i * .08 }));
+  },
+  // the round ends with the boss still there: ha, ha, ha
+  laugh() {
+    [0, 1, 2].forEach(i => { const f = 150 - i * 12; this.note(f, .13, { type: 'sawtooth', vol: .06, at: i * .17, to: f * .8, attack: .01 }); });
   },
 
   /* ---------- chant ---------- */

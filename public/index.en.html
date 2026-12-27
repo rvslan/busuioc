@@ -72,7 +72,7 @@
       <button id="what" class="hand" type="button" data-i18n="menu.what">What is this?!</button>
     </div>
     <div class="card" id="m-card">
-      <div class="c-top"><span class="c-label" id="m-label">Canonical rank</span><span class="badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M9 14l-1.5 7L12 19l4.5 2L15 14"/></svg><b id="m-badge">1 / 30</b></span></div>
+      <div class="c-top"><span class="c-label" id="m-label">Canonical rank</span><span class="badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M9 14l-1.5 7L12 19l4.5 2L15 14"/></svg><b id="m-badge">1 / 40</b></span></div>
       <p class="c-name" id="m-name">Parishioner</p>
       <div class="c-bar"><i id="m-bar"></i></div>
       <div class="c-foot"><span id="m-left"></span><b id="m-frac"></b></div>
@@ -85,6 +85,8 @@
       <button id="pause" class="sq" type="button" aria-label="Pause" data-i18n="[aria-label]play.pause">
         <svg viewBox="0 0 24 24"><rect x="6.5" y="5" width="3.8" height="14" rx="1"/><rect x="13.7" y="5" width="3.8" height="14" rx="1"/></svg>
       </button>
+      <!-- the boss's health, in his round (boss.js) -->
+      <div class="boss-hp" id="boss-hp" hidden><span data-i18n="boss.name">Beelzebub</span><div class="boss-track"><i id="boss-fill"></i></div></div>
       <div class="ring" id="ring">
         <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="trk" cx="50" cy="50" r="44"/><circle class="arc" id="arc" cx="50" cy="50" r="44"/></svg>
         <b id="time">:30</b>
@@ -127,6 +129,7 @@
       <path d="M7 16L50 16" stroke="#5a3a08" stroke-width="1.7" stroke-linecap="round"/>
     </svg>
     <p class="miracle" id="miracle" role="status"></p>
+    <p class="miracle boss-msg" id="bossmsg" role="status"></p>
     <canvas id="fx"></canvas>
     <div class="count3" id="count3" hidden><b id="c3"></b><p id="c3hint"></p></div>
   </section>
@@ -140,8 +143,9 @@
     </div>
     <div class="hero"><img class="demon" src="img/demon-cry.webp" width="368" height="436" alt="A crying devil" data-i18n="[alt]end.demon"></div>
     <h2 class="won" id="won">You cast out 0 devils</h2>
+    <p class="boss-res" id="boss-res" hidden></p>
     <div class="card" id="e-card">
-      <div class="c-top"><span class="c-label" id="e-label">Your rank</span><span class="badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M9 14l-1.5 7L12 19l4.5 2L15 14"/></svg><b id="e-badge">1 / 30</b></span></div>
+      <div class="c-top"><span class="c-label" id="e-label">Your rank</span><span class="badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M9 14l-1.5 7L12 19l4.5 2L15 14"/></svg><b id="e-badge">1 / 40</b></span></div>
       <p class="c-name" id="e-name">Parishioner</p>
       <div class="c-bar"><i id="e-bar"></i></div>
       <div class="c-foot"><span id="e-left"></span><b id="e-frac"></b></div>
@@ -196,6 +200,6 @@
 <script src="sound.js"></script>
 <script src="vendor/i18next.min.js"></script>
 <script src="i18n.js"></script>
-<script src="game.js"></script>
+<script type="module" src="game/main.js"></script>
 </body>
 </html>

@@ -100,6 +100,14 @@
     ],
     "miracle": "Minune! Har dublu!"
   },
+  "boss": {
+    "name": "Scaraoțchi",
+    "warn": "Runda {{n}}: vine chiar Scaraoțchi!",
+    "beaten": "Scaraoțchi a fugit! +{{bonus}}",
+    "won": "L-ai alungat și pe Scaraoțchi! Bonus: +{{bonus}}",
+    "lost": "Scaraoțchi a scăpat... de data asta.",
+    "next": "Atenție: la runda următoare vine Scaraoțchi!"
+  },
   "pause": {
     "title": "Pauză de agheasmă",
     "resume": "Continuă",

@@ -4,7 +4,7 @@ The web version of [Busuioc Automat 3000 for Android](https://play.google.com/st
 
 Play it at **https://busuioc.vercel.app**.
 
-Shake your phone like a bunch of basil for 30 seconds. Every shake fills the grace bar (*har*). Each time the bar reaches 100%, a demon (*drac*) runs away. The demons you drive out raise your rank, 40 steps from Enoriaș to Super-preot: the app's 30, plus ten new joke ranks such as the sexton with a vacuum cleaner and the egg-tapping champion. While you shake, little devils crowd around the basil and go up in smoke under the holy water.
+Shake your phone like a bunch of basil for 30 seconds. Every shake fills the grace bar (*har*). Each time the bar reaches 100%, a demon (*drac*) runs away. The demons you drive out raise your rank, 40 steps from Enoriaș to Super-preot: the app's 30, plus ten new joke ranks such as the sexton with a vacuum cleaner and the egg-tapping champion. While you shake, little devils crowd around the basil and go up in smoke under the holy water, and every 10th round their boss comes himself.
 
 On a computer, or on a phone with no motion sensor, you can tap, click or press Space instead.
 
@@ -28,6 +28,7 @@ Prima și singura aplicație din lume care aduce sfințirea tradițională direc
 - Sunetele aplicației: cântarea bisericească și clopoțeii de la fiecare scuturătură.
 - 40 de ranguri canonice de deblocat, de la Enoriaș, Clopotar musculos și Paracliser cu aspirator până la Arhanghel stagiar și Super-preot.
 - Drăcușori care se adună în jurul busuiocului, sfârâie sub agheasmă și se fac nevăzuți într-un nor de fum, cu ultimul lor cuvânt: „Aoleu!”
+- La fiecare a 10-a rundă vine chiar Scaraoțchi, cu coroană și ochelari de soare: alungă-l înainte să expire timpul și primești 10 draci bonus.
 - Bara de har și un cronometru care se înroșește în ultimele secunde.
 - Butonul Share, ca să le trimiți prietenilor și familiei raportul de exorcizare.
 - Pe calculator sau pe un telefon fără senzor de mișcare, poți da click, atinge ecranul sau apăsa Space.
@@ -41,7 +42,7 @@ You need Node 18 or newer. There's nothing to install to run it: the one library
 ```sh
 npm run dev         # http://localhost:3000, tap mode on phones
 npm run dev:https   # https on port 3443, so phones allow the motion sensor
-npm run check       # syntax-check all scripts, compare the locale files with en.json, check the language pages are up to date
+npm run check       # syntax-check all scripts, check the game modules' imports, compare the locale files with en.json, check the language pages are up to date
 npm run pages       # after changing index.html or a locale file: rewrite the language pages (see SEO)
 npm run vendor      # after npm install or an i18next update: copy its browser build to public/vendor/
 ```
@@ -83,6 +84,7 @@ What only you can do:
 - **Play:** basil in the middle, a 30-second timer ring, a demon counter and the HAR bar. Each banished demon flies off the screen. In the last 5 seconds the timer turns red and the HAR bar pulses red.
 - **Pause:** the button at the top left (or P, or Esc on a computer) pauses the round. Switching to another app or tab pauses it too. The timer stops, the chant fades out, and the pause screen shows a random joke (`pause.jokes` in the locale files), the seconds left and the devils so far. *Continuă* picks up where you left off; *Las dracii în pace* gives up and goes back to the menu without counting the round. The button is off during the 3-2-1 countdown.
 - **Dying imps:** little green devils with pitchforks hop in from the edges and crowd around the basil: three, up to five while you shake hard. Every shake or tap throws drops at one of them (two on a hard flick or during the miracle). A hit imp winces and steams (*tsss*); one more and it goes up in a puff of smoke with X eyes, drops its pitchfork, and sometimes shouts a last word (`play.cries` in the locale files: *Aoleu!*, *Mă topesc!*). When the round ends, the ones left all go up in smoke together. They are only for show: the HAR bar still counts the demons. With reduced motion turned on in the phone's settings they fade in and out instead of hopping and spinning.
+- **The boss:** every 10th round you finish, the devils' boss comes himself: *Scaraoțchi* in Romanian, Beelzebub in English, the archdevil or the "main devil" in the other languages (`boss.*` in the locale files). The countdown warns "Runda 10: vine chiar Scaraoțchi!", and the round before, the results say he is coming next. He drops in over the basil in a crown and sunglasses, fists on his hips, with a health bar at the top of the screen. Every shake or tap throws drops up at him (one more on a hard flick, one more during the miracle); he winces, his sunglasses fly up onto his forehead, and once he is half beaten he sways faster. No imps come while he is there. Drive him out (60 splashes) and he goes up in a big puff of smoke, his crown and sunglasses fly off, and he counts for 10 demons: *Scaraoțchi a fugit! +10*. If time runs out first, he laughs and flies off, and the results say he got away. A round you give up doesn't count, so he waits for you.
 - **Idle taunt:** 3 seconds without a shake or tap and a devil peeks in from the right with a speech bubble (`play.taunts` in the locale files). He tries another line every 4.5 seconds and ducks away at your next shake.
 - **Golden-leaf miracle:** in about 4 rounds out of 10, at a random moment, a golden leaf drifts onto the basil: *Minune! Har dublu!* For 3 seconds the basil and the HAR bar glow gold and every shake counts double. It scares off the taunting devil, too. Add `?miracle` to the address to get it 4 seconds into every round.
 - **Results:** the crying demon, "Ai alungat N draci", and the rank card. When you go up a rank the card turns green ("Ai fost ridicat în rang!"). Below are the Încă am draci and Share!!! buttons. Share uses the phone's share sheet, or copies the text where that isn't available.
@@ -114,7 +116,7 @@ The texts are in `public/locales/<code>.json`, loaded with [i18next](https://www
 - **Plurals** use i18next's endings, chosen by the browser's plural rules. English, Greek and Bulgarian have `_one` and `_other`. Macedonian has the same two, but `_one` also covers 21, 31, 101... (21 ѓавол). Romanian has `_one` (1 drac), `_few` (0, 2–19, 101–119: 2 draci) and `_other` (20 and up: 20 de draci). Serbian has `_one` (1, 21...), `_few` (2–4, 22–24...) and `_other`. Russian and Ukrainian have `_one` (1, 21...: 1 чёрт), `_few` (2–4, 22–24...: 2 чёрта) and `_many` (0, 5–20, 25–30...: 5 чертей); they need no `_other`, which is only for fractions.
 - **`npm run check`** compares every locale file with `en.json`: same keys, same `{{placeholders}}`, lists of the same length, and every plural form the language needs.
 - **In `index.html`,** `data-i18n="key"` sets an element's text, `"[aria-label]key"` an attribute and `"[html]key"` its markup. Join several with `;`.
-- **`index.html` keeps the Romanian text,** so the page reads right before the files load. Each language also has its own pre-translated page (see SEO). Opened straight from disk, the files can't load: the menu stays Romanian and the texts during a round are blank. Use `npm run dev`.
+- **`index.html` keeps the Romanian text,** so the page reads right before the files load. Each language also has its own pre-translated page (see SEO). Opened straight from disk, the game doesn't run (browsers don't load modules or locale files from `file://`): use `npm run dev`.
 - **The rank names** in the other languages are translations of the Romanian stand-ins and joke ranks, adapted to each country (Greek *κόλλυβα*, Bulgarian *помени*, Serbian *даће*, Russian and Ukrainian *поминки* for the funeral-feast regular). Replace all the lists with the app's ranks.
 - **Fonts:** Fredoka (titles, numbers) and Patrick Hand (the hand-lettered buttons) have no Greek or Cyrillic letters. In every language but Romanian and English, the missing letters come from Playpen Sans (titles), Neucha (Cyrillic buttons) and Mynerve (Greek buttons); Romanian and English pages never download them. Playpen Sans is a handwriting font: its д looks like g and its т like m, as in Russian italics, and in Serbian and Bulgarian it also switches to those countries' own handwritten letters (Serbian т looks like ш̄ and п like ū). To turn those Serbian and Bulgarian letters off, add `font-feature-settings: "locl" 0` to the `[lang]` rule at the top of `style.css`.
 
@@ -126,7 +128,16 @@ To add a language: add `public/locales/xx.json` with the same keys as `en.json`,
 |---|---|
 | `public/index.html` | The screens |
 | `public/style.css` | Layout and look |
-| `public/game.js` | Game logic: shake detection, har, demons, ranks, sharing, saving progress, language choice |
+| `public/game/` | The game, as ES modules (no build step; `index.html` loads `main.js`): |
+| `game/main.js` | Entry point: the menu, the language list, sharing, the sheets, the sound button, keys and taps, start-up |
+| `game/config.js` | Every tuning number (see Tuning) |
+| `game/core.js` | What the others share: page elements, texts, saved progress, the round's state, the rank card |
+| `game/round.js` | A round: motion sensor, countdown, shakes and the grace bar, the frame loop, idle taunt, golden-leaf miracle, pause, results |
+| `game/fx.js` | The effects canvas: water drops, sparkles, smoke, the fleeing demon |
+| `game/imps.js` | The little devils around the basil |
+| `game/boss.js` | The boss of every 10th round |
+| `game/sprites.js` | Helpers that draw the devils in SVG and turn each drawing into a ready-to-draw canvas |
+| `scripts/check-modules.js` | Part of `npm run check`: each module's syntax, and that every import exists and is used |
 | `public/i18n.js` | The list of languages; loads the locale files into i18next, picks the browser's language, fills in `data-i18n` texts |
 | `public/locales/` | `ro.json`, `en.json`, `el.json`, `bg.json`, `sr.json`, `mk.json`, `ru.json`, `uk.json`: every text in the game |
 | `scripts/check-locales.js` | Part of `npm run check`: compares the locale files with `en.json` |
@@ -149,7 +160,7 @@ To add a language: add `public/locales/xx.json` with the same keys as `en.json`,
 
 ## Tuning
 
-At the top of `public/game.js`:
+In `public/game/config.js`:
 
 - `ROUND`: seconds per round (30).
 - `WARN`: the last seconds of a round (5). The timer turns red and the grace bar pulses red once a second, the store listing's "visual warning when danger is approaching".
@@ -157,6 +168,7 @@ At the top of `public/game.js`:
 - `MIRACLE_CHANCE`, `MIRACLE_LEN`: share of rounds with a golden-leaf miracle (0.4) and how long its double grace lasts (3000 ms).
 - `HAR_TAP`: % of the bar per tap. `HAR_SHAKE`: % per flick, from a soft flick to a hard one.
 - `SHAKE_ON` / `SHAKE_OFF`: how hard a flick must be, in m/s².
+- `BOSS_EVERY`, `BOSS_HP`, `BOSS_BONUS`: the boss comes every 10th round, takes 60 splashes, and counts for 10 demons when driven out. Add `?boss` to the address to get him every round.
 - `IMPS`: how many imps stand around the basil, from gentle to hard shaking (3 to 5). `IMP_HP`: splashes an imp takes (2; a quarter of them take one, and in the miracle every splash kills). `CRY_CHANCE`: share of dying imps that shout a last word (0.35).
 - `RANKS`: 40. The app has 30; the web version adds ten joke ranks: 8 (Paracliser cu aspirator), 9 to 13 (the candle seller with no change, the holy-water jerrycan hauler, the egg-tapping champion, the coliva eater, the relic-queue veteran), 21 (Sfințitor de Wi-Fi), 36 (Sfânt cu aureolă LED), 37 (Arhanghel stagiar) and 39 (Busuioc Automat 3000).
 - Rank names are `rank.names` in each file in `public/locales/` (see Languages). Ranks 1 (Enoriaș), 5 (Clopotar musculos), 6 (Cântăreț bisericesc afon) and the top, Super-preot (30 in the app, 40 here), come from the app. **The other names from the first 30 are stand-ins: replace them with the app's list.**

@@ -1,0 +1,299 @@
+// A round: the countdown, 30 seconds of shaking (or tapping), the jokes along the way, pause, the end.
+// Every shake fills the grace (har) bar; each full bar drives out one demon (drac).
+import {
+  ROUND, WARN, STEP, GO, SHAKE_ON, SHAKE_OFF, MIN_GAP, HAR_TAP, HAR_SHAKE, ZEAL_WINDOW, ZEAL_FULL,
+  IDLE, TAUNT_SWAP, MIRACLE_CHANCE, MIRACLE_LEN, FORCE_MIRACLE, BOSS_BONUS,
+} from './config.js';
+import { $, el, show, t, buzz, save, store, G, drawHar, drawCount, rankOf, card, menuCard } from './core.js';
+import { layout, hasParts, wipe, resetFx, drawParts, spray, burst, flee } from './fx.js';
+import { strikeImps, stepImps, drawImps, killAllImps, impsLeft, impsDying, clearImps } from './imps.js';
+import { bossRound, startBoss, strikeBoss, stepBoss, drawBoss, bossLeaves, resetBoss, bossFighting, bossBusy, bossMoving, bossBeaten } from './boss.js';
+
+/* ---------- motion sensor ---------- */
+const M = { listening: false, got: false, armed: true, last: 0, gx: 0, gy: 0, gz: 0 };
+function onMotion(e) {
+  let m;
+  const a = e.acceleration;
+  if (a && a.x != null) {
+    m = Math.hypot(a.x, a.y, a.z);
+  } else {
+    const g = e.accelerationIncludingGravity;
+    if (!g || g.x == null) return;
+    M.gx += (g.x - M.gx) * .1; M.gy += (g.y - M.gy) * .1; M.gz += (g.z - M.gz) * .1;   // gravity estimate
+    m = Math.hypot(g.x - M.gx, g.y - M.gy, g.z - M.gz);
+  }
+  M.got = true;
+  if (!G.on) return;
+  const now = performance.now();
+  if (m < SHAKE_OFF) M.armed = true;
+  else if (M.armed && m > SHAKE_ON && now - M.last > MIN_GAP) {
+    M.armed = false;
+    M.last = now;
+    sprinkle(Math.min(1, (m - SHAKE_ON) / 20));
+  }
+}
+// Must be called straight from a tap: iPhones ask for permission here.
+function askMotion() {
+  if (!window.isSecureContext || !('DeviceMotionEvent' in window)) return Promise.resolve(false);
+  const listen = () => {
+    if (!M.listening) { addEventListener('devicemotion', onMotion); M.listening = true; }
+    return true;
+  };
+  if (typeof DeviceMotionEvent.requestPermission === 'function') {
+    try {
+      return DeviceMotionEvent.requestPermission().then(r => (r === 'granted' ? listen() : false), () => false);
+    } catch (e) { return Promise.resolve(false); }
+  }
+  return Promise.resolve(listen());
+}
+
+/* ---------- frame loop (runs only while something moves) ---------- */
+const CIRC = 2 * Math.PI * 44;
+let raf = 0, lastT = 0;
+function loop() { if (!raf) { lastT = 0; raf = requestAnimationFrame(frame); } }
+function frame(now) {
+  const dt = lastT ? Math.min(.05, (now - lastT) / 1000) : 0;
+  lastT = now;
+  if (G.on) {
+    const left = Math.max(0, ROUND - (now - G.t0) / 1000), sec = Math.ceil(left);
+    el.arc.style.strokeDashoffset = (CIRC * (1 - left / ROUND)).toFixed(1);
+    if (sec !== G.sec) {
+      G.sec = sec;
+      el.time.textContent = ':' + String(sec).padStart(2, '0');
+      // the warning starts as the second ticks over, so each pulse lands on a second
+      el.ring.classList.toggle('low', sec <= WARN);
+      el.harBox.classList.toggle('low', sec <= WARN);
+    }
+    const ms = now - G.t0;
+    if (!G.taunting ? ms - G.lastHit > IDLE : ms - G.tauntAt > TAUNT_SWAP) taunt(ms);
+    if (ms >= G.miracleAt) miracle(ms);
+    if (G.miracleEnd && ms >= G.miracleEnd) endMiracle();
+    while (G.hits.length && now - G.hits[0] > ZEAL_WINDOW) G.hits.shift();
+    G.zeal += (Math.min(1, G.hits.length / ZEAL_FULL) - G.zeal) * Math.min(1, dt * 8);
+    if (Math.abs(G.zeal - G.zs) > .03) { G.zs = G.zeal; S.chantZeal(G.zeal); }
+    if (left <= 0) end();
+  }
+  wipe();
+  if (G.on || impsLeft() || bossFighting() || bossMoving()) {
+    const L = layout();
+    stepBoss(dt, L);
+    stepImps(dt, L, !bossBusy());
+    drawBoss(L);
+    drawImps(L);
+  }
+  drawParts(dt);
+  raf = (G.on || G.busy || hasParts() || impsDying() || bossMoving()) ? requestAnimationFrame(frame) : 0;
+}
+
+/* ---------- playing ---------- */
+let swingDir = 1, swingT = 0;
+function swing(p) {
+  swingDir = -swingDir;
+  el.basil.style.transform = `rotate(${swingDir * (10 + p * 16)}deg)`;
+  clearTimeout(swingT);
+  swingT = setTimeout(() => { el.basil.style.transform = ''; }, 140);
+}
+// one shake (p: 0 soft .. 1 hard) or one tap (p = .5)
+export function sprinkle(p) {
+  if (!G.on) return;
+  const now = performance.now();
+  G.hits.push(now);
+  G.lastHit = now - G.t0;
+  if (G.taunting) untaunt();
+  G.har += (G.mode === 'motion' ? HAR_SHAKE[0] + (HAR_SHAKE[1] - HAR_SHAKE[0]) * p : HAR_TAP) * (G.miracleEnd ? 2 : 1);
+  swing(p);
+  S.jingle();
+  spray(5);
+  if (bossFighting()) strikeBoss(p, layout()); else strikeImps(p, layout());
+  while (G.har >= 100) {
+    G.har -= 100;
+    G.n += 1;
+    buzz(35);
+    flee(); burst();
+    drawCount();
+  }
+  drawHar();
+}
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function showCount(text, word) {
+  el.c3.textContent = text;
+  el.c3.className = word ? 'word' : '';
+  void el.c3.offsetWidth;
+  el.c3.classList.add('pop');
+}
+// everything back to the start of a round, or to nothing
+function clearRound() {
+  untaunt();
+  endMiracle();
+  clearImps();
+  resetBoss();
+  resetFx();
+}
+
+export async function begin() {
+  if (G.busy || G.on) return;
+  S.init();
+  const motion = askMotion();          // called inside the tap, before any await
+  const token = ++G.token;
+  G.busy = true;
+  Object.assign(G, { n: 0, har: 0, hits: [], zeal: 0, zs: 0, sec: -1, paused: false, boss: bossRound() });
+  el.paused.hidden = true;
+  el.pauseBtn.disabled = true;        // nothing to pause during the countdown
+  clearRound();
+  G.lastHit = 0;
+  G.miracleAt = FORCE_MIRACLE ? 4000 : Math.random() < MIRACLE_CHANCE ? 6000 + Math.random() * 14000 : Infinity;
+  show(el.play);
+  drawHar(); drawCount();
+  el.time.textContent = ':' + ROUND;
+  el.arc.style.strokeDashoffset = '0';
+  el.ring.classList.remove('low');
+  el.harBox.classList.remove('low');
+  el.hint.textContent = '';
+  el.c3.textContent = '';
+  el.c3hint.textContent = '';
+  el.c3hint.classList.toggle('boss', G.boss);
+  el.count3.hidden = false;
+  loop();
+  const motionOk = await motion;
+  if (token !== G.token) return;
+  const touch = matchMedia('(pointer: coarse)').matches;
+  G.mode = motionOk ? 'motion' : 'tap';
+  const hintFor = mode => t('play.hint.' + (mode === 'motion' ? 'motion'
+    : touch ? (window.isSecureContext ? 'touch' : 'touchHttp')
+    : 'desk'));
+  // in his round, the countdown warns that the boss is coming instead of explaining the controls
+  const hint3 = () => (G.boss ? t('boss.warn', { n: save.games + 1 }) : hintFor(G.mode));
+  el.c3hint.textContent = hint3();
+  S.chantStart((3 * STEP + GO) / 1000, ROUND);   // the chant starts half a second after the tap, as in the app
+  for (const n of ['3', '2', '1']) {
+    showCount(n);
+    await sleep(STEP);
+    if (token !== G.token) return;
+  }
+  if (G.mode === 'motion' && !M.got) G.mode = 'tap';   // no sensor data arrived: fall back to taps
+  el.c3hint.textContent = hint3();
+  showCount(t('play.go'), true);
+  await sleep(GO);
+  if (token !== G.token) return;
+  el.count3.hidden = true;
+  el.hint.textContent = hintFor(G.mode);
+  el.hint.classList.remove('gone');
+  setTimeout(() => el.hint.classList.add('gone'), 2500);
+  G.busy = false;
+  G.on = true;
+  G.t0 = performance.now();
+  M.armed = true;
+  el.pauseBtn.disabled = false;
+  if (G.boss) startBoss();
+  loop();
+}
+
+/* ---------- idle taunt: a devil peeks in when nobody shakes ---------- */
+function taunt(ms) {
+  const lines = t('play.taunts', { returnObjects: true });
+  let i;
+  do { i = Math.floor(Math.random() * lines.length); } while (lines.length > 1 && i === G.tauntIdx);
+  G.tauntIdx = i;
+  el.taunt.textContent = lines[i];
+  el.peek.classList.add('on');
+  G.taunting = true;
+  G.tauntAt = ms;
+}
+function untaunt() {
+  el.peek.classList.remove('on');
+  G.taunting = false;
+}
+
+/* ---------- golden-leaf miracle: a few seconds of double grace ---------- */
+function miracle(ms) {
+  G.miracleAt = Infinity;
+  G.miracleEnd = ms + MIRACLE_LEN;
+  untaunt();                         // the golden leaf scares the devil off
+  G.lastHit = ms;                    // and he stays away while it shines
+  S.miracle();
+  buzz([30, 40, 30]);
+  el.gleaf.classList.remove('go');
+  void el.gleaf.offsetWidth;
+  el.gleaf.classList.add('go');
+  el.miracle.textContent = t('play.miracle');
+  el.miracle.classList.remove('pop');
+  void el.miracle.offsetWidth;
+  el.miracle.classList.add('pop');
+  el.basil.classList.add('gold');
+  el.harBox.classList.add('gold');
+  burst(); burst();
+}
+function endMiracle() {
+  G.miracleEnd = 0;
+  el.miracle.textContent = '';
+  el.basil.classList.remove('gold');
+  el.harBox.classList.remove('gold');
+}
+
+/* ---------- pause: the clock stops, the chant fades, a joke ---------- */
+export function pause() {
+  if (!G.on) return;
+  G.on = false;
+  G.paused = true;
+  G.pausedAt = performance.now();
+  S.chantHold(true);
+  untaunt();
+  const jokes = t('pause.jokes', { returnObjects: true });
+  let j;
+  do { j = Math.floor(Math.random() * jokes.length); } while (jokes.length > 1 && j === G.joke);
+  G.joke = j;
+  el.pzJoke.textContent = jokes[j];
+  el.pzState.textContent = `${t('pause.left', { count: Math.max(1, G.sec) })} · ${t('play.count', { count: G.n })}`;
+  el.paused.hidden = false;
+  $('resume').focus();
+}
+export function resume() {
+  if (!G.paused) return;
+  G.paused = false;
+  el.paused.hidden = true;
+  if (document.activeElement) document.activeElement.blur();   // so Space sprinkles instead of pressing a button
+  G.t0 += performance.now() - G.pausedAt;
+  G.lastHit = performance.now() - G.t0;   // the idle clock starts again after a pause
+  G.hits = [];
+  M.armed = true;
+  S.chantHold(false);
+  G.on = true;
+  loop();
+}
+// give up: back to the menu, the round not counted
+export function quit() {
+  G.token += 1;
+  G.on = false;
+  G.busy = false;
+  G.paused = false;
+  el.paused.hidden = true;
+  clearRound();
+  S.chantStop(.15);
+  el.count3.hidden = true;
+  show(el.menu);
+  menuCard();
+}
+
+function end() {
+  G.on = false;
+  S.chantStop(.08);                // the app cuts the chant when the round ends
+  untaunt();
+  endMiracle();
+  if (killAllImps(layout())) S.poof();   // the imps still standing go up in smoke together, with one poof
+  bossLeaves();
+  buzz([80, 50, 80]);
+  const before = rankOf(save.draci).r;
+  save.draci += G.n;
+  save.games += 1;
+  if (G.n > save.best) save.best = G.n;
+  store();
+  const up = rankOf(save.draci).r > before;
+  $('won').textContent = t('end.won', { count: G.n });
+  // the boss's round: driven out or not; otherwise a warning when he comes next
+  const res = G.boss ? t(bossBeaten() ? 'boss.won' : 'boss.lost', { bonus: BOSS_BONUS }) : bossRound() ? t('boss.next') : '';
+  el.bossRes.textContent = res;
+  el.bossRes.hidden = !res;
+  card('e', save.draci, { label: t(up ? 'rank.promoted' : 'rank.yours'), up, end: true });
+  setTimeout(() => { if (!G.on && !G.busy) { show(el.end); $('again').focus({ preventScroll: true }); } }, 600);
+}

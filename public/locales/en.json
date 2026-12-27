@@ -97,6 +97,14 @@
     ],
     "miracle": "Miracle! Double grace!"
   },
+  "boss": {
+    "name": "Beelzebub",
+    "warn": "Round {{n}}: Beelzebub himself is coming!",
+    "beaten": "Beelzebub fled! +{{bonus}}",
+    "won": "You drove out Beelzebub too! Bonus: +{{bonus}}",
+    "lost": "Beelzebub got away... this time.",
+    "next": "Heads up: Beelzebub comes next round!"
+  },
   "pause": {
     "title": "Holy water break",
     "resume": "Keep going",

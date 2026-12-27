@@ -1,0 +1,150 @@
+// Busuioc Automat 3000, web version. Entry point: the menu, languages, sharing, the controls, boot.
+// Shake the phone (or tap) for 30 seconds to drive out demons; they raise your rank, 40 steps.
+// The modules: config.js (tuning), core.js (shared state), round.js (a round), fx.js (effects canvas),
+// imps.js and boss.js (the devils on it), sprites.js (their drawings). sound.js and i18n.js load first.
+import { RANKS } from './config.js';
+import { $, el, show, t, save, load, store, G, rankOf, menuCard } from './core.js';
+import { begin, pause, resume, quit, sprinkle } from './round.js';
+
+/* ---------- language (i18next, see i18n.js) ---------- */
+// The browser picks the language on the first visit; a choice from the language list is saved and wins.
+function setLang(code) {
+  return I18N.use(code).then(() => {
+    const now = i18next.language;
+    document.documentElement.lang = now;
+    $('lang').textContent = now.toUpperCase();
+    // the tab title and description follow too (each language's page also has them in its HTML, see build-pages.js)
+    document.title = t('seo.title');
+    const desc = document.querySelector('meta[name="description"]');
+    if (desc) desc.content = t('seo.description');
+    I18N.localize();
+    paintLangs();
+    paintMute();
+    menuCard();
+  });
+}
+
+// The language list: every language under its own name, the current one marked.
+const langList = $('lang-list');
+for (const code of I18N.LANGS) {
+  const b = document.createElement('button'), name = document.createElement('span'), tag = document.createElement('b');
+  b.type = 'button';
+  b.lang = code;
+  b.dataset.lang = code;
+  name.textContent = I18N.NAMES[code];
+  tag.textContent = code.toUpperCase();
+  b.append(name, tag);
+  langList.appendChild(document.createElement('li')).appendChild(b);
+}
+const langButtons = [...langList.querySelectorAll('button')];
+function paintLangs() {
+  for (const b of langButtons) b.setAttribute('aria-current', String(b.dataset.lang === i18next.language));
+}
+function openLangs() {
+  el.langs.hidden = false;
+  (langButtons.find(b => b.dataset.lang === i18next.language) || langButtons[0]).focus();
+}
+function closeLangs() { el.langs.hidden = true; $('lang').focus(); }
+function chooseLang(code) {
+  closeLangs();
+  save.lang = code;
+  store();
+  setLang(code).catch(err => console.error('Translations did not load:', err));
+  // keep the address in step, so a copied address opens in this language too
+  try { const u = new URL(location.href); u.searchParams.set('lang', code); history.replaceState(history.state, '', u); } catch (e) { /* ignore */ }
+}
+
+/* ---------- share ---------- */
+let toastT = 0;
+function toast(text) {
+  el.toast.textContent = text;
+  el.toast.classList.add('on');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => el.toast.classList.remove('on'), 2200);
+}
+// Shared links carry the sharer's language (?lang=ro), so friends get the game in it.
+const shareUrl = () => `${location.origin}${location.pathname}?lang=${i18next.language}`;
+async function shareOut(text, copied) {
+  const url = shareUrl();
+  if (navigator.share) {
+    try { await navigator.share({ title: 'Busuioc Automat 3000', text, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(`${text} ${url}`); toast(copied); } catch (e) { toast(`${text} ${url}`); }
+}
+// results: your score and rank
+function share() {
+  const k = rankOf(save.draci);
+  shareOut(t('share.text', { count: G.n, rank: k.name, r: k.r, of: RANKS }), t('share.copied'));
+}
+// menu: an invitation to the game
+const shareGame = () => shareOut(t('share.invite'), t('share.linkCopied'));
+
+/* ---------- sheets: "Ce e asta?!" and "Despre" ---------- */
+let sheetFrom = null;
+function openSheet(kind, from) {
+  sheetFrom = from;
+  $('sh-h').textContent = t(kind === 'what' ? 'sheet.whatTitle' : 'sheet.aboutTitle');
+  $('sh-what').hidden = kind !== 'what';
+  $('sh-about').hidden = kind === 'what';
+  el.sheet.hidden = false;
+  $('sh-ok').focus();
+}
+function closeSheet() { el.sheet.hidden = true; if (sheetFrom) sheetFrom.focus(); }
+
+/* ---------- controls ---------- */
+function paintMute() {
+  S.setMuted(save.mute);
+  const b = $('snd1');
+  b.classList.toggle('muted', save.mute);
+  b.setAttribute('aria-pressed', String(save.mute));
+  if (i18next.isInitialized) b.setAttribute('aria-label', t(save.mute ? 'menu.soundOn' : 'menu.soundOff'));
+}
+$('snd1').addEventListener('click', () => { save.mute = !save.mute; store(); S.init(); paintMute(); });
+$('lang').addEventListener('click', openLangs);
+langList.addEventListener('click', e => { const b = e.target.closest('button'); if (b) chooseLang(b.dataset.lang); });
+// a tap on the dark backdrop closes the list
+el.langs.addEventListener('click', e => { if (e.target === el.langs) closeLangs(); });
+// every button clicks, like the app (this runs after the button's own handler)
+document.addEventListener('click', e => { if (e.target.closest('button')) { S.init(); S.click(); } });
+$('info').addEventListener('click', e => openSheet('about', e.currentTarget));
+$('what').addEventListener('click', e => openSheet('what', e.currentTarget));
+$('sh-ok').addEventListener('click', closeSheet);
+$('go').addEventListener('click', begin);
+$('again').addEventListener('click', begin);
+$('pause').addEventListener('click', pause);
+$('resume').addEventListener('click', resume);
+$('giveup').addEventListener('click', quit);
+// switching apps or tabs mid-round pauses it
+document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+$('home').addEventListener('click', () => { show(el.menu); menuCard(); });
+$('share').addEventListener('click', share);
+$('share-game').addEventListener('click', shareGame);
+el.play.addEventListener('pointerdown', e => {
+  if (!G.on || e.target.closest('button')) return;
+  e.preventDefault();
+  sprinkle(.5);
+});
+addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !el.sheet.hidden) { closeSheet(); return; }
+  if (e.key === 'Escape' && !el.langs.hidden) { closeLangs(); return; }
+  const pauseKey = e.key === 'Escape' || e.key === 'p' || e.key === 'P';
+  if (pauseKey && G.paused) { e.preventDefault(); resume(); return; }
+  if (pauseKey && G.on) { e.preventDefault(); pause(); return; }
+  if (G.on && (e.code === 'Space' || e.code === 'Enter')) {
+    e.preventDefault();
+    if (!e.repeat) sprinkle(.5);
+  }
+});
+
+/* ---------- boot ---------- */
+function start(d) {
+  load(d);
+  paintMute();
+  // setLang also fills in the rank card. Without the locale files the menu keeps its Romanian text.
+  // ?lang=mk in the address wins for this visit; then the saved choice, then the browser
+  setLang(I18N.fromUrl() || save.lang || I18N.detect()).catch(err => console.error('Translations did not load:', err));
+  const hot = window.claude && window.claude.hot;
+  if (hot && hot.snapshot) hot.snapshot(() => ({ save }));
+}
+const hot = window.claude && window.claude.hot;
+if (hot && hot.ready) hot.ready(start); else start(hot ? hot.data || {} : {});

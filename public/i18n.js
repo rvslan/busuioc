@@ -47,6 +47,9 @@ const I18N = (() => {
     resources: { en: { translation: en } },
     interpolation: { escapeValue: false },   // texts go in as textContent; the [html] ones are ours
   }));
+  // If English fails to load before the game asks for a language, that is not an error yet:
+  // use() still rejects, and the game reports it then.
+  ready.catch(() => {});
 
   // Switch to a language, fetching its file first. When two switches overlap, the later one wins.
   let wanted = null;
