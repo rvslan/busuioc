@@ -43,6 +43,7 @@
     basil: $('basil'), count: $('count'), hint: $('hint'), har: $('har'), pct: $('pct'),
     ring: $('ring'), arc: $('arc'), time: $('time'), count3: $('count3'), c3: $('c3'), c3hint: $('c3hint'),
     harBox: document.querySelector('.har'), fx: $('fx'), toast: $('toast'),
+    pauseBtn: $('pause'), paused: $('paused'), pzJoke: $('pz-joke'), pzState: $('pz-state'),
   };
   function show(screen) {
     for (const s of [el.menu, el.play, el.end]) s.classList.toggle('on', s === screen);
@@ -74,7 +75,7 @@
   const menuCard = () => card('m', save.draci, { label: t('rank.canon') });
 
   /* ---------- game state ---------- */
-  const G = { on: false, busy: false, token: 0, t0: 0, sec: -1, n: 0, har: 0, hits: [], zeal: 0, zs: 0, mode: 'tap' };
+  const G = { on: false, busy: false, paused: false, pausedAt: 0, joke: -1, token: 0, t0: 0, sec: -1, n: 0, har: 0, hits: [], zeal: 0, zs: 0, mode: 'tap' };
 
   /* ---------- motion sensor ---------- */
   const M = { listening: false, got: false, armed: true, last: 0, gx: 0, gy: 0, gz: 0 };
@@ -252,7 +253,9 @@
     const motion = askMotion();          // called inside the tap, before any await
     const token = ++G.token;
     G.busy = true;
-    Object.assign(G, { n: 0, har: 0, hits: [], zeal: 0, zs: 0, sec: -1 });
+    Object.assign(G, { n: 0, har: 0, hits: [], zeal: 0, zs: 0, sec: -1, paused: false });
+    el.paused.hidden = true;
+    el.pauseBtn.disabled = true;        // nothing to pause during the countdown
     show(el.play);
     drawHar(); drawCount();
     el.time.textContent = ':' + ROUND;
@@ -291,6 +294,36 @@
     G.on = true;
     G.t0 = performance.now();
     M.armed = true;
+    el.pauseBtn.disabled = false;
+    loop();
+  }
+
+  /* ---------- pause: the clock stops, the chant fades, a joke ---------- */
+  function pause() {
+    if (!G.on) return;
+    G.on = false;
+    G.paused = true;
+    G.pausedAt = performance.now();
+    S.chantHold(true);
+    const jokes = t('pause.jokes', { returnObjects: true });
+    let j;
+    do { j = Math.floor(Math.random() * jokes.length); } while (jokes.length > 1 && j === G.joke);
+    G.joke = j;
+    el.pzJoke.textContent = jokes[j];
+    el.pzState.textContent = `${t('pause.left', { count: Math.max(1, G.sec) })} · ${t('play.count', { count: G.n })}`;
+    el.paused.hidden = false;
+    $('resume').focus();
+  }
+  function resume() {
+    if (!G.paused) return;
+    G.paused = false;
+    el.paused.hidden = true;
+    if (document.activeElement) document.activeElement.blur();   // so Space sprinkles instead of pressing a button
+    G.t0 += performance.now() - G.pausedAt;
+    G.hits = [];
+    M.armed = true;
+    S.chantHold(false);
+    G.on = true;
     loop();
   }
 
@@ -298,6 +331,8 @@
     G.token += 1;
     G.on = false;
     G.busy = false;
+    G.paused = false;
+    el.paused.hidden = true;
     S.chantStop(.15);
     el.count3.hidden = true;
     show(el.menu);
@@ -365,7 +400,11 @@
   $('sh-ok').addEventListener('click', closeSheet);
   $('go').addEventListener('click', begin);
   $('again').addEventListener('click', begin);
-  $('quit').addEventListener('click', quit);
+  $('pause').addEventListener('click', pause);
+  $('resume').addEventListener('click', resume);
+  $('giveup').addEventListener('click', quit);
+  // switching apps or tabs mid-round pauses it
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
   $('home').addEventListener('click', () => { show(el.menu); menuCard(); });
   $('share').addEventListener('click', share);
   el.play.addEventListener('pointerdown', e => {
@@ -375,6 +414,9 @@
   });
   addEventListener('keydown', e => {
     if (e.key === 'Escape' && !el.sheet.hidden) { closeSheet(); return; }
+    const pauseKey = e.key === 'Escape' || e.key === 'p' || e.key === 'P';
+    if (pauseKey && G.paused) { e.preventDefault(); resume(); return; }
+    if (pauseKey && G.on) { e.preventDefault(); pause(); return; }
     if (G.on && (e.code === 'Space' || e.code === 'Enter')) {
       e.preventDefault();
       if (!e.repeat) sprinkle(.5);

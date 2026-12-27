@@ -57,6 +57,7 @@ Either:
 
 - **Menu:** logo, Sfințește, Ce e asta?!, the rank card (*Rang canonic*), the language button (RO/EN), sound toggle (bell) and an about panel (i).
 - **Play:** basil in the middle, a 30-second timer ring, a demon counter and the HAR bar. Each banished demon flies off the screen. In the last 5 seconds the timer turns red and the HAR bar pulses red.
+- **Pause:** the button at the top left (or P, or Esc on a computer) pauses the round. Switching to another app or tab pauses it too. The timer stops, the chant fades out, and the pause screen shows a random joke (`pause.jokes` in the locale files), the seconds left and the devils so far. *Continuă* picks up where you left off; *Las dracii în pace* gives up and goes back to the menu without counting the round. The button is off during the 3-2-1 countdown.
 - **Results:** the crying demon, "Ai alungat N draci", and the rank card. When you go up a rank the card turns green ("Ai fost ridicat în rang!"). Below are the Încă am draci and Share!!! buttons. Share uses the phone's share sheet, or copies the text where that isn't available.
 
 ## Languages
@@ -87,12 +88,16 @@ To add a language, add `public/locales/xx.json` with the same keys, add `'xx'` t
 | `public/vendor/` | `i18next.min.js`, i18next's browser build, and its MIT license; copied by `npm run vendor` |
 | `public/sound.js` | Sound: plays the app's recordings, with a synthesized chant as a fallback |
 | `public/img/` | `logo.webp`, `demon-cry.webp`, `basil.webp` |
+| `art/` | `basil.svg`, the basil drawing, and `draw-basil.mjs`, the script that draws it |
 | `public/sounds/` | The app's chant loop, jingle and click (see Sound) |
 | `server.js` | Local server (HTTP or HTTPS) for testing on a computer or phone |
 | `package.json` | npm scripts; i18next as a dev dependency, only to refresh `public/vendor/` |
 | `vercel.json` | Vercel settings: serve `public/`, no build |
 
-**The images are stand-ins.** They were cut out of the Play Store screenshots, with the background removed. For sharper art, replace them with the original PNG or WebP files from the Android project, keeping the same file names. The page needs no other change.
+**The basil is redrawn; the logo and demon are stand-ins.**
+
+- **The basil** is a cartoon drawing with dark outlines, to match the logo and the demon. `node art/draw-basil.mjs` draws it to `art/basil.svg`, and `public/img/basil.webp` is that drawing exported at 2× (696×1272). The script's header gives the export command. The game shows it at 348×636 or smaller and swings it around a point at 92% of its height, so a new drawing should keep that frame and keep the handle at the bottom.
+- **The logo and demon** were cut out of the Play Store screenshots, with the background removed. For sharper art, replace them with the original PNG or WebP files from the Android project, keeping the same file names. The page needs no other change.
 
 ## Tuning
 
@@ -130,7 +135,7 @@ If the files can't load (for example when `index.html` is opened straight from d
 
 ## License
 
-The code is under the MIT license (see `LICENSE`). The images in `public/img/`, the sounds in `public/sounds/`, and the Busuioc Automat 3000 name and logo are © 2026 RUSLAN, all rights reserved. They are not covered by the MIT license.
+The code is under the MIT license (see `LICENSE`). The images in `public/img/` and `art/`, the sounds in `public/sounds/`, and the Busuioc Automat 3000 name and logo are © 2026 RUSLAN, all rights reserved. They are not covered by the MIT license.
 
 ## Keywords
 

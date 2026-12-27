@@ -22,17 +22,41 @@
     "leftEnd_other": "{{count}} more devils to the next rank",
     "top": "You can't go any higher than this.",
     "names": [
-      "Parishioner", "Parishioner with a Candle", "Choir-Stall Granny", "Candle Lighter", "Muscular Bell Ringer",
-      "Tone-Deaf Cantor", "Sleepy Sexton", "Banner Bearer", "Subdeacon", "Thunder-Voiced Deacon",
-      "Village Priest", "Priest with a Dacia", "Apartment-Block Confessor", "Car Blesser", "Archpriest",
-      "Cross-Bearing Economos", "Weekend Exorcist", "Hieromonk", "Hegumen", "Archimandrite",
-      "Elder of the Mountain", "Auxiliary Bishop", "Bishop", "Archbishop", "Metropolitan",
-      "Patriarch on Probation", "Patriarch", "Saint in the Making", "Mega-Priest", "Super-Priest"
+      "Parishioner",
+      "Parishioner with a Candle",
+      "Choir-Stall Granny",
+      "Candle Lighter",
+      "Muscular Bell Ringer",
+      "Tone-Deaf Cantor",
+      "Sleepy Sexton",
+      "Banner Bearer",
+      "Subdeacon",
+      "Thunder-Voiced Deacon",
+      "Village Priest",
+      "Priest with a Dacia",
+      "Apartment-Block Confessor",
+      "Car Blesser",
+      "Archpriest",
+      "Cross-Bearing Economos",
+      "Weekend Exorcist",
+      "Hieromonk",
+      "Hegumen",
+      "Archimandrite",
+      "Elder of the Mountain",
+      "Auxiliary Bishop",
+      "Bishop",
+      "Archbishop",
+      "Metropolitan",
+      "Patriarch on Probation",
+      "Patriarch",
+      "Saint in the Making",
+      "Mega-Priest",
+      "Super-Priest"
     ]
   },
   "play": {
     "label": "Consecration",
-    "stop": "Stop",
+    "pause": "Pause",
     "basil": "A bunch of basil",
     "grace": "Grace",
     "count_one": "{{count}} devil cast out",
@@ -44,6 +68,23 @@
       "touchHttp": "Tap fast! Shaking needs HTTPS.",
       "desk": "Click or press Space, fast!"
     }
+  },
+  "pause": {
+    "title": "Holy water break",
+    "resume": "Keep going",
+    "quit": "Leave the devils alone",
+    "left_one": "{{count}} second left",
+    "left_other": "{{count}} seconds left",
+    "jokes": [
+      "The devils lit a cigarette. They'll wait.",
+      "The basil stepped out for a coffee.",
+      "Father went out to move his Dacia.",
+      "The devils are doing push-ups in the meantime.",
+      "The devils are betting on how long you'll last.",
+      "Breaks don't count against your penance.",
+      "One devil asked if he can go to the bathroom.",
+      "The muscular bell ringer is on a protein break."
+    ]
   },
   "end": {
     "label": "Result",

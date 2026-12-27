@@ -24,17 +24,41 @@
     "leftEnd_other": "Mai ai {{count}} de draci până la următorul rang",
     "top": "Mai sus de atât nu se poate.",
     "names": [
-      "Enoriaș", "Enoriaș cu lumânare", "Babă din strană", "Aprinzător de lumânări", "Clopotar musculos",
-      "Cântăreț bisericesc afon", "Paracliser somnoros", "Purtător de prapur", "Ipodiacon", "Diacon cu voce de tunet",
-      "Preot de țară", "Preot cu Logan", "Duhovnic de bloc", "Sfințitor de mașini", "Protopop",
-      "Iconom stavrofor", "Exorcist de weekend", "Ieromonah", "Egumen", "Arhimandrit",
-      "Starețul muntelui", "Episcop vicar", "Episcop", "Arhiepiscop", "Mitropolit",
-      "Patriarh în probă", "Patriarh", "Sfânt în devenire", "Mega-preot", "Super-preot"
+      "Enoriaș",
+      "Enoriaș cu lumânare",
+      "Babă din strană",
+      "Aprinzător de lumânări",
+      "Clopotar musculos",
+      "Cântăreț bisericesc afon",
+      "Paracliser somnoros",
+      "Purtător de prapur",
+      "Ipodiacon",
+      "Diacon cu voce de tunet",
+      "Preot de țară",
+      "Preot cu Logan",
+      "Duhovnic de bloc",
+      "Sfințitor de mașini",
+      "Protopop",
+      "Iconom stavrofor",
+      "Exorcist de weekend",
+      "Ieromonah",
+      "Egumen",
+      "Arhimandrit",
+      "Starețul muntelui",
+      "Episcop vicar",
+      "Episcop",
+      "Arhiepiscop",
+      "Mitropolit",
+      "Patriarh în probă",
+      "Patriarh",
+      "Sfânt în devenire",
+      "Mega-preot",
+      "Super-preot"
     ]
   },
   "play": {
     "label": "Sfințire",
-    "stop": "Oprește",
+    "pause": "Pauză",
     "basil": "Mănunchi de busuioc",
     "grace": "Har",
     "count_one": "{{count}} drac alungat",
@@ -47,6 +71,24 @@
       "touchHttp": "Atinge rapid! Scuturatul cere HTTPS.",
       "desk": "Dă click sau apasă Space, repede!"
     }
+  },
+  "pause": {
+    "title": "Pauză de agheasmă",
+    "resume": "Continuă",
+    "quit": "Las dracii în pace",
+    "left_one": "Mai e {{count}} secundă",
+    "left_few": "Mai sunt {{count}} secunde",
+    "left_other": "Mai sunt {{count}} de secunde",
+    "jokes": [
+      "Dracii și-au aprins o țigară. Te așteaptă.",
+      "Busuiocul a ieșit la o cafea.",
+      "Părintele a ieșit să-și mute Loganul.",
+      "Dracii profită și fac flotări.",
+      "Dracii fac pariuri pe cât mai reziști.",
+      "Pauza nu se scade din canon.",
+      "Un drac a întrebat dacă are voie la toaletă.",
+      "Clopotarul musculos ia o pauză de proteine."
+    ]
   },
   "end": {
     "label": "Rezultat",

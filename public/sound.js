@@ -132,7 +132,7 @@ const S = {
     const out = c.createGain(), t0 = c.currentTime + CHANT_DELAY;
     out.gain.value = VOL;
     out.connect(this.master);
-    const n = this.chant = { out, t0, srcs: [], stopAt: 0 };
+    const n = this.chant = { out, t0, srcs: [], stopAt: 0, level: VOL };
     n.stop = end => { n.srcs.forEach(s => { try { s.stop(end); } catch (e) { /* not started */ } }); };
     this.ready.loop.then(buf => {
       if (this.chant !== n) return;
@@ -158,6 +158,16 @@ const S = {
     const t = Math.max(this.ctx.currentTime, n.t1);
     n.mel.g.gain.setTargetAtTime(.45 + z * .75, t, .15);
     n.hi.g.gain.setTargetAtTime(z >= .85 ? .55 : 0, t, .25);
+  },
+
+  // Pause: fade the chant out, and back in on resume. The loop runs on silently; a looped chant hides that.
+  chantHold(on) {
+    const n = this.chant, c = this.ctx;
+    if (!n || !c) return;
+    const t = c.currentTime, g = n.out.gain;
+    g.cancelScheduledValues(t);
+    g.setValueAtTime(Math.max(.0001, g.value), t);
+    g.exponentialRampToValueAtTime(on ? .0001 : n.level, t + (on ? .12 : .3));
   },
 
   chantStop(fade = .08) {
@@ -248,7 +258,7 @@ const S = {
       at += len;
     }
     const voices = [ison, ison2, mel, hi];
-    this.chant = { out, mel, hi, t1, stop: end => voices.forEach(v => { v.oscs.forEach(o => o.stop(end)); v.lfo.stop(end); }) };
+    this.chant = { out, mel, hi, t1, level: .35, stop: end => voices.forEach(v => { v.oscs.forEach(o => o.stop(end)); v.lfo.stop(end); }) };
     this.chantZeal(0);
   },
 };
