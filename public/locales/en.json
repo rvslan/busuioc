@@ -67,7 +67,17 @@
       "touch": "Tap the screen as fast as you can!",
       "touchHttp": "Tap fast! Shaking needs HTTPS.",
       "desk": "Click or press Space, fast!"
-    }
+    },
+    "taunts": [
+      "What happened? Hand fell asleep?",
+      "Come on, father, we're dozing off!",
+      "That's it? Grandma sprinkles harder.",
+      "We've moved in. Thanks for the break!",
+      "Is your basil made of plastic?",
+      "Hee-hee! Nobody sprinkling anymore?",
+      "The devils are laughing at you."
+    ],
+    "miracle": "Miracle! Double grace!"
   },
   "pause": {
     "title": "Holy water break",

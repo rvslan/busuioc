@@ -120,6 +120,12 @@ const S = {
 
   click() { this.sample('click'); },
 
+  // the golden-leaf miracle: the jingle bells under a bright rising arpeggio
+  miracle() {
+    this.jingle();
+    [1047, 1319, 1568, 2093].forEach((f, i) => this.note(f, .55, { type: 'triangle', vol: .09, at: .04 + i * .075 }));
+  },
+
   /* ---------- chant ---------- */
 
   // Starts the chant loop CHANT_DELAY s from now. If the file is still loading, it joins

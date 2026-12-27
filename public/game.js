@@ -7,6 +7,11 @@
   /* ---------- tuning ---------- */
   const ROUND = 30;            // seconds per round
   const WARN = 5;              // last seconds: the timer turns red and the grace bar pulses red
+  const IDLE = 3000;           // ms without a shake or tap before a devil peeks in to taunt you
+  const TAUNT_SWAP = 4500;     // ms before the devil tries another line, if you still do nothing
+  const MIRACLE_CHANCE = .4;   // share of rounds with a golden-leaf miracle
+  const MIRACLE_LEN = 3000;    // ms of double grace
+  const FORCE_MIRACLE = /[?&]miracle\b/.test(location.search);   // add ?miracle to the address to see it every round
   const SHAKE_ON = 12;         // m/s² of acceleration that counts as a flick
   const SHAKE_OFF = 6;         // must drop below this before the next flick counts
   const MIN_GAP = 110;         // ms between two flicks from the sensor
@@ -44,6 +49,7 @@
     ring: $('ring'), arc: $('arc'), time: $('time'), count3: $('count3'), c3: $('c3'), c3hint: $('c3hint'),
     harBox: document.querySelector('.har'), fx: $('fx'), toast: $('toast'),
     pauseBtn: $('pause'), paused: $('paused'), pzJoke: $('pz-joke'), pzState: $('pz-state'),
+    peek: $('peek'), taunt: $('taunt'), gleaf: $('gleaf'), miracle: $('miracle'),
   };
   function show(screen) {
     for (const s of [el.menu, el.play, el.end]) s.classList.toggle('on', s === screen);
@@ -75,7 +81,11 @@
   const menuCard = () => card('m', save.draci, { label: t('rank.canon') });
 
   /* ---------- game state ---------- */
-  const G = { on: false, busy: false, paused: false, pausedAt: 0, joke: -1, token: 0, t0: 0, sec: -1, n: 0, har: 0, hits: [], zeal: 0, zs: 0, mode: 'tap' };
+  const G = {
+    on: false, busy: false, paused: false, pausedAt: 0, joke: -1, token: 0, t0: 0, sec: -1, n: 0, har: 0, hits: [], zeal: 0, zs: 0, mode: 'tap',
+    // round time in ms (it stops while paused): last shake or tap, the taunt, the miracle
+    lastHit: 0, taunting: false, tauntAt: 0, tauntIdx: -1, miracleAt: Infinity, miracleEnd: 0,
+  };
 
   /* ---------- motion sensor ---------- */
   const M = { listening: false, got: false, armed: true, last: 0, gx: 0, gy: 0, gz: 0 };
@@ -185,6 +195,10 @@
         el.ring.classList.toggle('low', sec <= WARN);
         el.harBox.classList.toggle('low', sec <= WARN);
       }
+      const ms = t - G.t0;
+      if (!G.taunting ? ms - G.lastHit > IDLE : ms - G.tauntAt > TAUNT_SWAP) taunt(ms);
+      if (ms >= G.miracleAt) miracle(ms);
+      if (G.miracleEnd && ms >= G.miracleEnd) endMiracle();
       while (G.hits.length && t - G.hits[0] > ZEAL_WINDOW) G.hits.shift();
       G.zeal += (Math.min(1, G.hits.length / ZEAL_FULL) - G.zeal) * Math.min(1, dt * 8);
       if (Math.abs(G.zeal - G.zs) > .03) { G.zs = G.zeal; S.chantZeal(G.zeal); }
@@ -224,8 +238,11 @@
   }
   function sprinkle(p) {
     if (!G.on) return;
-    G.hits.push(performance.now());
-    G.har += G.mode === 'motion' ? HAR_SHAKE[0] + (HAR_SHAKE[1] - HAR_SHAKE[0]) * p : HAR_TAP;
+    const now = performance.now();
+    G.hits.push(now);
+    G.lastHit = now - G.t0;
+    if (G.taunting) untaunt();
+    G.har += (G.mode === 'motion' ? HAR_SHAKE[0] + (HAR_SHAKE[1] - HAR_SHAKE[0]) * p : HAR_TAP) * (G.miracleEnd ? 2 : 1);
     swing(p);
     S.jingle();
     spray(5);
@@ -256,6 +273,10 @@
     Object.assign(G, { n: 0, har: 0, hits: [], zeal: 0, zs: 0, sec: -1, paused: false });
     el.paused.hidden = true;
     el.pauseBtn.disabled = true;        // nothing to pause during the countdown
+    untaunt();
+    endMiracle();
+    G.lastHit = 0;
+    G.miracleAt = FORCE_MIRACLE ? 4000 : Math.random() < MIRACLE_CHANCE ? 6000 + Math.random() * 14000 : Infinity;
     show(el.play);
     drawHar(); drawCount();
     el.time.textContent = ':' + ROUND;
@@ -298,6 +319,48 @@
     loop();
   }
 
+  /* ---------- idle taunt: a devil peeks in when nobody shakes ---------- */
+  function taunt(ms) {
+    const lines = t('play.taunts', { returnObjects: true });
+    let i;
+    do { i = Math.floor(Math.random() * lines.length); } while (lines.length > 1 && i === G.tauntIdx);
+    G.tauntIdx = i;
+    el.taunt.textContent = lines[i];
+    el.peek.classList.add('on');
+    G.taunting = true;
+    G.tauntAt = ms;
+  }
+  function untaunt() {
+    el.peek.classList.remove('on');
+    G.taunting = false;
+  }
+
+  /* ---------- golden-leaf miracle: a few seconds of double grace ---------- */
+  function miracle(ms) {
+    G.miracleAt = Infinity;
+    G.miracleEnd = ms + MIRACLE_LEN;
+    untaunt();                         // the golden leaf scares the devil off
+    G.lastHit = ms;                    // and he stays away while it shines
+    S.miracle();
+    buzz([30, 40, 30]);
+    el.gleaf.classList.remove('go');
+    void el.gleaf.offsetWidth;
+    el.gleaf.classList.add('go');
+    el.miracle.textContent = t('play.miracle');
+    el.miracle.classList.remove('pop');
+    void el.miracle.offsetWidth;
+    el.miracle.classList.add('pop');
+    el.basil.classList.add('gold');
+    el.harBox.classList.add('gold');
+    burst(); burst();
+  }
+  function endMiracle() {
+    G.miracleEnd = 0;
+    el.miracle.textContent = '';
+    el.basil.classList.remove('gold');
+    el.harBox.classList.remove('gold');
+  }
+
   /* ---------- pause: the clock stops, the chant fades, a joke ---------- */
   function pause() {
     if (!G.on) return;
@@ -305,6 +368,7 @@
     G.paused = true;
     G.pausedAt = performance.now();
     S.chantHold(true);
+    untaunt();
     const jokes = t('pause.jokes', { returnObjects: true });
     let j;
     do { j = Math.floor(Math.random() * jokes.length); } while (jokes.length > 1 && j === G.joke);
@@ -320,6 +384,7 @@
     el.paused.hidden = true;
     if (document.activeElement) document.activeElement.blur();   // so Space sprinkles instead of pressing a button
     G.t0 += performance.now() - G.pausedAt;
+    G.lastHit = performance.now() - G.t0;   // the idle clock starts again after a pause
     G.hits = [];
     M.armed = true;
     S.chantHold(false);
@@ -333,6 +398,8 @@
     G.busy = false;
     G.paused = false;
     el.paused.hidden = true;
+    untaunt();
+    endMiracle();
     S.chantStop(.15);
     el.count3.hidden = true;
     show(el.menu);
@@ -342,6 +409,8 @@
   function end() {
     G.on = false;
     S.chantStop(.08);                // the app cuts the chant when the round ends
+    untaunt();
+    endMiracle();
     buzz([80, 50, 80]);
     const before = rankOf(save.draci).r;
     save.draci += G.n;

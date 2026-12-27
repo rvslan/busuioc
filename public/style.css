@@ -188,6 +188,42 @@ img { max-width: 100%; display: block; }
 .won { margin: 6px 0 22px; font: 600 clamp(32px, 10vw, 42px)/1.1 Fredoka, sans-serif; color: var(--gold-hi); text-align: center; }
 #end .btns { margin: 28px 0 8px; }
 
+/* idle taunt: the devil slides in from the right edge and snickers */
+.peek { position: absolute; right: 0; top: 41%; z-index: 4; width: 104px; height: 104px; pointer-events: none; }
+.imp { width: 104px; height: 104px; transform: translateX(115%) rotate(-14deg); transition: transform .35s cubic-bezier(.3, 1.5, .5, 1); }
+.imp svg { display: block; width: 100%; height: 100%; }
+.peek.on .imp { transform: translateX(30%) rotate(-14deg); }
+.peek.on .imp svg { animation: snicker .45s ease-in-out .35s infinite alternate; }
+@keyframes snicker { from { transform: rotate(-5deg); } to { transform: rotate(4deg) translateY(-3px); } }
+.taunt {
+  position: absolute; right: 66px; bottom: 82px; width: max-content; max-width: min(210px, 56vw); margin: 0;
+  padding: 9px 13px 8px; background: var(--cream); color: var(--line);
+  border: 2px solid var(--line); border-radius: 14px 14px 4px 14px;
+  box-shadow: 3px 3px 0 0 var(--edge), 3px 3px 0 2px var(--line);
+  font: 800 15px/1.25 Nunito, system-ui, sans-serif; text-align: left;
+  opacity: 0; transform: scale(.6); transform-origin: 100% 100%; transition: opacity .2s, transform .25s cubic-bezier(.3, 1.5, .5, 1);
+}
+.peek.on .taunt { opacity: 1; transform: none; transition-delay: .15s; }
+
+/* golden-leaf miracle: the leaf drifts down onto the basil, then everything glows gold */
+.gold-leaf { position: absolute; left: 50%; top: 0; z-index: 4; width: 64px; height: 32px; opacity: 0; pointer-events: none; }
+.gold-leaf.go { animation: drift 1.1s ease-in forwards; }
+@keyframes drift {
+  0% { opacity: 1; transform: translate(-50%, 60px) rotate(-30deg); }
+  30% { transform: translate(-5%, 150px) rotate(22deg); }
+  62% { transform: translate(-90%, 230px) rotate(-16deg); }
+  100% { opacity: 0; transform: translate(-50%, 300px) rotate(8deg) scale(.5); }
+}
+.miracle { position: absolute; left: 0; right: 0; top: 17%; z-index: 4; margin: 0; text-align: center; pointer-events: none;
+  font: 700 34px/1.1 Fredoka, sans-serif; color: var(--gold-hi); text-shadow: 0 2px 0 var(--line), 0 0 18px rgba(245, 197, 66, .6); }
+.miracle:empty { display: none; }
+.miracle.pop { animation: pop .35s ease-out; }
+.basil.gold { filter: drop-shadow(0 0 10px #f5c542) drop-shadow(0 0 3px #fff3a8); }
+.har.gold .har-bar { box-shadow: 0 0 0 2px #f5c542, 0 0 18px 3px rgba(245, 197, 66, .55); }
+.har.gold .har-bar i { background: linear-gradient(90deg, #e2b134, #fff1a0, #e2b134) 0 0 / 200% 100%; animation: shimmer .8s linear infinite; }
+.har.gold .har-top b { color: #fff1a0; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+
 /* sheet */
 .sheet {
   position: absolute; inset: 0; z-index: 10;

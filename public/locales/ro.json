@@ -70,7 +70,17 @@
       "touch": "Atinge ecranul cât de repede poți!",
       "touchHttp": "Atinge rapid! Scuturatul cere HTTPS.",
       "desk": "Dă click sau apasă Space, repede!"
-    }
+    },
+    "taunts": [
+      "Ce s-a întâmplat? Ți-a amorțit mâna?",
+      "Hai, părinte, că adormim!",
+      "Asta-i tot? Bunica stropea mai tare.",
+      "Ne-am mutat aici. Mersi de pauză!",
+      "Busuiocul tău e de plastic?",
+      "Hi-hi! Nu mai stropește nimeni?",
+      "Dracii râd de tine."
+    ],
+    "miracle": "Minune! Har dublu!"
   },
   "pause": {
     "title": "Pauză de agheasmă",

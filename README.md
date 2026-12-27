@@ -58,6 +58,8 @@ Either:
 - **Menu:** logo, Sfințește, Ce e asta?!, the rank card (*Rang canonic*), the language button (RO/EN), sound toggle (bell) and an about panel (i).
 - **Play:** basil in the middle, a 30-second timer ring, a demon counter and the HAR bar. Each banished demon flies off the screen. In the last 5 seconds the timer turns red and the HAR bar pulses red.
 - **Pause:** the button at the top left (or P, or Esc on a computer) pauses the round. Switching to another app or tab pauses it too. The timer stops, the chant fades out, and the pause screen shows a random joke (`pause.jokes` in the locale files), the seconds left and the devils so far. *Continuă* picks up where you left off; *Las dracii în pace* gives up and goes back to the menu without counting the round. The button is off during the 3-2-1 countdown.
+- **Idle taunt:** 3 seconds without a shake or tap and a devil peeks in from the right with a speech bubble (`play.taunts` in the locale files). He tries another line every 4.5 seconds and ducks away at your next shake.
+- **Golden-leaf miracle:** in about 4 rounds out of 10, at a random moment, a golden leaf drifts onto the basil: *Minune! Har dublu!* For 3 seconds the basil and the HAR bar glow gold and every shake counts double. It scares off the taunting devil, too. Add `?miracle` to the address to get it 4 seconds into every round.
 - **Results:** the crying demon, "Ai alungat N draci", and the rank card. When you go up a rank the card turns green ("Ai fost ridicat în rang!"). Below are the Încă am draci and Share!!! buttons. Share uses the phone's share sheet, or copies the text where that isn't available.
 
 ## Languages
@@ -105,6 +107,8 @@ At the top of `public/game.js`:
 
 - `ROUND`: seconds per round (30).
 - `WARN`: the last seconds of a round (5). The timer turns red and the grace bar pulses red once a second, the store listing's "visual warning when danger is approaching".
+- `IDLE`, `TAUNT_SWAP`: ms of doing nothing before the devil taunts (3000), and before he tries another line (4500).
+- `MIRACLE_CHANCE`, `MIRACLE_LEN`: share of rounds with a golden-leaf miracle (0.4) and how long its double grace lasts (3000 ms).
 - `HAR_TAP`: % of the bar per tap. `HAR_SHAKE`: % per flick, from a soft flick to a hard one.
 - `SHAKE_ON` / `SHAKE_OFF`: how hard a flick must be, in m/s².
 - Rank names are `rank.names` in `public/locales/ro.json` and `en.json` (see Languages). Only ranks 1 (Enoriaș), 5 (Clopotar musculos), 6 (Cântăreț bisericesc afon) and 30 (Super-preot) come from the app. **The others are stand-ins: replace them with the app's list.**
