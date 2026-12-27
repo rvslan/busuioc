@@ -1,11 +1,13 @@
 // Writes the files that let search engines and link previews see each language
-// (`npm run pages`; `npm run check` runs it with --check, which writes nothing and fails if a file is out of date):
+// (`npm run pages`; `npm run check` runs it with --check, which writes nothing and fails if a file kept in
+// git is out of date). Vercel runs it on every deploy (buildCommand in vercel.json), and npm run dev first:
 //
 //   public/index.html          its search block, between <!-- seo --> and <!-- /seo -->: title, description,
 //                              canonical address, the other languages (hreflang), link-preview tags, structured data
 //   public/index.<code>.html   one page per language: index.html with that language's search block and its
 //                              menu, sheets and buttons already translated, for crawlers and previews that don't
 //                              run scripts. Vercel serves it for /?lang=<code> (see the routes in vercel.json).
+//                              Not kept in git (.gitignore): each deploy writes them fresh, so --check skips them.
 //   public/sitemap.xml         every language's address, with its alternates
 //   vercel.json                its "routes": /?lang=<code> to public/index.<code>.html (server.js follows them too).
 //                              They are routes, not rewrites, because Vercel applies rewrites only after looking
@@ -174,8 +176,10 @@ const SW = /\/\* files: [^*]*\*\/[\s\S]*?\/\* \/files \*\//;
 const NOT_OFFLINE = /^(sw\.js|sitemap\.xml|robots\.txt|llms\.txt|google\w*\.html|img\/share\.jpg|img\/icon-(?!192\.)[\w-]+\.png|vendor\/.*\.txt|fonts\/.*)$|(^|\/)\./;
 const walk = (dir, base = '') => readdirSync(new URL(dir, root), { withFileTypes: true })
   .flatMap(d => (d.isDirectory() ? walk(`${dir}${d.name}/`, `${base}${d.name}/`) : [base + d.name]));
+// (language pages left on disk from an earlier run don't count: only this run's, so a deploy agrees)
 const ours = Object.keys(files).filter(p => p.startsWith('public/')).map(p => p.slice('public/'.length));
-const offline = [...new Set([...walk('public/'), ...ours])].filter(f => !NOT_OFFLINE.test(f)).sort();
+const onDisk = walk('public/').filter(f => !/^index\.\w+\.html$/.test(f));
+const offline = [...new Set([...onDisk, ...ours])].filter(f => !NOT_OFFLINE.test(f)).sort();
 const hash = createHash('sha256');
 for (const f of offline) hash.update(f + '\0').update(files['public/' + f] ?? readFileSync(new URL('public/' + f, root))).update('\0');
 const sw = read('public/sw.js');
@@ -189,8 +193,11 @@ files['public/sw.js'] = sw.replace(SW, () => [
   '/* /files */',
 ].join('\n'));
 
+// the language pages aren't kept in git, so a check doesn't ask for them (npm run pages writes them)
+const built = path => /^public\/index\.\w+\.html$/.test(path);
 const stale = [];
 for (const [path, text] of Object.entries(files)) {
+  if (check && built(path)) continue;
   let now = null;
   try { now = read(path); } catch (e) { /* new file */ }
   if (now === text) continue;

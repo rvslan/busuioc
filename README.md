@@ -49,10 +49,10 @@ Scutură cu credință și alungă toate grijile!
 You need Node 18 or newer. There's nothing to install to run it: the one library, i18next, is already copied into `public/vendor/`.
 
 ```sh
-npm run dev         # http://localhost:3000, tap mode on phones
+npm run dev         # writes the language pages, then http://localhost:3000, tap mode on phones
 npm run dev:https   # https on port 3443, so phones allow the motion sensor
-npm run check       # syntax-check all scripts, check the game modules' imports, compare the locale files with en.json, check the language pages are up to date
-npm run pages       # after changing anything in public/: rewrite the language pages (see SEO) and the offline copy's list (see Install and offline)
+npm run check       # syntax-check all scripts, check the game modules' imports, compare the locale files with en.json, check the files npm run pages keeps in git are up to date
+npm run pages       # after changing anything in public/: write the language pages (see SEO) and the offline copy's list (see Install and offline)
 npm run vendor      # after npm install or an i18next update: copy its browser build to public/vendor/
 ```
 
@@ -60,7 +60,7 @@ The server prints the address to open on your phone (same Wi-Fi). **Phones only 
 
 ## Deploy to Vercel
 
-The whole game runs in the player's browser: shake detection, sound and drawing. So Vercel serves `public/` as static files, with no build step and no server code. `vercel.json` tells it so. Vercel gives every deployment HTTPS, so shaking works on phones with no certificate warning.
+The whole game runs in the player's browser: shake detection, sound and drawing. So Vercel serves `public/` as static files, with no server code. Its one build step, `npm run pages && npm run check` (`buildCommand` in `vercel.json`), writes the language pages, which aren't kept in git, and checks everything: a broken locale file (invalid JSON, a missing text) stops the deploy, and the last good version stays live. Vercel gives every deployment HTTPS, so shaking works on phones with no certificate warning.
 
 Either:
 
@@ -69,7 +69,7 @@ Either:
 
 Production is **https://busuioc.vercel.app** (the Vercel project is named `busuioc`, like the repository). The project's first address, busuioc-automat-3000.vercel.app, still works.
 
-After changing anything in `public/`, run `npm run pages` before you commit: it gives the service worker a new version, so installed copies update (see Install and offline). `npm run check` fails until you do.
+After changing anything in `public/`, run `npm run pages` before you commit: it gives the service worker a new version, so installed copies update (see Install and offline). `npm run check` fails until you do. The deploy runs it too, so a text fixed straight on GitHub still goes live complete.
 
 `server.js` is only for local testing. Vercel doesn't run it, but it follows the `routes` in `vercel.json` the way Vercel does, so `/?lang=el` gets the Greek page locally too.
 
@@ -86,11 +86,11 @@ The game is a PWA: it installs on the phone's home screen like an app and plays 
 
 So that people find the game on Google (and Bing, DuckDuckGo, Yandex) in every language, and so shared links preview in the sharer's language:
 
-- **One address per language:** `/?lang=ro`, `/?lang=el` and so on, and `/`, which follows the browser. Each language has its own page, `public/index.<code>.html`, served for its address by the `routes` in `vercel.json`. It is `index.html` with that language's title and description and the menu, sheets and buttons already translated, so search engines and link previews (WhatsApp, Facebook, Telegram, Viber) see the right language even without running the scripts. Routes, not rewrites: Vercel applies rewrites only after looking for a file, and `/` always finds `index.html`.
+- **One address per language:** `/?lang=ro`, `/?lang=el` and so on, and `/`, which follows the browser. Each language has its own page, `public/index.<code>.html`, served for its address by the `routes` in `vercel.json`. The pages aren't kept in git (`.gitignore`): `npm run pages` writes them, Vercel on every deploy and `npm run dev` before it starts. It is `index.html` with that language's title and description and the menu, sheets and buttons already translated, so search engines and link previews (WhatsApp, Facebook, Telegram, Viber) see the right language even without running the scripts. Routes, not rewrites: Vercel applies rewrites only after looking for a file, and `/` always finds `index.html`.
 - **In every page's head:** title and description (`seo.title`, `seo.description` in the locale files), the canonical address, `hreflang` links to all the languages (`x-default` is `/`), Open Graph and Twitter tags with `img/share.jpg`, and schema.org `VideoGame` data linking the Play Store and App Store apps. When the language changes in the game, the tab title and description follow.
 - **`robots.txt` and `sitemap.xml`** list every language's address.
 - **`llms.txt`** (at `/llms.txt`, the [llms.txt](https://llmstxt.org/) convention) tells AI assistants and AI search what the game is, in plain English: the web version of the Android and iOS apps, how to play, what's in it, the languages and the links. It is written by hand, so update it when a feature, a language or a link changes. It isn't part of the offline copy.
-- **`npm run pages`** writes all of this from `index.html` and the locale files: run it after changing either. `npm run check` fails while a page is out of date. The site address is `SITE` at the top of `scripts/build-pages.js`: change it there, and in `robots.txt`, if the game gets its own domain.
+- **`npm run pages`** writes all of this from `index.html` and the locale files: run it after changing either. `npm run check` fails while a file it keeps in git (the search block, `sitemap.xml`, the routes, the service worker's list) is out of date. The site address is `SITE` at the top of `scripts/build-pages.js`: change it there, and in `robots.txt`, if the game gets its own domain.
 
 What only you can do:
 
@@ -180,14 +180,14 @@ To add a language: add `public/locales/xx.json` with the same keys as `en.json`,
 | `public/fonts/` | The fonts, one file per font and alphabet, and their license, `OFL.txt` (see Speed) |
 | `public/manifest.webmanifest` | The app's name, icons and colours, for installing (see Install and offline) |
 | `public/sw.js` | The service worker: the offline copy; its file list and version are written by `npm run pages` |
-| `public/index.<code>.html` | One page per language, written by `npm run pages` (see SEO): don't edit them by hand |
+| `public/index.<code>.html` | One page per language, written by `npm run pages` and on every deploy (see SEO); not kept in git |
 | `public/sitemap.xml`, `public/robots.txt`, `public/llms.txt` | For search engines and AI assistants; the sitemap is written by `npm run pages`, the other two by hand |
 | `scripts/build-pages.js` | Writes the language pages, the sitemap, the search block in `index.html`, the language routes in `vercel.json` and the service worker's file list |
 | `art/` | `basil.svg`, the basil drawing, and `draw-basil.mjs`, the script that draws it |
 | `public/sounds/` | The app's chant loop, jingle and click (see Sound) |
 | `server.js` | Local server (HTTP or HTTPS) for testing on a computer or phone |
 | `package.json` | npm scripts; i18next as a dev dependency, only to refresh `public/vendor/` |
-| `vercel.json` | Vercel settings: serve `public/`, no build; the cache headers for the sounds and the fonts, and the `?lang=` routes |
+| `vercel.json` | Vercel settings: serve `public/` after `npm run pages && npm run check` (`buildCommand`); the cache headers for the sounds and the fonts, and the `?lang=` routes |
 
 **The basil is redrawn; the logo and demon are stand-ins.**
 

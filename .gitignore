@@ -4,3 +4,6 @@ node_modules/
 .DS_Store
 .vercel
 .env*
+
+# the language pages: written by npm run pages (and by Vercel on every deploy), see scripts/build-pages.js
+public/index.*.html
