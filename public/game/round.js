@@ -231,7 +231,13 @@ function endMiracle() {
   el.harBox.classList.remove('gold');
 }
 
-/* ---------- pause: the clock stops, the chant fades, a joke ---------- */
+/* ---------- pause: the clock stops, the chant fades, a joke and a fake sponsor ---------- */
+// a random place in a list of n, not the one shown last time
+function fresh(n, last) {
+  let j;
+  do { j = Math.floor(Math.random() * n); } while (n > 1 && j === last);
+  return j;
+}
 export function pause() {
   if (!G.on) return;
   G.on = false;
@@ -239,11 +245,12 @@ export function pause() {
   G.pausedAt = performance.now();
   S.chantHold(true);
   untaunt();
-  const jokes = t('pause.jokes', { returnObjects: true });
-  let j;
-  do { j = Math.floor(Math.random() * jokes.length); } while (jokes.length > 1 && j === G.joke);
-  G.joke = j;
-  el.pzJoke.textContent = jokes[j];
+  const jokes = t('pause.jokes', { returnObjects: true }), ads = t('pause.sponsors', { returnObjects: true });
+  G.joke = fresh(jokes.length, G.joke);
+  el.pzJoke.textContent = jokes[G.joke];
+  G.ad = fresh(ads.length, G.ad);
+  el.spName.textContent = ads[G.ad].name;
+  el.spLine.textContent = ads[G.ad].line;
   el.pzState.textContent = `${t('pause.left', { count: Math.max(1, G.sec) })} · ${t('play.count', { count: G.n })}`;
   el.paused.hidden = false;
   $('resume').focus();

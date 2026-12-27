@@ -225,7 +225,7 @@
     </div>
   </div>
 
-  <!-- pause: a joke, where the round stands, keep going or give up -->
+  <!-- pause: a joke, where the round stands, keep going or give up, and a fake sponsor (round.js picks one) -->
   <div class="sheet" id="paused" hidden role="dialog" aria-modal="true" aria-labelledby="pz-h">
     <div class="panel">
       <h2 id="pz-h" data-i18n="pause.title">Перерыв на святую воду</h2>
@@ -233,6 +233,11 @@
       <p class="fine" id="pz-state"></p>
       <button id="resume" class="hand small" type="button" data-i18n="pause.resume">Продолжить</button>
       <button id="giveup" class="hand small quiet" type="button" data-i18n="pause.quit">Оставляю их в покое</button>
+      <div class="sponsor">
+        <p class="sp-by" data-i18n="pause.sponsorBy">Спонсор паузы</p>
+        <p class="sp-name" id="sp-name"></p>
+        <p class="sp-line" id="sp-line"></p>
+      </div>
     </div>
   </div>
 

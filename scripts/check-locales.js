@@ -1,6 +1,6 @@
 // Checks public/locales/*.json against en.json (part of `npm run check`):
 // every file parses, has the same keys, the same {{placeholders}} and $t() references, lists of the
-// same length, and every plural form its language uses for whole numbers (from Intl.PluralRules).
+// same length (lists of records, like pause.sponsors, with the same fields), and every plural form its language uses for whole numbers (from Intl.PluralRules).
 // It also checks that the languages listed in public/i18n.js and the files match.
 import { readFileSync, readdirSync } from 'node:fs';
 
@@ -62,7 +62,15 @@ for (const code of codes) {
       if (Array.isArray(ref.texts[0]) !== Array.isArray(v)) { problems.push(`${code}: ${base} should ${Array.isArray(ref.texts[0]) ? '' : 'not '}be a list`); continue; }
       if (Array.isArray(v)) {
         if (v.length !== ref.texts[0].length) problems.push(`${code}: ${base} has ${v.length} items, en.json has ${ref.texts[0].length}`);
-        v.forEach((item, i) => { if (typeof item !== 'string' || !item.trim()) problems.push(`${code}: ${base}[${i}] is empty`); });
+        v.forEach((item, i) => {
+          const like = ref.texts[0][i];
+          if (like && typeof like === 'object') {
+            // a record ({ name, line }): the same fields as en.json, none of them empty
+            const want = Object.keys(like).sort().join(), have = item && typeof item === 'object' ? Object.keys(item).sort().join() : '';
+            if (have !== want) problems.push(`${code}: ${base}[${i}] has the fields "${have}", en.json has "${want}"`);
+            else for (const [k, s] of Object.entries(item)) if (typeof s !== 'string' || !s.trim()) problems.push(`${code}: ${base}[${i}].${k} is empty`);
+          } else if (typeof item !== 'string' || !item.trim()) problems.push(`${code}: ${base}[${i}] is empty`);
+        });
       } else if (typeof v !== 'string' || !v.trim()) problems.push(`${code}: ${base} is empty`);
       else if (marks(v) !== want) problems.push(`${code}: ${base} has "${marks(v)}", en.json has "${want}"`);
     }

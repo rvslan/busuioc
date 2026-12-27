@@ -135,6 +135,33 @@
       "Pauza nu se scade din canon.",
       "Un drac a întrebat dacă are voie la toaletă.",
       "Clopotarul musculos ia o pauză de proteine."
+    ],
+    "sponsorBy": "Pauză oferită de",
+    "sponsors": [
+      {
+        "name": "Agheasma Premium™",
+        "line": "Acum cu 0% zahăr și 100% har."
+      },
+      {
+        "name": "Tămâie Turbo™",
+        "line": "Fum de trei ori mai gros. Testat pe draci."
+      },
+      {
+        "name": "Colivă Express™",
+        "line": "Livrare în 30 de minute sau e pomană."
+      },
+      {
+        "name": "Busuioc Bio de la Bunica™",
+        "line": "Crescut la geam, udat cu agheasmă."
+      },
+      {
+        "name": "Canistra Sfântă 20L™",
+        "line": "Pentru Bobotează. Coada nu e inclusă."
+      },
+      {
+        "name": "Lumânări LED Arde-Veșnic™",
+        "line": "Nu picură, nu se sting, nu se fură."
+      }
     ]
   },
   "end": {

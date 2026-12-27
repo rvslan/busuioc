@@ -131,6 +131,33 @@
       "Breaks don't count against your penance.",
       "One devil asked if he can go to the bathroom.",
       "The muscular bell ringer is on a protein break."
+    ],
+    "sponsorBy": "Brought to you by",
+    "sponsors": [
+      {
+        "name": "Holy Water Premium™",
+        "line": "Now with 0% sugar and 100% grace."
+      },
+      {
+        "name": "Turbo Incense™",
+        "line": "Three times the smoke. Tested on devils."
+      },
+      {
+        "name": "Koliva Express™",
+        "line": "Delivered in 30 minutes or it's on the house."
+      },
+      {
+        "name": "Grandma's Organic Basil™",
+        "line": "Grown on the windowsill, watered with holy water."
+      },
+      {
+        "name": "Holy Jerrycan 20L™",
+        "line": "For Epiphany. Queue not included."
+      },
+      {
+        "name": "Burn-Forever LED Candles™",
+        "line": "No drips, never go out, nobody steals them."
+      }
     ]
   },
   "end": {
