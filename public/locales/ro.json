@@ -206,7 +206,14 @@
         "Dracii au depus plângere la Protecția Consumatorului.",
         "Brațul tău e de acum relicvă."
       ]
-    }
+    },
+    "pokes": [
+      "Au! Lasă-mă, că plec!",
+      "Spun la mama!",
+      "Bine, bine, nu mai vin!",
+      "Măcar un pic de milă!"
+    ],
+    "flee": "Gata, m-am cărat!"
   },
   "share": {
     "text_one": "Am alungat {{count}} drac cu Busuioc Automat 3000! Rangul meu: {{rank}} ({{r}}/{{of}}).",
@@ -249,5 +256,14 @@
       "Ăsta nu e buton, maică!",
       "Gata, te spun la popa!"
     ]
+  },
+  "days": {
+    "newYear": "La mulți ani! Dracii și-au făcut rezoluții.",
+    "epiphany": "Azi e Bobotează: agheasmă cât cuprinde!",
+    "christmas": "Crăciun fericit! Dracii sunt la colindat.",
+    "easter": "Hristos a înviat! Dracii sunt în concediu.",
+    "halloween": "Azi dracii umblă deghizați. Fii atent!",
+    "unlucky": "Vineri 13: dracii fac ore suplimentare.",
+    "aprilFools": "1 aprilie: dracii au plecat. Păcăleală!"
   }
 }

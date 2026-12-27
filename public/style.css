@@ -120,6 +120,7 @@ img { max-width: 100%; display: block; }
 .hero { flex: 1 1 auto; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
 .logo { width: min(100%, 380px); max-height: 100%; object-fit: contain; -webkit-touch-callout: none; }
 .sub { color: #b9b5c2; font-size: 16px; text-align: center; margin: 2px 0 12px; }
+.sub.day { color: var(--gold-hi); font-weight: 700; }   /* a holy day's joke (days.js) */
 /* the loading bar that never finishes (loading.js sets --p, the progress in %) */
 .load {
   --p: 0;
@@ -258,7 +259,7 @@ img { max-width: 100%; display: block; }
 @keyframes pop { from { transform: scale(1.7); opacity: 0; } }
 
 /* results */
-.demon { height: 100%; max-height: 300px; width: auto; object-fit: contain; animation: wail 1.6s ease-in-out infinite alternate; }
+.demon { height: 100%; max-height: 300px; width: auto; object-fit: contain; animation: wail 1.6s ease-in-out infinite alternate; -webkit-touch-callout: none; }
 @keyframes wail { to { transform: rotate(3deg) translateY(-6px); } }
 .won { margin: 6px 0 22px; font: 600 clamp(32px, 10vw, 42px)/1.1 var(--display); color: var(--gold-hi); text-align: center; }
 #end .btns { margin: 28px 0 8px; }
@@ -415,6 +416,9 @@ img { max-width: 100%; display: block; }
 .say.l { right: auto; left: var(--side); border-radius: 4px 14px 14px 14px; transform-origin: 0 0; }
 .say.on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
 .fury { top: calc(var(--top) + 92px); }   /* in the play screen, under the pause button */
+/* poking the crying devil (poke.js): his line comes from the top of his head (poke.js places it), and his tears */
+.cry-say { right: auto; max-width: min(200px, 52vw); border-radius: 14px 14px 14px 4px; transform-origin: 0 100%; }
+.tear { position: absolute; z-index: 6; width: 10px; height: 13px; margin: -6px 0 0 -5px; background: #9fdcff; border: 1.5px solid var(--line); border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; pointer-events: none; }
 .papuc { position: absolute; left: 0; top: 0; z-index: 7; width: 96px; pointer-events: none; }
 .papuc[hidden] { display: none; }
 .papuc svg { display: block; width: 100%; height: auto; }

@@ -201,7 +201,14 @@
         "The devils filed a complaint with Consumer Protection.",
         "Your arm is now a holy relic."
       ]
-    }
+    },
+    "pokes": [
+      "Ow! Leave me alone, I'm going!",
+      "I'm telling my mum!",
+      "Fine, fine, I won't come back!",
+      "Have a little mercy!"
+    ],
+    "flee": "That's it, I'm out of here!"
   },
   "share": {
     "text_one": "I cast out {{count}} devil with Busuioc Automat 3000! My rank: {{rank}} ({{r}}/{{of}}).",
@@ -243,5 +250,14 @@
       "That's not a button, dear!",
       "That's it, I'm telling the priest!"
     ]
+  },
+  "days": {
+    "newYear": "Happy New Year! The devils made resolutions.",
+    "epiphany": "It's Epiphany: holy water for everyone!",
+    "christmas": "Merry Christmas! The devils went carolling.",
+    "easter": "Christ is risen! The devils are on holiday.",
+    "halloween": "Devils in costume today. Watch out!",
+    "unlucky": "Friday the 13th: devils on overtime.",
+    "aprilFools": "April Fools': the devils left. Not really!"
   }
 }

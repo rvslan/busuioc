@@ -2,14 +2,16 @@
 // Shake the phone (or tap) for 30 seconds to drive out demons; they raise your rank, 40 steps.
 // The modules: config.js (tuning), core.js (shared state), round.js (a round), fx.js (effects canvas),
 // imps.js and boss.js (the devils on it), sprites.js (their drawings), loading.js (the menu's stuck
-// loading bar), egg.js (the logo's easter egg), pwa.js (installing as an app, the offline copy).
-// sound.js and i18n.js load first.
+// loading bar), egg.js (the logo's easter egg), days.js (holy days on the menu), poke.js (poking the
+// crying devil on the results), pwa.js (installing as an app, the offline copy). sound.js and i18n.js load first.
 import { RANKS } from './config.js';
 import { $, el, show, t, save, load, store, G, rankOf, menuCard } from './core.js';
 import { begin, pause, resume, quit, sprinkle } from './round.js';
 import { paintLoad } from './loading.js';
+import { paintDay } from './days.js';
 import { install, paint as paintPwa } from './pwa.js';
 import './egg.js';
+import './poke.js';
 
 /* ---------- language (i18next, see i18n.js) ---------- */
 // The browser picks the language on the first visit; a choice from the language list is saved and wins.
@@ -23,6 +25,7 @@ function setLang(code) {
     const desc = document.querySelector('meta[name="description"]');
     if (desc) desc.content = t('seo.description');
     I18N.localize();
+    paintDay();
     paintLangs();
     paintMute();
     menuCard();

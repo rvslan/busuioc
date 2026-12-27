@@ -5,16 +5,18 @@
 // The Google fonts are kept as they are used, in a copy of their own.
 
 /* files: written by scripts/build-pages.js (npm run pages) */
-const VERSION = 'd89fcf754b3c';
+const VERSION = 'b8b97db18036';
 const FILES = [
   '/game/boss.js',
   '/game/config.js',
   '/game/core.js',
+  '/game/days.js',
   '/game/egg.js',
   '/game/fx.js',
   '/game/imps.js',
   '/game/loading.js',
   '/game/main.js',
+  '/game/poke.js',
   '/game/pwa.js',
   '/game/round.js',
   '/game/sprites.js',
