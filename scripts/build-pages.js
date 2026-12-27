@@ -171,7 +171,7 @@ files['vercel.json'] = JSON.stringify(vercel, null, 2) + '\n';
 // The service worker's copy of the game: every file in public/ but what only crawlers, link previews
 // and the install dialog ask for. Pages written above count as written now, not as on disk.
 const SW = /\/\* files: [^*]*\*\/[\s\S]*?\/\* \/files \*\//;
-const NOT_OFFLINE = /^(sw\.js|sitemap\.xml|robots\.txt|google\w*\.html|img\/share\.jpg|img\/icon-(?!192\.)[\w-]+\.png|vendor\/.*\.txt)$|(^|\/)\./;
+const NOT_OFFLINE = /^(sw\.js|sitemap\.xml|robots\.txt|llms\.txt|google\w*\.html|img\/share\.jpg|img\/icon-(?!192\.)[\w-]+\.png|vendor\/.*\.txt)$|(^|\/)\./;
 const walk = (dir, base = '') => readdirSync(new URL(dir, root), { withFileTypes: true })
   .flatMap(d => (d.isDirectory() ? walk(`${dir}${d.name}/`, `${base}${d.name}/`) : [base + d.name]));
 const ours = Object.keys(files).filter(p => p.startsWith('public/')).map(p => p.slice('public/'.length));

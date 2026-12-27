@@ -88,6 +88,7 @@ So that people find the game on Google (and Bing, DuckDuckGo, Yandex) in every l
 - **One address per language:** `/?lang=ro`, `/?lang=el` and so on, and `/`, which follows the browser. Each language has its own page, `public/index.<code>.html`, served for its address by the `routes` in `vercel.json`. It is `index.html` with that language's title and description and the menu, sheets and buttons already translated, so search engines and link previews (WhatsApp, Facebook, Telegram, Viber) see the right language even without running the scripts. Routes, not rewrites: Vercel applies rewrites only after looking for a file, and `/` always finds `index.html`.
 - **In every page's head:** title and description (`seo.title`, `seo.description` in the locale files), the canonical address, `hreflang` links to all the languages (`x-default` is `/`), Open Graph and Twitter tags with `img/share.jpg`, and schema.org `VideoGame` data linking the Play Store and App Store apps. When the language changes in the game, the tab title and description follow.
 - **`robots.txt` and `sitemap.xml`** list every language's address.
+- **`llms.txt`** (at `/llms.txt`, the [llms.txt](https://llmstxt.org/) convention) tells AI assistants and AI search what the game is, in plain English: the web version of the Android and iOS apps, how to play, what's in it, the languages and the links. It is written by hand, so update it when a feature, a language or a link changes. It isn't part of the offline copy.
 - **`npm run pages`** writes all of this from `index.html` and the locale files: run it after changing either. `npm run check` fails while a page is out of date. The site address is `SITE` at the top of `scripts/build-pages.js`: change it there, and in `robots.txt`, if the game gets its own domain.
 
 What only you can do:
@@ -176,7 +177,7 @@ To add a language: add `public/locales/xx.json` with the same keys as `en.json`,
 | `public/manifest.webmanifest` | The app's name, icons and colours, for installing (see Install and offline) |
 | `public/sw.js` | The service worker: the offline copy; its file list and version are written by `npm run pages` |
 | `public/index.<code>.html` | One page per language, written by `npm run pages` (see SEO): don't edit them by hand |
-| `public/sitemap.xml`, `public/robots.txt` | For search engines; the sitemap is written by `npm run pages` |
+| `public/sitemap.xml`, `public/robots.txt`, `public/llms.txt` | For search engines and AI assistants; the sitemap is written by `npm run pages`, the other two by hand |
 | `scripts/build-pages.js` | Writes the language pages, the sitemap, the search block in `index.html`, the language routes in `vercel.json` and the service worker's file list |
 | `art/` | `basil.svg`, the basil drawing, and `draw-basil.mjs`, the script that draws it |
 | `public/sounds/` | The app's chant loop, jingle and click (see Sound) |

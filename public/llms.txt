@@ -1,0 +1,53 @@
+# Busuioc Automat 3000 (web version)
+
+> Busuioc Automat 3000 is a free comedy game for the phone: you shake the phone like a bunch of basil to bless your surroundings and drive out the devils. This site, https://busuioc.vercel.app, is the web version of the mobile game, which is on Google Play for Android ("Busuioc Automat 3000", called "Automatic Basil 3000" in the English listing) and on the App Store for iPhone ("Busuioc"). It runs in the phone's browser with nothing to install.
+
+The joke comes from an Orthodox custom: in Romania, Moldova and the Balkans, the priest blesses a home by sprinkling holy water with a bunch of basil. "Busuioc" is Romanian for basil, a "drac" (plural "draci") is a devil, "har" is grace and "agheasmă" is holy water. The game is a parody, made by the same author as the mobile apps.
+
+## How to play
+
+- Open https://busuioc.vercel.app and press the play button ("Sfințește" in Romanian, "Consecrate" in English).
+- Shake the phone for 30 seconds. Each shake fills the grace bar (HAR). Each time the bar reaches 100%, one devil runs away.
+- The devils you drive out add up and raise your church rank, 40 ranks from Parishioner (Enoriaș) to Super-Priest (Super-preot), with joke ranks such as the Sexton with a Vacuum and the Wi-Fi Blesser.
+- Every 10th round the devils' boss comes himself (Scaraoțchi in Romanian, Beelzebub in English). Drive him out before time runs out for 10 bonus devils.
+- On a computer, or on a phone without a motion sensor, tap the screen, click or press Space instead of shaking.
+- Phones give motion data only to HTTPS pages, and iPhones ask for permission on the first round.
+
+## What is in it
+
+- The mobile app's own sounds: the church chant and jingle bells on every shake.
+- Little devils around the basil that go up in smoke under the holy water, a golden-leaf miracle that doubles grace for a few seconds, and a devil who taunts you when you stop shaking.
+- Jokes everywhere: a menu loading bar stuck at 99%, a secret in the logo (tap it seven times), a crying devil you can poke on the results screen, a line about your score, a church lady who tells you to go easy when you shake too hard, and menu jokes on holidays (Christmas, Easter, Epiphany, Friday the 13th...).
+- The "sponsors" on the pause screen are made-up joke brands, not ads. The game has no real ads.
+- A share button that sends friends a link in your language.
+- It installs on the phone's home screen like an app (a PWA) and then plays offline.
+
+## Languages
+
+The game is in Romanian (the original), English, Greek, Bulgarian, Serbian, Macedonian, Russian and Ukrainian. It picks the browser's language; a `?lang=` link opens a given one.
+
+- [Română](https://busuioc.vercel.app/?lang=ro)
+- [English](https://busuioc.vercel.app/?lang=en)
+- [Ελληνικά (Greek)](https://busuioc.vercel.app/?lang=el)
+- [Български (Bulgarian)](https://busuioc.vercel.app/?lang=bg)
+- [Српски (Serbian)](https://busuioc.vercel.app/?lang=sr)
+- [Македонски (Macedonian)](https://busuioc.vercel.app/?lang=mk)
+- [Русский (Russian)](https://busuioc.vercel.app/?lang=ru)
+- [Українська (Ukrainian)](https://busuioc.vercel.app/?lang=uk)
+
+## The mobile apps
+
+- [Busuioc Automat 3000 on Google Play (Android)](https://play.google.com/store/apps/details?id=ro.symphonyapps.busuioc)
+- [Busuioc on the App Store (iPhone)](https://apps.apple.com/us/app/busuioc/id6813050251)
+
+## Facts
+
+- Price: free. No account, no sign-in, no ads, no analytics.
+- Progress (devils driven out, best round, rounds played, the sound setting and the chosen language) is saved only in the browser, on the device.
+- Built with plain HTML, CSS and JavaScript (ES modules, the Web Audio API, the DeviceMotion API, i18next), with no build step. Hosted on Vercel.
+- The code is under the MIT license. The name, logo, images and sounds of Busuioc Automat 3000 are © 2026 RUSLAN, all rights reserved.
+
+## Optional
+
+- [Source code on GitHub](https://github.com/rvslan/busuioc): README with every feature, the languages, tuning and how to run it
+- [Sitemap](https://busuioc.vercel.app/sitemap.xml)
