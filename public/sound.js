@@ -188,6 +188,11 @@ const S = {
     this.hiss(.12, { vol: .34, type: 'lowpass', freq: 3600, to: 450, q: .7 });
     this.note(150, .18, { vol: .3, to: 52 });
   },
+  // a new record: the rubber stamp's dull thump on the results
+  stamp() {
+    this.note(95, .16, { vol: .42, to: 45 });
+    this.hiss(.06, { vol: .22, type: 'lowpass', freq: 1400, to: 300, q: .6 });
+  },
 
   /* ---------- chant ---------- */
 

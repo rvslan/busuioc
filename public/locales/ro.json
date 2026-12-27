@@ -215,6 +215,8 @@
         "Brațul tău e de acum relicvă."
       ]
     },
+    "record": "Record nou!",
+    "recordOld": "vechiul record: {{n}}",
     "pokes": [
       "Au! Lasă-mă, că plec!",
       "Spun la mama!",

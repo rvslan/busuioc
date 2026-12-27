@@ -5,7 +5,7 @@ import {
   IDLE, TAUNT_SWAP, MIRACLE_CHANCE, MIRACLE_LEN, FORCE_MIRACLE, BOSS_BONUS, VERDICTS, FURY, FURY_GAP, FURY_LEN,
 } from './config.js';
 import { $, el, show, t, buzz, save, store, G, drawHar, drawCount, rankOf, card, menuCard } from './core.js';
-import { layout, hasParts, wipe, resetFx, drawParts, spray, burst, flee } from './fx.js';
+import { layout, hasParts, wipe, resetFx, drawParts, spray, burst, flee, calm } from './fx.js';
 import { strikeImps, stepImps, drawImps, killAllImps, impsLeft, impsDying, clearImps } from './imps.js';
 import { bossRound, startBoss, strikeBoss, stepBoss, drawBoss, bossLeaves, resetBoss, bossFighting, bossBusy, bossMoving, bossBeaten } from './boss.js';
 
@@ -315,6 +315,36 @@ function verdict(n) {
   return lastVerdict;
 }
 
+// A new best round, beating an earlier best (the first round that scores has nothing to beat): the
+// RECORD stamp lies over the crying devil, with the record it beat. `old` is that record, or null.
+// It slams down when the results show (its CSS animation); STAMP_AT is when it lands, for the thump.
+const STAMP_AT = 680;
+function stamp(old) {
+  el.stamp.hidden = old === null;
+  if (old === null) return;
+  el.stamp.querySelector('b').textContent = t('end.record');
+  el.stamp.querySelector('small').textContent = t('end.recordOld', { n: old });
+}
+// Once the results are on screen: as big as the room allows, its middle a little right of and below the
+// devil's. When he's squeezed small (a short phone, a score on two lines) it goes up beside the home button,
+// over the empty end of the top bar, instead of shrinking to nothing.
+function placeStamp() {
+  const s = el.stamp, hero = s.parentElement.getBoundingClientRect(), won = $('won').getBoundingClientRect();
+  const bar = el.end.querySelector('.bar').getBoundingClientRect(), home = $('home').getBoundingClientRect();
+  s.style.setProperty('--fit', 1);
+  const full = s.getBoundingClientRect();   // tilted, at full size
+  const fits = r => Math.min(1, (r.bottom - r.top - 8) / full.height, (r.right - r.left - 8) / full.width);
+  const devil = { left: hero.left, right: hero.right, top: hero.top, bottom: Math.min(hero.bottom, won.top) };
+  const corner = { left: home.right + 6, right: bar.right, top: bar.top, bottom: won.top };
+  const room = fits(devil) >= .8 || fits(devil) >= fits(corner) ? devil : corner;
+  const fit = Math.max(.55, fits(room)), w = full.width * fit, h = full.height * fit;
+  const within = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  s.style.setProperty('--fit', fit.toFixed(3));
+  s.style.left = within(hero.left + hero.width * .62, room.left + w / 2 + 4, room.right - w / 2 - 4) - hero.left + 'px';
+  s.style.top = within(hero.top + hero.height * .66, room.top + h / 2 + 4, room.bottom - h / 2 - 4) - hero.top + 'px';
+}
+addEventListener('resize', () => { if (!el.stamp.hidden && el.end.classList.contains('on')) placeStamp(); });
+
 function end() {
   G.on = false;
   S.chantStop(.08);                // the app cuts the chant when the round ends
@@ -326,6 +356,7 @@ function end() {
   const before = rankOf(save.draci).r;
   save.draci += G.n;
   save.games += 1;
+  const old = save.best;
   if (G.n > save.best) save.best = G.n;
   store();
   const up = rankOf(save.draci).r > before;
@@ -338,5 +369,13 @@ function end() {
   el.verdict.textContent = res ? '' : verdict(G.n);
   el.verdict.hidden = !!res;
   card('e', save.draci, { label: t(up ? 'rank.promoted' : 'rank.yours'), up, end: true });
-  setTimeout(() => { if (!G.on && !G.busy) { show(el.end); $('again').focus({ preventScroll: true }); } }, 600);
+  stamp(old > 0 && G.n > old ? old : null);
+  setTimeout(() => {
+    if (G.on || G.busy) return;
+    show(el.end);
+    $('again').focus({ preventScroll: true });
+    if (el.stamp.hidden) return;
+    placeStamp();
+    setTimeout(() => { if (el.end.classList.contains('on')) { S.stamp(); buzz(40); } }, calm.matches ? 0 : STAMP_AT);
+  }, 600);
 }

@@ -10,7 +10,7 @@ export const el = {
   harBox: document.querySelector('.har'), fx: $('fx'), toast: $('toast'),
   pauseBtn: $('pause'), paused: $('paused'), pzJoke: $('pz-joke'), pzState: $('pz-state'), spName: $('sp-name'), spLine: $('sp-line'),
   peek: $('peek'), taunt: $('taunt'), gleaf: $('gleaf'), miracle: $('miracle'),
-  bossHp: $('boss-hp'), bossFill: $('boss-fill'), bossMsg: $('bossmsg'), bossRes: $('boss-res'), verdict: $('verdict'), fury: $('fury'),
+  bossHp: $('boss-hp'), bossFill: $('boss-fill'), bossMsg: $('bossmsg'), bossRes: $('boss-res'), verdict: $('verdict'), stamp: $('stamp'), fury: $('fury'),
 };
 const watchers = [];
 // fn(screen) runs each time a screen comes up (the page starts on the menu without a call)

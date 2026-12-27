@@ -210,6 +210,8 @@
         "Your arm is now a holy relic."
       ]
     },
+    "record": "New record!",
+    "recordOld": "old record: {{n}}",
     "pokes": [
       "Ow! Leave me alone, I'm going!",
       "I'm telling my mum!",
