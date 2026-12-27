@@ -63,6 +63,10 @@
       const now = i18next.language;
       document.documentElement.lang = now;
       $('lang').textContent = now.toUpperCase();
+      // the tab title and description follow too (each language's page also has them in its HTML, see build-pages.js)
+      document.title = t('seo.title');
+      const desc = document.querySelector('meta[name="description"]');
+      if (desc) desc.content = t('seo.description');
       I18N.localize();
       paintLangs();
       paintMute();

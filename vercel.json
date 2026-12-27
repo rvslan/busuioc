@@ -2,10 +2,104 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "outputDirectory": "public",
-  "headers": [
+  "routes": [
     {
-      "source": "/sounds/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
+      "src": "/sounds/(.*)",
+      "headers": {
+        "Cache-Control": "public, max-age=86400"
+      },
+      "continue": true
+    },
+    {
+      "src": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "ro"
+        }
+      ],
+      "dest": "/index.ro.html"
+    },
+    {
+      "src": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "dest": "/index.en.html"
+    },
+    {
+      "src": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "el"
+        }
+      ],
+      "dest": "/index.el.html"
+    },
+    {
+      "src": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "bg"
+        }
+      ],
+      "dest": "/index.bg.html"
+    },
+    {
+      "src": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "sr"
+        }
+      ],
+      "dest": "/index.sr.html"
+    },
+    {
+      "src": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "mk"
+        }
+      ],
+      "dest": "/index.mk.html"
+    },
+    {
+      "src": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "ru"
+        }
+      ],
+      "dest": "/index.ru.html"
+    },
+    {
+      "src": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "uk"
+        }
+      ],
+      "dest": "/index.uk.html"
+    },
+    {
+      "handle": "filesystem"
     }
   ]
 }

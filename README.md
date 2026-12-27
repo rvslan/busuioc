@@ -6,7 +6,7 @@ Shake your phone like a bunch of basil for 30 seconds. Every shake fills the gra
 
 On a computer, or on a phone with no motion sensor, you can tap, click or press Space instead.
 
-It plays in Romanian, English, Greek, Bulgarian, Serbian and Macedonian.
+It plays in Romanian, English, Greek, Bulgarian, Serbian, Macedonian, Russian and Ukrainian.
 
 ## Despre joc (română)
 
@@ -38,7 +38,8 @@ You need Node 18 or newer. There's nothing to install to run it: the one library
 ```sh
 npm run dev         # http://localhost:3000, tap mode on phones
 npm run dev:https   # https on port 3443, so phones allow the motion sensor
-npm run check       # syntax-check all scripts and compare the locale files with en.json
+npm run check       # syntax-check all scripts, compare the locale files with en.json, check the language pages are up to date
+npm run pages       # after changing index.html or a locale file: rewrite the language pages (see SEO)
 npm run vendor      # after npm install or an i18next update: copy its browser build to public/vendor/
 ```
 
@@ -53,7 +54,23 @@ Either:
 - **From this folder:** run `npx vercel` and follow the prompts. `npx vercel --prod` makes the production deployment.
 - **From Git:** push the project to GitHub, GitLab or Bitbucket, then import the repository at vercel.com/new. Keep the defaults: `vercel.json` already sets the output directory. Every push then deploys automatically.
 
-`server.js` is only for local testing. Vercel doesn't run it.
+`server.js` is only for local testing. Vercel doesn't run it, but it follows the `routes` in `vercel.json` the way Vercel does, so `/?lang=el` gets the Greek page locally too.
+
+## SEO
+
+So that people find the game on Google (and Bing, DuckDuckGo, Yandex) in every language, and so shared links preview in the sharer's language:
+
+- **One address per language:** `/?lang=ro`, `/?lang=el` and so on, and `/`, which follows the browser. Each language has its own page, `public/index.<code>.html`, served for its address by the `routes` in `vercel.json`. It is `index.html` with that language's title and description and the menu, sheets and buttons already translated, so search engines and link previews (WhatsApp, Facebook, Telegram, Viber) see the right language even without running the scripts. Routes, not rewrites: Vercel applies rewrites only after looking for a file, and `/` always finds `index.html`.
+- **In every page's head:** title and description (`seo.title`, `seo.description` in the locale files), the canonical address, `hreflang` links to all the languages (`x-default` is `/`), Open Graph and Twitter tags with `img/share.jpg`, and schema.org `VideoGame` data linking the Play Store app. When the language changes in the game, the tab title and description follow.
+- **`robots.txt` and `sitemap.xml`** list every language's address.
+- **`npm run pages`** writes all of this from `index.html` and the locale files: run it after changing either. `npm run check` fails while a page is out of date. The site address is `SITE` at the top of `scripts/build-pages.js`: change it there, and in `robots.txt`, if the game gets its own domain.
+
+What only you can do:
+
+1. **Google Search Console** (search.google.com/search-console): add the site as a URL-prefix property for `https://busuioc-automat-3000.vercel.app/`. To verify it, Google offers an HTML file to upload (put it in `public/`) or a meta tag (put it in `index.html` next to the other meta tags and run `npm run pages`). Then submit `sitemap.xml` under Sitemaps, and ask for indexing of `/` and a few `?lang=` addresses with URL Inspection. Indexing takes days to weeks.
+2. **Bing Webmaster Tools** (bing.com/webmasters) can import the site from Search Console; Bing also feeds DuckDuckGo. For Russian and Ukrainian searches, **Yandex Webmaster** works the same way.
+3. **Links help most:** link the game from the Play Store listing, the GitHub repository's website field, and anywhere you post about it.
+4. **A domain of your own** (like busuioc3000.ro) ranks better and is easier to share than a vercel.app address. Vercel connects one under Project, Settings, Domains; then change `SITE`.
 
 ## Screens
 
@@ -66,7 +83,7 @@ Either:
 
 ## Languages
 
-The game speaks six languages:
+The game speaks eight languages:
 
 | Code | Language | Notes |
 |---|---|---|
@@ -76,24 +93,26 @@ The game speaks six languages:
 | `bg` | Български (Bulgarian) | |
 | `sr` | Српски (Serbian, Cyrillic) | Montenegrin browsers (`cnr`) get it too; `sr-Latn` browsers also get the Cyrillic text |
 | `mk` | Македонски (Macedonian) | |
+| `ru` | Русский (Russian) | |
+| `uk` | Українська (Ukrainian) | |
 
-The four Balkan languages were picked because priests there bless with basil too (βασιλικός, босилек, босиљак, босилок), so the joke works as it is. Their texts are adapted, not word-for-word: the priest's Dacia is a moped in Greek (*παπάς με παπάκι*), a Lada in Bulgarian and a Yugo in Serbian and Macedonian, and the ranks use each church's own titles. **They were written without a native speaker: have one read them, the jokes and rank names above all, before sharing widely.**
+The four Balkan languages were picked because priests there bless with basil too (βασιλικός, босилек, босиљак, босилок), so the joke works as it is. Their texts are adapted, not word-for-word: the priest's Dacia is a moped in Greek (*παπάς με παπάκι*), a Lada in Bulgarian and a Yugo in Serbian and Macedonian, and the ranks use each church's own titles. Russian and Ukrainian priests usually sprinkle with a brush (кропило), so there the basil is part of the joke; the priest drives Жигули in Russian and a Запорожець in Ukrainian. **They were written without a native speaker: have one read them, the jokes and rank names above all, before sharing widely.**
 
 - **First visit:** the first of the browser's languages that the game has (`el-GR`, `sr-Latn-RS` and so on); English if none.
-- **The language button** at the top left of the menu shows the current language (RO, EN, EL...) and opens a list of all six, each in its own name. The choice is saved on the device with the progress, and from then on it wins over the browser. It also puts the language in the address, so a copied address opens in it.
+- **The language button** at the top left of the menu shows the current language (RO, EN, EL...) and opens a list of all eight, each in its own name. The choice is saved on the device with the progress, and from then on it wins over the browser. It also puts the language in the address, so a copied address opens in it.
 - **A link with `?lang=xx`** (`?lang=mk`, `?lang=el`...) opens the game in that language for that visit, ahead of the saved choice and the browser (any case, and `mk-MK` works too; other values are ignored). It doesn't change the saved choice.
 - **Both share buttons** (the menu's and Share!!! on the results) send a link with the sharer's language, like `https://busuioc-automat-3000.vercel.app/?lang=ro`, so friends get the game the way you play it.
 
 The texts are in `public/locales/<code>.json`, loaded with [i18next](https://www.i18next.com/). A page loads only English (the fallback) and its own language; the others load when picked.
 
-- **Plurals** use i18next's endings, chosen by the browser's plural rules. English, Greek and Bulgarian have `_one` and `_other`. Macedonian has the same two, but `_one` also covers 21, 31, 101... (21 ѓавол). Romanian has `_one` (1 drac), `_few` (0, 2–19, 101–119: 2 draci) and `_other` (20 and up: 20 de draci). Serbian has `_one` (1, 21...), `_few` (2–4, 22–24...) and `_other`.
+- **Plurals** use i18next's endings, chosen by the browser's plural rules. English, Greek and Bulgarian have `_one` and `_other`. Macedonian has the same two, but `_one` also covers 21, 31, 101... (21 ѓавол). Romanian has `_one` (1 drac), `_few` (0, 2–19, 101–119: 2 draci) and `_other` (20 and up: 20 de draci). Serbian has `_one` (1, 21...), `_few` (2–4, 22–24...) and `_other`. Russian and Ukrainian have `_one` (1, 21...: 1 чёрт), `_few` (2–4, 22–24...: 2 чёрта) and `_many` (0, 5–20, 25–30...: 5 чертей); they need no `_other`, which is only for fractions.
 - **`npm run check`** compares every locale file with `en.json`: same keys, same `{{placeholders}}`, lists of the same length, and every plural form the language needs.
 - **In `index.html`,** `data-i18n="key"` sets an element's text, `"[aria-label]key"` an attribute and `"[html]key"` its markup. Join several with `;`.
-- **`index.html` keeps the Romanian text,** so the page reads right before the files load and for search engines. Opened straight from disk, the files can't load: the menu stays Romanian and the texts during a round are blank. Use `npm run dev`.
+- **`index.html` keeps the Romanian text,** so the page reads right before the files load. Each language also has its own pre-translated page (see SEO). Opened straight from disk, the files can't load: the menu stays Romanian and the texts during a round are blank. Use `npm run dev`.
 - **The rank names** in the other languages are translations of the Romanian stand-ins. Replace all the lists with the app's ranks.
-- **Fonts:** Fredoka (titles, numbers) and Patrick Hand (the hand-lettered buttons) have no Greek or Cyrillic letters. In those four languages, the letters come from Playpen Sans (titles), Neucha (Cyrillic buttons) and Mynerve (Greek buttons); Romanian and English pages never download them. Playpen Sans is a handwriting font and draws each language's own handwritten letters: Serbian т looks like ш̄ and п like ū, Bulgarian д like g. To use the print shapes instead, add `font-feature-settings: "locl" 0` to the `:lang(el), :lang(bg), :lang(sr), :lang(mk)` rule in `style.css`.
+- **Fonts:** Fredoka (titles, numbers) and Patrick Hand (the hand-lettered buttons) have no Greek or Cyrillic letters. In every language but Romanian and English, the missing letters come from Playpen Sans (titles), Neucha (Cyrillic buttons) and Mynerve (Greek buttons); Romanian and English pages never download them. Playpen Sans is a handwriting font: its д looks like g and its т like m, as in Russian italics, and in Serbian and Bulgarian it also switches to those countries' own handwritten letters (Serbian т looks like ш̄ and п like ū). To turn those Serbian and Bulgarian letters off, add `font-feature-settings: "locl" 0` to the `[lang]` rule at the top of `style.css`.
 
-To add a language: add `public/locales/xx.json` with the same keys as `en.json`, add it with its own name to `NAMES` in `public/i18n.js`, and run `npm run check`. If its alphabet isn't Latin, Greek or Cyrillic, it also needs fonts.
+To add a language: add `public/locales/xx.json` with the same keys as `en.json`, add it with its own name to `NAMES` in `public/i18n.js`, add it to `OG_LOCALE` in `scripts/build-pages.js`, and run `npm run pages` and `npm run check`. Greek and Cyrillic letters need nothing more. If its alphabet isn't Latin, Greek or Cyrillic, it also needs fonts. A Latin-alphabet language whose accents Fredoka lacks (as with ă, ș and ț) may look better added to the `[lang]:lang(ro), [lang]:lang(en)` rule in `style.css`.
 
 ## Files
 
@@ -103,16 +122,19 @@ To add a language: add `public/locales/xx.json` with the same keys as `en.json`,
 | `public/style.css` | Layout and look |
 | `public/game.js` | Game logic: shake detection, har, demons, ranks, sharing, saving progress, language choice |
 | `public/i18n.js` | The list of languages; loads the locale files into i18next, picks the browser's language, fills in `data-i18n` texts |
-| `public/locales/` | `ro.json`, `en.json`, `el.json`, `bg.json`, `sr.json`, `mk.json`: every text in the game |
+| `public/locales/` | `ro.json`, `en.json`, `el.json`, `bg.json`, `sr.json`, `mk.json`, `ru.json`, `uk.json`: every text in the game |
 | `scripts/check-locales.js` | Part of `npm run check`: compares the locale files with `en.json` |
 | `public/vendor/` | `i18next.min.js`, i18next's browser build, and its MIT license; copied by `npm run vendor` |
 | `public/sound.js` | Sound: plays the app's recordings, with a synthesized chant as a fallback |
-| `public/img/` | `logo.webp`, `demon-cry.webp`, `basil.webp` |
+| `public/img/` | `logo.webp`, `demon-cry.webp`, `basil.webp`; `share.jpg` (the 1200×630 link-preview image) and `icon-180.png`, `icon-192.png` (phone and search icons), made from the same art |
+| `public/index.<code>.html` | One page per language, written by `npm run pages` (see SEO): don't edit them by hand |
+| `public/sitemap.xml`, `public/robots.txt` | For search engines; the sitemap is written by `npm run pages` |
+| `scripts/build-pages.js` | Writes the language pages, the sitemap, the search block in `index.html` and the language routes in `vercel.json` |
 | `art/` | `basil.svg`, the basil drawing, and `draw-basil.mjs`, the script that draws it |
 | `public/sounds/` | The app's chant loop, jingle and click (see Sound) |
 | `server.js` | Local server (HTTP or HTTPS) for testing on a computer or phone |
 | `package.json` | npm scripts; i18next as a dev dependency, only to refresh `public/vendor/` |
-| `vercel.json` | Vercel settings: serve `public/`, no build |
+| `vercel.json` | Vercel settings: serve `public/`, no build; the cache header for the sounds and the `?lang=` routes |
 
 **The basil is redrawn; the logo and demon are stand-ins.**
 
@@ -161,4 +183,4 @@ The code is under the MIT license (see `LICENSE`). The images in `public/img/` a
 
 ## Keywords
 
-busuioc automat 3000, automatic basil 3000, joc busuioc, joc de sfințit, sfințire, agheasmă, aghiasmă, preot, draci, alungă dracii, joc românesc, joc amuzant, joc pentru telefon, joc în browser, scutură telefonul, romanian game, βασιλικός, αγιασμός, босилек, водосвет, босиљак, освећење, босилок, осветување, parody game, web game, browser game, html5 game, mobile web game, shake game, accelerometer, devicemotion, web audio api, vanilla javascript, vercel
+busuioc automat 3000, automatic basil 3000, joc busuioc, joc de sfințit, sfințire, agheasmă, aghiasmă, preot, draci, alungă dracii, joc românesc, joc amuzant, joc pentru telefon, joc în browser, scutură telefonul, romanian game, βασιλικός, αγιασμός, босилек, водосвет, босиљак, освећење, босилок, осветување, базилик, освящение, базилік, освячення, parody game, web game, browser game, html5 game, mobile web game, shake game, accelerometer, devicemotion, web audio api, vanilla javascript, vercel

@@ -42,6 +42,8 @@ const TYPES = {
   '.wav': 'audio/wav',
   '.mp3': 'audio/mpeg',
   '.webmanifest': 'application/manifest+json',
+  '.xml': 'application/xml; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
 };
 
 function lanIp() {
@@ -71,6 +73,23 @@ function certificate(ip) {
   return { cert: readFileSync(cert), key: readFileSync(key) };
 }
 
+// The routes in vercel.json that send an address to another file, as Vercel applies them, so
+// /?lang=el gets public/index.el.html here too. Only what vercel.json uses: a path pattern, conditions
+// on the query, and a destination; header routes are skipped. Read on every request, so a new
+// vercel.json (npm run pages) needs no restart.
+function rewrite(url) {
+  let routes = [];
+  try { routes = JSON.parse(readFileSync(join(ROOT, 'vercel.json'), 'utf8')).routes || []; } catch { /* no routes */ }
+  for (const r of routes) {
+    if (r.handle) break;   // the files come next
+    if (!r.dest || !new RegExp(`^(?:${r.src})$`).test(url.pathname)) continue;
+    const ok = (r.has || []).every(h => h.type === 'query' && url.searchParams.has(h.key)
+      && (h.value === undefined || new RegExp(`^(?:${h.value})$`).test(url.searchParams.get(h.key))));
+    if (ok) return r.dest;
+  }
+  return url.pathname;
+}
+
 async function handle(req, res) {
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     res.writeHead(405, { Allow: 'GET, HEAD' }).end();
@@ -78,7 +97,7 @@ async function handle(req, res) {
   }
   let path;
   try {
-    path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+    path = decodeURIComponent(rewrite(new URL(req.url, 'http://localhost')));
   } catch {
     res.writeHead(400).end();
     return;

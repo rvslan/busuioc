@@ -124,5 +124,10 @@
     "about2": "Shaking uses the phone's motion sensor. On iPhone, the app asks for permission the first time you press Consecrate.",
     "about3": "The sounds are the ones from the Busuioc Automat 3000 app for Android.",
     "ok": "Got it"
+  },
+  "seo": {
+    "title": "Busuioc Automat 3000: shake out the devils with basil",
+    "description": "Shake your phone like a bunch of basil and cast out the devils! A free, silly consecration game in your browser, nothing to install. 30 church ranks.",
+    "imageAlt": "The Busuioc Automat 3000 logo, a bunch of basil and a crying devil"
   }
 }

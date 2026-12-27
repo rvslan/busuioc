@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Written by scripts/build-pages.js: run npm run pages after changing the languages. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://busuioc-automat-3000.vercel.app/</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://busuioc-automat-3000.vercel.app/?lang=ro"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://busuioc-automat-3000.vercel.app/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://busuioc-automat-3000.vercel.app/?lang=el"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://busuioc-automat-3000.vercel.app/?lang=bg"/>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://busuioc-automat-3000.vercel.app/?lang=sr"/>
+    <xhtml:link rel="alternate" hreflang="mk" href="https://busuioc-automat-3000.vercel.app/?lang=mk"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://busuioc-automat-3000.vercel.app/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://busuioc-automat-3000.vercel.app/?lang=uk"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://busuioc-automat-3000.vercel.app/"/>
+  </url>
+  <url>
+    <loc>https://busuioc-automat-3000.vercel.app/?lang=ro</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://busuioc-automat-3000.vercel.app/?lang=ro"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://busuioc-automat-3000.vercel.app/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://busuioc-automat-3000.vercel.app/?lang=el"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://busuioc-automat-3000.vercel.app/?lang=bg"/>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://busuioc-automat-3000.vercel.app/?lang=sr"/>
+    <xhtml:link rel="alternate" hreflang="mk" href="https://busuioc-automat-3000.vercel.app/?lang=mk"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://busuioc-automat-3000.vercel.app/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://busuioc-automat-3000.vercel.app/?lang=uk"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://busuioc-automat-3000.vercel.app/"/>
+  </url>
+  <url>
+    <loc>https://busuioc-automat-3000.vercel.app/?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://busuioc-automat-3000.vercel.app/?lang=ro"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://busuioc-automat-3000.vercel.app/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://busuioc-automat-3000.vercel.app/?lang=el"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://busuioc-automat-3000.vercel.app/?lang=bg"/>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://busuioc-automat-3000.vercel.app/?lang=sr"/>
+    <xhtml:link rel="alternate" hreflang="mk" href="https://busuioc-automat-3000.vercel.app/?lang=mk"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://busuioc-automat-3000.vercel.app/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://busuioc-automat-3000.vercel.app/?lang=uk"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://busuioc-automat-3000.vercel.app/"/>
+  </url>
+  <url>
+    <loc>https://busuioc-automat-3000.vercel.app/?lang=el</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://busuioc-automat-3000.vercel.app/?lang=ro"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://busuioc-automat-3000.vercel.app/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://busuioc-automat-3000.vercel.app/?lang=el"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://busuioc-automat-3000.vercel.app/?lang=bg"/>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://busuioc-automat-3000.vercel.app/?lang=sr"/>
+    <xhtml:link rel="alternate" hreflang="mk" href="https://busuioc-automat-3000.vercel.app/?lang=mk"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://busuioc-automat-3000.vercel.app/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://busuioc-automat-3000.vercel.app/?lang=uk"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://busuioc-automat-3000.vercel.app/"/>
+  </url>
+  <url>
+    <loc>https://busuioc-automat-3000.vercel.app/?lang=bg</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://busuioc-automat-3000.vercel.app/?lang=ro"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://busuioc-automat-3000.vercel.app/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://busuioc-automat-3000.vercel.app/?lang=el"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://busuioc-automat-3000.vercel.app/?lang=bg"/>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://busuioc-automat-3000.vercel.app/?lang=sr"/>
+    <xhtml:link rel="alternate" hreflang="mk" href="https://busuioc-automat-3000.vercel.app/?lang=mk"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://busuioc-automat-3000.vercel.app/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://busuioc-automat-3000.vercel.app/?lang=uk"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://busuioc-automat-3000.vercel.app/"/>
+  </url>
+  <url>
+    <loc>https://busuioc-automat-3000.vercel.app/?lang=sr</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://busuioc-automat-3000.vercel.app/?lang=ro"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://busuioc-automat-3000.vercel.app/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://busuioc-automat-3000.vercel.app/?lang=el"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://busuioc-automat-3000.vercel.app/?lang=bg"/>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://busuioc-automat-3000.vercel.app/?lang=sr"/>
+    <xhtml:link rel="alternate" hreflang="mk" href="https://busuioc-automat-3000.vercel.app/?lang=mk"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://busuioc-automat-3000.vercel.app/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://busuioc-automat-3000.vercel.app/?lang=uk"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://busuioc-automat-3000.vercel.app/"/>
+  </url>
+  <url>
+    <loc>https://busuioc-automat-3000.vercel.app/?lang=mk</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://busuioc-automat-3000.vercel.app/?lang=ro"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://busuioc-automat-3000.vercel.app/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://busuioc-automat-3000.vercel.app/?lang=el"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://busuioc-automat-3000.vercel.app/?lang=bg"/>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://busuioc-automat-3000.vercel.app/?lang=sr"/>
+    <xhtml:link rel="alternate" hreflang="mk" href="https://busuioc-automat-3000.vercel.app/?lang=mk"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://busuioc-automat-3000.vercel.app/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://busuioc-automat-3000.vercel.app/?lang=uk"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://busuioc-automat-3000.vercel.app/"/>
+  </url>
+  <url>
+    <loc>https://busuioc-automat-3000.vercel.app/?lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://busuioc-automat-3000.vercel.app/?lang=ro"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://busuioc-automat-3000.vercel.app/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://busuioc-automat-3000.vercel.app/?lang=el"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://busuioc-automat-3000.vercel.app/?lang=bg"/>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://busuioc-automat-3000.vercel.app/?lang=sr"/>
+    <xhtml:link rel="alternate" hreflang="mk" href="https://busuioc-automat-3000.vercel.app/?lang=mk"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://busuioc-automat-3000.vercel.app/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://busuioc-automat-3000.vercel.app/?lang=uk"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://busuioc-automat-3000.vercel.app/"/>
+  </url>
+  <url>
+    <loc>https://busuioc-automat-3000.vercel.app/?lang=uk</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://busuioc-automat-3000.vercel.app/?lang=ro"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://busuioc-automat-3000.vercel.app/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://busuioc-automat-3000.vercel.app/?lang=el"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://busuioc-automat-3000.vercel.app/?lang=bg"/>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://busuioc-automat-3000.vercel.app/?lang=sr"/>
+    <xhtml:link rel="alternate" hreflang="mk" href="https://busuioc-automat-3000.vercel.app/?lang=mk"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://busuioc-automat-3000.vercel.app/?lang=ru"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://busuioc-automat-3000.vercel.app/?lang=uk"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://busuioc-automat-3000.vercel.app/"/>
+  </url>
+</urlset>

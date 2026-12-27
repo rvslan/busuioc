@@ -2,13 +2,14 @@
 // The texts are in locales/<code>.json, one file per language in NAMES. Plurals use i18next's
 // _one/_few/_other endings, which follow the browser's plural rules: in Romanian "few" is 0, 2–19
 // and 101–119 ("2 draci") and "other" is 20 and up ("20 de draci"); Serbian uses one/few/other too;
-// Greek, Bulgarian, Macedonian and English need only one/other.
+// Russian and Ukrainian use one/few/many (1 чёрт, 2 чёрта, 5 чертей); Greek, Bulgarian, Macedonian
+// and English need only one/other.
 // In index.html, data-i18n="key" sets an element's text, "[attr]key" sets an attribute and
 // "[html]key" its markup; join several with ";". index.html keeps the Romanian text, so the
 // page reads right before the files arrive and for crawlers that don't run scripts.
 const I18N = (() => {
   // Each language under its own name, in the order the language list shows them.
-  const NAMES = { ro: 'Română', en: 'English', el: 'Ελληνικά', bg: 'Български', sr: 'Српски', mk: 'Македонски' };
+  const NAMES = { ro: 'Română', en: 'English', el: 'Ελληνικά', bg: 'Български', sr: 'Српски', mk: 'Македонски', ru: 'Русский', uk: 'Українська' };
   const LANGS = Object.keys(NAMES);
   // Browser and address codes that mean one of ours: Moldovan and Montenegrin.
   const ALIAS = { mo: 'ro', cnr: 'sr' };

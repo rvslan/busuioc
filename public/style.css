@@ -17,14 +17,16 @@
 }
 /* Fredoka and Patrick Hand have no Cyrillic or Greek letters, so in those languages the letters
    come from the next font in the list: Playpen Sans for titles and numbers, Neucha (Cyrillic) and
-   Mynerve (Greek) for the hand-lettered buttons. Only these languages list them: Fredoka also lacks
-   ă, ș and ț, and Chrome builds those from Fredoka's own letters and accents unless a later font
-   has them ready-made. Browsers fetch the extra fonts only for pages that show these letters. */
-:lang(el), :lang(bg), :lang(sr), :lang(mk) {
+   Mynerve (Greek) for the hand-lettered buttons. Every element with a lang attribute (the page, and
+   each row of the language list) gets the list for its language. Romanian and English don't list
+   the extra fonts: Fredoka also lacks ă, ș and ț, and Chrome builds those from Fredoka's own
+   letters and accents unless a later font has them ready-made. Browsers fetch the extra fonts only
+   for pages that show these letters. */
+[lang] {
   --display: Fredoka, 'Playpen Sans', sans-serif;
   --hand: 'Patrick Hand', Neucha, Mynerve, 'Comic Sans MS', cursive;
 }
-:lang(ro), :lang(en) {
+[lang]:lang(ro), [lang]:lang(en) {
   --display: Fredoka, sans-serif;
   --hand: 'Patrick Hand', 'Comic Sans MS', cursive;
 }

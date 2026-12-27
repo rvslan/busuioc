@@ -1,0 +1,177 @@
+// Writes the files that let search engines and link previews see each language
+// (`npm run pages`; `npm run check` runs it with --check, which writes nothing and fails if a file is out of date):
+//
+//   public/index.html          its search block, between <!-- seo --> and <!-- /seo -->: title, description,
+//                              canonical address, the other languages (hreflang), link-preview tags, structured data
+//   public/index.<code>.html   one page per language: index.html with that language's search block and its
+//                              menu, sheets and buttons already translated, for crawlers and previews that don't
+//                              run scripts. Vercel serves it for /?lang=<code> (see the routes in vercel.json).
+//   public/sitemap.xml         every language's address, with its alternates
+//   vercel.json                its "routes": /?lang=<code> to public/index.<code>.html (server.js follows them too).
+//                              They are routes, not rewrites, because Vercel applies rewrites only after looking
+//                              for a file, and / always finds index.html. Other routes in the file are kept.
+//
+// The languages are the NAMES in public/i18n.js; the texts are the locale files (seo.* for the search block).
+// Change SITE if the game moves to its own domain.
+import { readFileSync, writeFileSync } from 'node:fs';
+import i18next from 'i18next';
+
+const SITE = 'https://busuioc-automat-3000.vercel.app';
+const PLAY_STORE = 'https://play.google.com/store/apps/details?id=ro.symphonyapps.busuioc';
+const IMAGE = { src: `${SITE}/img/share.jpg`, width: 1200, height: 630 };
+const OG_LOCALE = { ro: 'ro_RO', en: 'en_US', el: 'el_GR', bg: 'bg_BG', sr: 'sr_RS', mk: 'mk_MK', ru: 'ru_RU', uk: 'uk_UA' };
+const DEFAULT = 'ro';   // the language index.html is written in
+
+const root = new URL('../', import.meta.url);
+const read = path => readFileSync(new URL(path, root), 'utf8');
+const check = process.argv.includes('--check');
+
+const names = /const NAMES = \{([^}]*)\}/.exec(read('public/i18n.js'));
+if (!names) throw new Error('public/i18n.js: no NAMES list found');
+const LANGS = [...names[1].matchAll(/(\w+)\s*:/g)].map(m => m[1]);
+for (const code of LANGS) if (!OG_LOCALE[code]) throw new Error(`build-pages.js: add ${code} to OG_LOCALE`);
+
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const pageUrl = code => (code ? `${SITE}/?lang=${code}` : `${SITE}/`);
+
+// one i18next per language, with English as the fallback, as in the browser
+const locales = Object.fromEntries(LANGS.map(code => [code, JSON.parse(read(`public/locales/${code}.json`))]));
+const T = {};
+for (const code of LANGS) {
+  const inst = i18next.createInstance();
+  await inst.init({ lng: code, fallbackLng: 'en', resources: { [code]: { translation: locales[code] }, en: { translation: locales.en } }, interpolation: { escapeValue: false } });
+  T[code] = (key, opts) => inst.t(key, opts);
+}
+
+// the search block: `code` is null for index.html itself (the address without ?lang, which follows the browser)
+function seoBlock(code) {
+  const lang = code || DEFAULT, t = T[lang], url = pageUrl(code);
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'VideoGame',
+    name: 'Busuioc Automat 3000',
+    alternateName: 'Automatic Basil 3000',
+    url,
+    description: t('seo.description'),
+    inLanguage: code || LANGS,
+    image: IMAGE.src,
+    genre: ['Parody', 'Casual'],
+    gamePlatform: 'Web browser',
+    applicationCategory: 'GameApplication',
+    operatingSystem: 'Any',
+    playMode: 'SinglePlayer',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+    sameAs: PLAY_STORE,
+  };
+  return [
+    '<!-- seo: written by scripts/build-pages.js from the locale files (seo.*); edit those and run npm run pages -->',
+    `<title>${esc(t('seo.title'))}</title>`,
+    `<meta name="description" content="${esc(t('seo.description'))}">`,
+    `<link rel="canonical" href="${url}">`,
+    ...LANGS.map(c => `<link rel="alternate" hreflang="${c}" href="${pageUrl(c)}">`),
+    `<link rel="alternate" hreflang="x-default" href="${pageUrl(null)}">`,
+    '<meta property="og:type" content="website">',
+    '<meta property="og:site_name" content="Busuioc Automat 3000">',
+    `<meta property="og:title" content="${esc(t('seo.title'))}">`,
+    `<meta property="og:description" content="${esc(t('seo.description'))}">`,
+    `<meta property="og:url" content="${url}">`,
+    `<meta property="og:image" content="${IMAGE.src}">`,
+    `<meta property="og:image:width" content="${IMAGE.width}">`,
+    `<meta property="og:image:height" content="${IMAGE.height}">`,
+    `<meta property="og:image:alt" content="${esc(t('seo.imageAlt'))}">`,
+    `<meta property="og:locale" content="${OG_LOCALE[lang]}">`,
+    ...LANGS.filter(c => c !== lang).map(c => `<meta property="og:locale:alternate" content="${OG_LOCALE[c]}">`),
+    '<meta name="twitter:card" content="summary_large_image">',
+    `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`,
+    '<!-- /seo -->',
+  ].join('\n');
+}
+const SEO = /<!-- seo[\s\S]*?<!-- \/seo -->/;
+
+// Fill in the texts the browser would: every data-i18n element (see localize in i18n.js), plus the
+// texts game.js writes at start (the rank card, the counters, the language button).
+function translate(html, code) {
+  const t = T[code];
+  const parts = spec => spec.split(';').map(p => /^\s*(?:\[([\w-]+)\])?\s*(\S+)\s*$/.exec(p)).filter(Boolean).map(([, attr = 'text', key]) => ({ attr, key }));
+  const setAttr = (tag, attr, value) => {
+    const re = new RegExp(`(\\s${attr}=")[^"]*(")`);
+    return re.test(tag) ? tag.replace(re, `$1${esc(value)}$2`) : tag.replace(/\s*\/?>$/, m => ` ${attr}="${esc(value)}"${m}`);
+  };
+  // replace an element's content, from the end of its opening tag to the next closing tag of its kind
+  const fill = (out, at, name, content) => {
+    const end = out.indexOf(`</${name}>`, at);
+    if (end < 0) throw new Error(`no </${name}> after position ${at}`);
+    return out.slice(0, at) + content + out.slice(end);
+  };
+  const fixed = {
+    lang: code.toUpperCase(),
+    'm-label': t('rank.canon'), 'e-label': t('rank.yours'),
+    'm-name': t('rank.names.0'), 'e-name': t('rank.names.0'),
+    count: t('play.count', { count: 0 }), won: t('end.won', { count: 0 }),
+    'sh-h': t('sheet.whatTitle'),
+  };
+  let out = html.replace(/<html lang="[^"]*"/, `<html lang="${code}"`);
+  const open = /<(\w+)\b[^>]*>/g;
+  let m;
+  while ((m = open.exec(out))) {
+    let tag = m[0];
+    const name = m[1], spec = /\sdata-i18n="([^"]*)"/.exec(tag), id = /\sid="([^"]*)"/.exec(tag);
+    let content = null;
+    if (spec) {
+      for (const { attr, key } of parts(spec[1])) {
+        if (attr === 'text') content = esc(t(key));
+        else if (attr === 'html') content = t(key);
+        else tag = setAttr(tag, attr, t(key));
+      }
+    }
+    if (id && id[1] in fixed) content = esc(fixed[id[1]]);
+    if (tag !== m[0] || content !== null) {
+      out = out.slice(0, m.index) + tag + out.slice(m.index + m[0].length);
+      const at = m.index + tag.length;
+      if (content !== null) out = fill(out, at, name, content);
+      open.lastIndex = at;
+    }
+  }
+  return out;
+}
+
+function sitemap() {
+  const alternates = [...LANGS.map(c => [c, pageUrl(c)]), ['x-default', pageUrl(null)]]
+    .map(([c, href]) => `    <xhtml:link rel="alternate" hreflang="${c}" href="${esc(href)}"/>`).join('\n');
+  const urls = [pageUrl(null), ...LANGS.map(pageUrl)].map(loc => `  <url>\n    <loc>${esc(loc)}</loc>\n${alternates}\n  </url>`);
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<!-- Written by scripts/build-pages.js: run npm run pages after changing the languages. -->\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`;
+}
+
+// --- the files
+const files = {};
+const index = read('public/index.html');
+if (!SEO.test(index)) throw new Error('public/index.html: no <!-- seo --> ... <!-- /seo --> block in <head>');
+files['public/index.html'] = index.replace(SEO, () => seoBlock(null));
+for (const code of LANGS) {
+  const page = translate(files['public/index.html'].replace(SEO, () => seoBlock(code)), code);
+  files[`public/index.${code}.html`] = page.replace(/^<!DOCTYPE html>\n/, `<!DOCTYPE html>\n<!-- Written by scripts/build-pages.js from index.html and locales/${code}.json: don't edit it, run npm run pages. -->\n`);
+}
+files['public/sitemap.xml'] = sitemap();
+const vercel = JSON.parse(read('vercel.json'));
+// keep the other routes (like the sounds' cache header), then the languages, then the files
+const isOurs = r => r.handle === 'filesystem' || /^\/index\.\w+\.html$/.test(r.dest || '');
+vercel.routes = [
+  ...(vercel.routes || []).filter(r => !isOurs(r)),
+  ...LANGS.map(code => ({ src: '/', has: [{ type: 'query', key: 'lang', value: code }], dest: `/index.${code}.html` })),
+  { handle: 'filesystem' },
+];
+files['vercel.json'] = JSON.stringify(vercel, null, 2) + '\n';
+
+const stale = [];
+for (const [path, text] of Object.entries(files)) {
+  let now = null;
+  try { now = read(path); } catch (e) { /* new file */ }
+  if (now === text) continue;
+  stale.push(path);
+  if (!check) writeFileSync(new URL(path, root), text);
+}
+if (check) {
+  if (stale.length) { console.error(`Out of date, run npm run pages: ${stale.join(', ')}`); process.exit(1); }
+  console.log(`pages ok: ${LANGS.length} languages`);
+} else console.log(stale.length ? `wrote ${stale.join(', ')}` : 'pages already up to date');

@@ -10,7 +10,8 @@
   "scripts": {
     "dev": "node server.js",
     "dev:https": "node server.js --https",
-    "check": "node --check server.js && node --check public/sound.js && node --check public/i18n.js && node --check public/game.js && node scripts/check-locales.js",
+    "check": "node --check server.js && node --check scripts/build-pages.js && node --check public/sound.js && node --check public/i18n.js && node --check public/game.js && node scripts/check-locales.js && node scripts/build-pages.js --check",
+    "pages": "node scripts/build-pages.js",
     "vendor": "cp node_modules/i18next/dist/umd/i18next.min.js public/vendor/ && cp node_modules/i18next/LICENSE public/vendor/i18next.LICENSE.txt"
   },
   "devDependencies": {
