@@ -9,7 +9,7 @@
 <link rel="icon" type="image/webp" href="img/demon-cry.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Patrick+Hand&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Patrick+Hand&family=Playpen+Sans:wght@600;700&family=Neucha&family=Mynerve&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -18,7 +18,7 @@
   <!-- menu -->
   <section id="menu" class="screen warm on" aria-label="Meniu" data-i18n="[aria-label]menu.label">
     <div class="bar end">
-      <button id="lang" class="sq lang" type="button" aria-label="Schimbă limba în engleză" title="Schimbă limba în engleză" data-i18n="lang.other;[aria-label]lang.switch;[title]lang.switch">EN</button>
+      <button id="lang" class="sq lang" type="button" aria-haspopup="dialog" aria-label="Alege limba" title="Alege limba" data-i18n="[aria-label]lang.choose;[title]lang.choose">RO</button>
       <button id="share-game" class="sq" type="button" aria-label="Trimite jocul" data-i18n="[aria-label]menu.share;[title]menu.share">
         <svg viewBox="0 0 24 24"><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="6.5" cy="12" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="M8.8 10.7l6.4-3.9M8.8 13.3l6.4 3.9"/></svg>
       </button>
@@ -133,6 +133,14 @@
         <p class="fine" data-i18n="sheet.about3">Sunetele sunt cele din aplicația Busuioc Automat 3000 pentru Android.</p>
       </div>
       <button id="sh-ok" class="hand small" type="button" data-i18n="sheet.ok">Am înțeles</button>
+    </div>
+  </div>
+
+  <!-- language list, from the language button in the menu bar; game.js adds one button per language -->
+  <div class="sheet" id="langs" hidden role="dialog" aria-modal="true" aria-labelledby="lg-h">
+    <div class="panel">
+      <h2 id="lg-h" data-i18n="lang.title">Limba</h2>
+      <ul class="langs" id="lang-list"></ul>
     </div>
   </div>
 

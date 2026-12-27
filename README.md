@@ -6,6 +6,8 @@ Shake your phone like a bunch of basil for 30 seconds. Every shake fills the gra
 
 On a computer, or on a phone with no motion sensor, you can tap, click or press Space instead.
 
+It plays in Romanian, English, Greek, Bulgarian, Serbian and Macedonian.
+
 ## Despre joc (română)
 
 Simți că te urmărește ghinionul? Ți s-a terminat maioneza sau ți s-a blocat calculatorul la muncă? Nu mai căuta o sticlă de plastic de 2 litri pentru agheasmă: a venit Busuioc Automat 3000!
@@ -36,7 +38,7 @@ You need Node 18 or newer. There's nothing to install to run it: the one library
 ```sh
 npm run dev         # http://localhost:3000, tap mode on phones
 npm run dev:https   # https on port 3443, so phones allow the motion sensor
-npm run check       # syntax-check all scripts and the locale files
+npm run check       # syntax-check all scripts and compare the locale files with en.json
 npm run vendor      # after npm install or an i18next update: copy its browser build to public/vendor/
 ```
 
@@ -55,7 +57,7 @@ Either:
 
 ## Screens
 
-- **Menu:** logo, Sfințește, Ce e asta?!, the rank card (*Rang canonic*), the language button (RO/EN), a share button that sends a link to the game, sound toggle (bell) and an about panel (i).
+- **Menu:** logo, Sfințește, Ce e asta?!, the rank card (*Rang canonic*), the language button (RO, EN, EL...: it opens the list of languages), a share button that sends a link to the game, sound toggle (bell) and an about panel (i).
 - **Play:** basil in the middle, a 30-second timer ring, a demon counter and the HAR bar. Each banished demon flies off the screen. In the last 5 seconds the timer turns red and the HAR bar pulses red.
 - **Pause:** the button at the top left (or P, or Esc on a computer) pauses the round. Switching to another app or tab pauses it too. The timer stops, the chant fades out, and the pause screen shows a random joke (`pause.jokes` in the locale files), the seconds left and the devils so far. *Continuă* picks up where you left off; *Las dracii în pace* gives up and goes back to the menu without counting the round. The button is off during the 3-2-1 countdown.
 - **Idle taunt:** 3 seconds without a shake or tap and a devil peeks in from the right with a speech bubble (`play.taunts` in the locale files). He tries another line every 4.5 seconds and ducks away at your next shake.
@@ -64,21 +66,34 @@ Either:
 
 ## Languages
 
-The game speaks Romanian and English.
+The game speaks six languages:
 
-- **First visit:** the browser's language decides. Romanian (`ro`, `mo`) gets Romanian, anything else gets English. A browser that lists Romanian anywhere before English counts as Romanian.
-- **The RO/EN button** on the menu switches language. The button shows the language it switches to. The choice is saved on the device with the progress, and from then on it wins over the browser. It also puts the language in the address, so a copied address opens in it.
-- **A link with `?lang=ro` or `?lang=en`** opens the game in that language for that visit, ahead of the saved choice and the browser (`RO` and `ro-RO` work too; other values are ignored). It doesn't change the saved choice.
+| Code | Language | Notes |
+|---|---|---|
+| `ro` | Română | The original; Moldovan browsers (`mo`) get it too |
+| `en` | English | Wording from the store listing; the fallback for any text a language lacks |
+| `el` | Ελληνικά (Greek) | |
+| `bg` | Български (Bulgarian) | |
+| `sr` | Српски (Serbian, Cyrillic) | Montenegrin browsers (`cnr`) get it too; `sr-Latn` browsers also get the Cyrillic text |
+| `mk` | Македонски (Macedonian) | |
+
+The four Balkan languages were picked because priests there bless with basil too (βασιλικός, босилек, босиљак, босилок), so the joke works as it is. Their texts are adapted, not word-for-word: the priest's Dacia is a moped in Greek (*παπάς με παπάκι*), a Lada in Bulgarian and a Yugo in Serbian and Macedonian, and the ranks use each church's own titles. **They were written without a native speaker: have one read them, the jokes and rank names above all, before sharing widely.**
+
+- **First visit:** the first of the browser's languages that the game has (`el-GR`, `sr-Latn-RS` and so on); English if none.
+- **The language button** at the top left of the menu shows the current language (RO, EN, EL...) and opens a list of all six, each in its own name. The choice is saved on the device with the progress, and from then on it wins over the browser. It also puts the language in the address, so a copied address opens in it.
+- **A link with `?lang=xx`** (`?lang=mk`, `?lang=el`...) opens the game in that language for that visit, ahead of the saved choice and the browser (any case, and `mk-MK` works too; other values are ignored). It doesn't change the saved choice.
 - **Both share buttons** (the menu's and Share!!! on the results) send a link with the sharer's language, like `https://busuioc-automat-3000.vercel.app/?lang=ro`, so friends get the game the way you play it.
 
-The texts are in `public/locales/ro.json` and `public/locales/en.json`, loaded with [i18next](https://www.i18next.com/).
+The texts are in `public/locales/<code>.json`, loaded with [i18next](https://www.i18next.com/). A page loads only English (the fallback) and its own language; the others load when picked.
 
-- **Plurals** use i18next's endings. English has `_one` and `_other`. Romanian has `_one` (1 drac), `_few` (0, 2–19, 101–119: 2 draci) and `_other` (20 and up: 20 de draci).
+- **Plurals** use i18next's endings, chosen by the browser's plural rules. English, Greek and Bulgarian have `_one` and `_other`. Macedonian has the same two, but `_one` also covers 21, 31, 101... (21 ѓавол). Romanian has `_one` (1 drac), `_few` (0, 2–19, 101–119: 2 draci) and `_other` (20 and up: 20 de draci). Serbian has `_one` (1, 21...), `_few` (2–4, 22–24...) and `_other`.
+- **`npm run check`** compares every locale file with `en.json`: same keys, same `{{placeholders}}`, lists of the same length, and every plural form the language needs.
 - **In `index.html`,** `data-i18n="key"` sets an element's text, `"[aria-label]key"` an attribute and `"[html]key"` its markup. Join several with `;`.
 - **`index.html` keeps the Romanian text,** so the page reads right before the files load and for search engines. Opened straight from disk, the files can't load: the menu stays Romanian and the texts during a round are blank. Use `npm run dev`.
-- **The English rank names** are translations of the Romanian stand-ins. Replace both lists with the app's ranks.
+- **The rank names** in the other languages are translations of the Romanian stand-ins. Replace all the lists with the app's ranks.
+- **Fonts:** Fredoka (titles, numbers) and Patrick Hand (the hand-lettered buttons) have no Greek or Cyrillic letters. In those four languages, the letters come from Playpen Sans (titles), Neucha (Cyrillic buttons) and Mynerve (Greek buttons); Romanian and English pages never download them. Playpen Sans is a handwriting font and draws each language's own handwritten letters: Serbian т looks like ш̄ and п like ū, Bulgarian д like g. To use the print shapes instead, add `font-feature-settings: "locl" 0` to the `:lang(el), :lang(bg), :lang(sr), :lang(mk)` rule in `style.css`.
 
-To add a language, add `public/locales/xx.json` with the same keys, add `'xx'` to `LANGS` in `public/i18n.js`, and decide how the RO/EN button should cycle.
+To add a language: add `public/locales/xx.json` with the same keys as `en.json`, add it with its own name to `NAMES` in `public/i18n.js`, and run `npm run check`. If its alphabet isn't Latin, Greek or Cyrillic, it also needs fonts.
 
 ## Files
 
@@ -87,8 +102,9 @@ To add a language, add `public/locales/xx.json` with the same keys, add `'xx'` t
 | `public/index.html` | The screens |
 | `public/style.css` | Layout and look |
 | `public/game.js` | Game logic: shake detection, har, demons, ranks, sharing, saving progress, language choice |
-| `public/i18n.js` | Loads the locale files into i18next, picks the browser's language, fills in `data-i18n` texts |
-| `public/locales/` | `ro.json` and `en.json`: every text in the game |
+| `public/i18n.js` | The list of languages; loads the locale files into i18next, picks the browser's language, fills in `data-i18n` texts |
+| `public/locales/` | `ro.json`, `en.json`, `el.json`, `bg.json`, `sr.json`, `mk.json`: every text in the game |
+| `scripts/check-locales.js` | Part of `npm run check`: compares the locale files with `en.json` |
 | `public/vendor/` | `i18next.min.js`, i18next's browser build, and its MIT license; copied by `npm run vendor` |
 | `public/sound.js` | Sound: plays the app's recordings, with a synthesized chant as a fallback |
 | `public/img/` | `logo.webp`, `demon-cry.webp`, `basil.webp` |
@@ -113,7 +129,7 @@ At the top of `public/game.js`:
 - `MIRACLE_CHANCE`, `MIRACLE_LEN`: share of rounds with a golden-leaf miracle (0.4) and how long its double grace lasts (3000 ms).
 - `HAR_TAP`: % of the bar per tap. `HAR_SHAKE`: % per flick, from a soft flick to a hard one.
 - `SHAKE_ON` / `SHAKE_OFF`: how hard a flick must be, in m/s².
-- Rank names are `rank.names` in `public/locales/ro.json` and `en.json` (see Languages). Only ranks 1 (Enoriaș), 5 (Clopotar musculos), 6 (Cântăreț bisericesc afon) and 30 (Super-preot) come from the app. **The others are stand-ins: replace them with the app's list.**
+- Rank names are `rank.names` in each file in `public/locales/` (see Languages). Only ranks 1 (Enoriaș), 5 (Clopotar musculos), 6 (Cântăreț bisericesc afon) and 30 (Super-preot) come from the app. **The others are stand-ins: replace them with the app's list.**
 - `need(r)`: demons needed to leave rank r. It's `10 × (r + 2)`, which matches the screenshots (70 at rank 5, 80 at rank 6). Change it if the app uses a different rule.
 
 Progress (total demons, best round, mute) is saved in the browser's `localStorage`, under the key `busuioc-3000-v1`.
@@ -145,4 +161,4 @@ The code is under the MIT license (see `LICENSE`). The images in `public/img/` a
 
 ## Keywords
 
-busuioc automat 3000, automatic basil 3000, joc busuioc, joc de sfințit, sfințire, agheasmă, aghiasmă, preot, draci, alungă dracii, joc românesc, joc amuzant, joc pentru telefon, joc în browser, scutură telefonul, romanian game, parody game, web game, browser game, html5 game, mobile web game, shake game, accelerometer, devicemotion, web audio api, vanilla javascript, vercel
+busuioc automat 3000, automatic basil 3000, joc busuioc, joc de sfințit, sfințire, agheasmă, aghiasmă, preot, draci, alungă dracii, joc românesc, joc amuzant, joc pentru telefon, joc în browser, scutură telefonul, romanian game, βασιλικός, αγιασμός, босилек, водосвет, босиљак, освећење, босилок, осветување, parody game, web game, browser game, html5 game, mobile web game, shake game, accelerometer, devicemotion, web audio api, vanilla javascript, vercel

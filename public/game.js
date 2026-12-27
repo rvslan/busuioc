@@ -44,7 +44,7 @@
 
   /* ---------- elements ---------- */
   const el = {
-    menu: $('menu'), play: $('play'), end: $('end'), sheet: $('sheet'),
+    menu: $('menu'), play: $('play'), end: $('end'), sheet: $('sheet'), langs: $('langs'),
     basil: $('basil'), count: $('count'), hint: $('hint'), har: $('har'), pct: $('pct'),
     ring: $('ring'), arc: $('arc'), time: $('time'), count3: $('count3'), c3: $('c3'), c3hint: $('c3hint'),
     harBox: document.querySelector('.har'), fx: $('fx'), toast: $('toast'),
@@ -55,13 +55,16 @@
     for (const s of [el.menu, el.play, el.end]) s.classList.toggle('on', s === screen);
   }
 
-  /* ---------- language: Romanian or English (i18next, see i18n.js) ---------- */
+  /* ---------- language (i18next, see i18n.js) ---------- */
   const t = (key, opts) => i18next.t(key, opts);
-  // The browser picks the language on the first visit; the RO/EN button's choice is saved and wins.
+  // The browser picks the language on the first visit; a choice from the language list is saved and wins.
   function setLang(code) {
-    return i18next.changeLanguage(I18N.LANGS.includes(code) ? code : 'en').then(() => {
-      document.documentElement.lang = i18next.language;
+    return I18N.use(code).then(() => {
+      const now = i18next.language;
+      document.documentElement.lang = now;
+      $('lang').textContent = now.toUpperCase();
       I18N.localize();
+      paintLangs();
       paintMute();
       menuCard();
     });
@@ -459,6 +462,36 @@
   }
   function closeSheet() { el.sheet.hidden = true; if (sheetFrom) sheetFrom.focus(); }
 
+  // The language list: every language under its own name, the current one marked.
+  const langList = $('lang-list');
+  for (const code of I18N.LANGS) {
+    const b = document.createElement('button'), name = document.createElement('span'), tag = document.createElement('b');
+    b.type = 'button';
+    b.lang = code;
+    b.dataset.lang = code;
+    name.textContent = I18N.NAMES[code];
+    tag.textContent = code.toUpperCase();
+    b.append(name, tag);
+    langList.appendChild(document.createElement('li')).appendChild(b);
+  }
+  const langButtons = [...langList.querySelectorAll('button')];
+  function paintLangs() {
+    for (const b of langButtons) b.setAttribute('aria-current', String(b.dataset.lang === i18next.language));
+  }
+  function openLangs() {
+    el.langs.hidden = false;
+    (langButtons.find(b => b.dataset.lang === i18next.language) || langButtons[0]).focus();
+  }
+  function closeLangs() { el.langs.hidden = true; $('lang').focus(); }
+  function chooseLang(code) {
+    closeLangs();
+    save.lang = code;
+    store();
+    setLang(code).catch(err => console.error('Translations did not load:', err));
+    // keep the address in step, so a copied address opens in this language too
+    try { const u = new URL(location.href); u.searchParams.set('lang', code); history.replaceState(history.state, '', u); } catch (e) { /* ignore */ }
+  }
+
   /* ---------- controls ---------- */
   function paintMute() {
     S.setMuted(save.mute);
@@ -468,13 +501,10 @@
     if (i18next.isInitialized) b.setAttribute('aria-label', t(save.mute ? 'menu.soundOn' : 'menu.soundOff'));
   }
   $('snd1').addEventListener('click', () => { save.mute = !save.mute; store(); S.init(); paintMute(); });
-  $('lang').addEventListener('click', () => {
-    save.lang = i18next.language === 'ro' ? 'en' : 'ro';
-    store();
-    setLang(save.lang);
-    // keep the address in step, so a copied address opens in this language too
-    try { const u = new URL(location.href); u.searchParams.set('lang', save.lang); history.replaceState(history.state, '', u); } catch (e) { /* ignore */ }
-  });
+  $('lang').addEventListener('click', openLangs);
+  langList.addEventListener('click', e => { const b = e.target.closest('button'); if (b) chooseLang(b.dataset.lang); });
+  // a tap on the dark backdrop closes the list
+  el.langs.addEventListener('click', e => { if (e.target === el.langs) closeLangs(); });
   // every button clicks, like the app (this runs after the button's own handler)
   document.addEventListener('click', e => { if (e.target.closest('button')) { S.init(); S.click(); } });
   $('info').addEventListener('click', e => openSheet('about', e.currentTarget));
@@ -497,6 +527,7 @@
   });
   addEventListener('keydown', e => {
     if (e.key === 'Escape' && !el.sheet.hidden) { closeSheet(); return; }
+    if (e.key === 'Escape' && !el.langs.hidden) { closeLangs(); return; }
     const pauseKey = e.key === 'Escape' || e.key === 'p' || e.key === 'P';
     if (pauseKey && G.paused) { e.preventDefault(); resume(); return; }
     if (pauseKey && G.on) { e.preventDefault(); pause(); return; }
@@ -511,8 +542,8 @@
     load(d);
     paintMute();
     // setLang also fills in the rank card. Without the locale files the menu keeps its Romanian text.
-    // ?lang=ro or ?lang=en in the address wins for this visit; then the saved choice, then the browser
-    I18N.ready.then(() => setLang(I18N.fromUrl() || save.lang || I18N.detect()), err => console.error('Translations did not load:', err));
+    // ?lang=mk in the address wins for this visit; then the saved choice, then the browser
+    setLang(I18N.fromUrl() || save.lang || I18N.detect()).catch(err => console.error('Translations did not load:', err));
     const hot = window.claude && window.claude.hot;
     if (hot && hot.snapshot) hot.snapshot(() => ({ save }));
   }

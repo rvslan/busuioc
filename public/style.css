@@ -11,6 +11,22 @@
   --top: max(14px, env(safe-area-inset-top));
   --bot: max(14px, env(safe-area-inset-bottom));
   --side: 22px;
+  --display: Fredoka, sans-serif;
+  --hand: 'Patrick Hand', 'Comic Sans MS', cursive;
+  --body: Nunito, system-ui, sans-serif;
+}
+/* Fredoka and Patrick Hand have no Cyrillic or Greek letters, so in those languages the letters
+   come from the next font in the list: Playpen Sans for titles and numbers, Neucha (Cyrillic) and
+   Mynerve (Greek) for the hand-lettered buttons. Only these languages list them: Fredoka also lacks
+   ă, ș and ț, and Chrome builds those from Fredoka's own letters and accents unless a later font
+   has them ready-made. Browsers fetch the extra fonts only for pages that show these letters. */
+:lang(el), :lang(bg), :lang(sr), :lang(mk) {
+  --display: Fredoka, 'Playpen Sans', sans-serif;
+  --hand: 'Patrick Hand', Neucha, Mynerve, 'Comic Sans MS', cursive;
+}
+:lang(ro), :lang(en) {
+  --display: Fredoka, sans-serif;
+  --hand: 'Patrick Hand', 'Comic Sans MS', cursive;
 }
 * { box-sizing: border-box; min-width: 0; }
 html, body { height: 100%; margin: 0; }
@@ -20,7 +36,7 @@ body {
     radial-gradient(60% 40% at 50% 100%, #1f1b33 0%, transparent 70%),
     #121118;
   color: #fff;
-  font: 16px/1.5 Nunito, system-ui, sans-serif;
+  font: 16px/1.5 var(--body);
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -78,8 +94,8 @@ img { max-width: 100%; display: block; }
 .sq:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 0 var(--edge), 1px 1px 0 2px var(--line); }
 .snd .off-ico, .snd.muted .on-ico { display: none; }
 .snd.muted .off-ico { display: block; }
-/* RO/EN: hand-lettered like the big buttons, on the left of the menu bar */
-.lang { margin-right: auto; padding-top: 4px; font: 400 26px/1 'Patrick Hand', 'Comic Sans MS', cursive; letter-spacing: .04em; color: var(--line); }
+/* the language button (RO, EN, ΕΛ...): hand-lettered like the big buttons, on the left of the menu bar */
+.lang { margin-right: auto; padding-top: 4px; font: 400 26px/1 var(--hand); letter-spacing: .04em; color: var(--line); }
 
 .hand {
   display: block;
@@ -90,7 +106,7 @@ img { max-width: 100%; display: block; }
   border: 2.5px solid var(--line);
   border-radius: 3px 5px 2px 4px;
   box-shadow: 8px 8px 0 0 var(--edge), 8px 8px 0 2.5px var(--line);
-  font: 400 clamp(32px, 9.5vw, 42px)/1 'Patrick Hand', 'Comic Sans MS', cursive;
+  font: 400 clamp(32px, 9.5vw, 42px)/1 var(--hand);
   text-transform: uppercase;
   letter-spacing: .04em;
 }
@@ -119,12 +135,13 @@ img { max-width: 100%; display: block; }
   box-shadow: inset 0 0 0 5px #183322, inset 0 0 0 6.5px #2f5236, 0 12px 30px #0007;
 }
 .c-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.c-label { color: #c9a54a; font-weight: 700; font-size: 13px; letter-spacing: .22em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* a label too long for one line ("Ai fost ridicat în rang!") wraps onto a second instead of being cut */
+.c-label { color: #c9a54a; font-weight: 700; font-size: 13px; line-height: 1.35; letter-spacing: .2em; text-transform: uppercase; text-wrap: balance; }
 .c-label::before, .c-label::after { content: '+'; font-weight: 400; margin: 0 .5em; }
 .c-label::before { margin-left: 0; }
 .badge { display: inline-flex; align-items: center; gap: 6px; flex: none; border: 1.5px solid #6e5c2f; border-radius: 99px; padding: 3px 12px; color: #e8c766; font-weight: 800; font-size: 15px; }
 .badge svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
-.c-name { font: 600 clamp(22px, 7vw, 27px)/1.15 Fredoka, Nunito, sans-serif; color: #fff; margin: 10px 0 16px; }
+.c-name { font: 600 clamp(22px, 7vw, 27px)/1.15 var(--display); color: #fff; margin: 10px 0 16px; }
 .c-bar { height: 12px; border-radius: 99px; background: #15141f; overflow: hidden; }
 .up .c-bar { background: #10241a; }
 .c-bar i { display: block; height: 100%; width: 0; min-width: 8px; border-radius: inherit; background: linear-gradient(90deg, #e2b134, #f7dd72); transition: width .5s ease-out; }
@@ -138,18 +155,18 @@ img { max-width: 100%; display: block; }
 .ring circle { fill: none; stroke-width: 6; }
 .ring .trk { stroke: #2a2a31; }
 .ring .arc { stroke: var(--red); stroke-linecap: round; stroke-dasharray: 276.46; stroke-dashoffset: 0; transition: stroke-dashoffset .25s linear; }
-.ring b { position: relative; font: 600 26px/1 Fredoka, sans-serif; color: #fff; }
+.ring b { position: relative; font: 600 26px/1 var(--display); color: #fff; }
 .ring.low b { color: var(--red); }
 .stage { flex: 1 1 auto; min-height: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
 .basil-box { flex: 0 1 auto; min-height: 0; height: min(52vh, 440px); display: flex; justify-content: center; }
 .basil { height: 100%; width: auto; transform-origin: 50% 92%; transition: transform .09s ease-out; }
-.count { font: 600 25px/1.2 Fredoka, sans-serif; color: #fff; text-align: center; }
+.count { font: 600 25px/1.2 var(--display); color: #fff; text-align: center; }
 .hint { min-height: 1.5em; color: var(--muted); font-weight: 700; text-align: center; transition: opacity .4s; }
 .hint.gone { opacity: 0; }
 .har { width: 100%; padding: 0 0 8px; }
 .har-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
 .har-top span { color: var(--muted); font-weight: 700; font-size: 14px; letter-spacing: .2em; text-transform: uppercase; }
-.har-top b { font: 600 24px/1 Fredoka, sans-serif; color: var(--gold); }
+.har-top b { font: 600 24px/1 var(--display); color: var(--gold); }
 .har-bar { height: 34px; border-radius: 99px; background: #24233a; overflow: hidden; }
 .har-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #2f8f3a, #e8c547); transition: width .08s linear; }
 /* last seconds: the bar pulses red once a second, in step with the timer (a steady red ring without motion) */
@@ -171,12 +188,12 @@ img { max-width: 100%; display: block; }
   15% { opacity: 1; }
   100% { transform: translate(var(--dx), -300px) rotate(var(--rot)) scale(1); opacity: 0; }
 }
-.plus { position: absolute; font: 700 26px/1 Fredoka, sans-serif; color: var(--gold-hi); pointer-events: none; animation: plus .8s ease-out forwards; }
+.plus { position: absolute; font: 700 26px/1 var(--display); color: var(--gold-hi); pointer-events: none; animation: plus .8s ease-out forwards; }
 @keyframes plus { to { transform: translateY(-60px); opacity: 0; } }
 
 .count3 { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: #0d0d10b3; padding: 0 24px; }
 .count3[hidden] { display: none; }
-.count3 b { font: 700 110px/1 Fredoka, sans-serif; color: var(--gold-hi); }
+.count3 b { font: 700 110px/1 var(--display); color: var(--gold-hi); }
 .count3 b.word { font-size: 64px; }
 .count3 b.pop { animation: pop .6s ease-out; }
 .count3 p { color: #fff; font-weight: 700; font-size: 18px; text-align: center; }
@@ -185,7 +202,7 @@ img { max-width: 100%; display: block; }
 /* results */
 .demon { height: 100%; max-height: 300px; width: auto; object-fit: contain; animation: wail 1.6s ease-in-out infinite alternate; }
 @keyframes wail { to { transform: rotate(3deg) translateY(-6px); } }
-.won { margin: 6px 0 22px; font: 600 clamp(32px, 10vw, 42px)/1.1 Fredoka, sans-serif; color: var(--gold-hi); text-align: center; }
+.won { margin: 6px 0 22px; font: 600 clamp(32px, 10vw, 42px)/1.1 var(--display); color: var(--gold-hi); text-align: center; }
 #end .btns { margin: 28px 0 8px; }
 
 /* idle taunt: the devil slides in from the right edge and snickers */
@@ -200,7 +217,7 @@ img { max-width: 100%; display: block; }
   padding: 9px 13px 8px; background: var(--cream); color: var(--line);
   border: 2px solid var(--line); border-radius: 14px 14px 4px 14px;
   box-shadow: 3px 3px 0 0 var(--edge), 3px 3px 0 2px var(--line);
-  font: 800 15px/1.25 Nunito, system-ui, sans-serif; text-align: left;
+  font: 800 15px/1.25 var(--body); text-align: left;
   opacity: 0; transform: scale(.6); transform-origin: 100% 100%; transition: opacity .2s, transform .25s cubic-bezier(.3, 1.5, .5, 1);
 }
 .peek.on .taunt { opacity: 1; transform: none; transition-delay: .15s; }
@@ -215,7 +232,7 @@ img { max-width: 100%; display: block; }
   100% { opacity: 0; transform: translate(-50%, 300px) rotate(8deg) scale(.5); }
 }
 .miracle { position: absolute; left: 0; right: 0; top: 17%; z-index: 4; margin: 0; text-align: center; pointer-events: none;
-  font: 700 34px/1.1 Fredoka, sans-serif; color: var(--gold-hi); text-shadow: 0 2px 0 var(--line), 0 0 18px rgba(245, 197, 66, .6); }
+  font: 700 34px/1.1 var(--display); color: var(--gold-hi); text-shadow: 0 2px 0 var(--line), 0 0 18px rgba(245, 197, 66, .6); }
 .miracle:empty { display: none; }
 .miracle.pop { animation: pop .35s ease-out; }
 .basil.gold { filter: drop-shadow(0 0 10px #f5c542) drop-shadow(0 0 3px #fff3a8); }
@@ -245,12 +262,30 @@ img { max-width: 100%; display: block; }
   animation: up .3s ease-out;
 }
 @keyframes up { from { transform: translateY(24px); opacity: 0; } }
-.panel h2 { margin: 0 0 12px; font: 600 32px/1.1 Fredoka, sans-serif; color: var(--gold-hi); }
+.panel h2 { margin: 0 0 12px; font: 600 32px/1.1 var(--display); color: var(--gold-hi); }
 .panel p { margin-top: 10px; color: #dedbe6; }
 .panel b { color: #fff; }
 .panel .fine { font-size: 13px; color: var(--muted); }
-.panel .joke { margin: 4px 0 8px; font: 600 21px/1.3 Fredoka, sans-serif; color: #fff; text-wrap: balance; }
+.panel .joke { margin: 4px 0 8px; font: 600 21px/1.3 var(--display); color: #fff; text-wrap: balance; }
 .hand.small.quiet { font-size: 22px; margin-top: 14px; }
+/* Mynerve's Greek capitals are wider than Patrick Hand's letters: a size smaller keeps Greek buttons on one line */
+.hand:lang(el) { font-size: clamp(28px, 8.2vw, 36px); }
+.hand.small:lang(el) { font-size: 24px; }
+.hand.small.quiet:lang(el) { font-size: 19px; }
+/* language list: one row per language, the current one edged in gold */
+.langs { list-style: none; margin: 4px 0 4px; padding: 0; display: grid; gap: 10px; }
+.langs button {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 18px;
+  border-radius: 16px;
+  background: #17151f;
+  border: 1.5px solid #39344f;
+  font: 600 22px/1.15 var(--display); text-align: left;
+}
+.langs button b { color: var(--muted); font: 800 13px/1 var(--body); letter-spacing: .18em; }
+.langs button[aria-current="true"] { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+.langs button[aria-current="true"] b { color: var(--gold); }
+.langs button:active { transform: translateY(1px); }
 .sq:disabled { opacity: .45; }
 .sq:disabled:active { transform: none; box-shadow: 4px 4px 0 0 var(--edge), 4px 4px 0 2px var(--line); }
 

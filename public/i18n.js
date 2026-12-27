@@ -1,43 +1,62 @@
 // Busuioc Automat 3000: translations, with i18next (vendor/i18next.min.js, copied by `npm run vendor`).
-// The texts are in locales/ro.json and locales/en.json. Plurals use i18next's _one/_few/_other
-// endings, which follow the browser's plural rules: in Romanian "few" is 0, 2–19 and 101–119
-// ("2 draci") and "other" is 20 and up ("20 de draci").
+// The texts are in locales/<code>.json, one file per language in NAMES. Plurals use i18next's
+// _one/_few/_other endings, which follow the browser's plural rules: in Romanian "few" is 0, 2–19
+// and 101–119 ("2 draci") and "other" is 20 and up ("20 de draci"); Serbian uses one/few/other too;
+// Greek, Bulgarian, Macedonian and English need only one/other.
 // In index.html, data-i18n="key" sets an element's text, "[attr]key" sets an attribute and
 // "[html]key" its markup; join several with ";". index.html keeps the Romanian text, so the
 // page reads right before the files arrive and for crawlers that don't run scripts.
 const I18N = (() => {
-  const LANGS = ['ro', 'en'];
+  // Each language under its own name, in the order the language list shows them.
+  const NAMES = { ro: 'Română', en: 'English', el: 'Ελληνικά', bg: 'Български', sr: 'Српски', mk: 'Македонски' };
+  const LANGS = Object.keys(NAMES);
+  // Browser and address codes that mean one of ours: Moldovan and Montenegrin.
+  const ALIAS = { mo: 'ro', cnr: 'sr' };
+  const pick = tag => {
+    const base = String(tag || '').toLowerCase().split(/[-_]/)[0];
+    const code = ALIAS[base] || base;
+    return LANGS.includes(code) ? code : null;
+  };
 
-  // First visit: the browser's languages decide (Romanian for ro or mo, English for the rest).
+  // First visit: the first of the browser's languages that we have, otherwise English.
   function detect() {
-    const list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
-    for (const tag of list) {
-      const base = String(tag).toLowerCase().split('-')[0];
-      if (base === 'ro' || base === 'mo') return 'ro';
-      if (base === 'en') return 'en';
-    }
+    const list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+    for (const tag of list) { const code = pick(tag); if (code) return code; }
     return 'en';
   }
 
-  // ?lang=ro or ?lang=en in the address (any case, ro-RO works too); anything else is ignored
-  function fromUrl() {
-    const q = new URLSearchParams(location.search).get('lang');
-    const base = q && q.toLowerCase().split('-')[0];
-    return LANGS.includes(base) ? base : null;
-  }
+  // ?lang=mk in the address (any case, mk-MK works too); a language we don't have is ignored
+  const fromUrl = () => pick(new URLSearchParams(location.search).get('lang'));
 
-  const load = code => fetch(`locales/${code}.json`).then(r => {
-    if (!r.ok) throw new Error(`locales/${code}.json: HTTP ${r.status}`);
-    return r.json();
-  });
-  // Both files are small, so both load up front and the RO/EN button switches at once.
-  const ready = Promise.all(LANGS.map(load)).then(files => i18next.init({
-    lng: 'ro',
+  // Files load the first time they're needed (English at once, as the fallback), and a failed
+  // load is forgotten so the next try fetches it again.
+  const files = {};
+  function file(code) {
+    if (!files[code]) {
+      files[code] = fetch(`locales/${code}.json`)
+        .then(r => { if (!r.ok) throw new Error(`locales/${code}.json: HTTP ${r.status}`); return r.json(); })
+        .catch(err => { delete files[code]; throw err; });
+    }
+    return files[code];
+  }
+  const ready = file('en').then(en => i18next.init({
+    lng: 'en',
     fallbackLng: 'en',
     supportedLngs: LANGS,
-    resources: Object.fromEntries(LANGS.map((code, i) => [code, { translation: files[i] }])),
+    resources: { en: { translation: en } },
     interpolation: { escapeValue: false },   // texts go in as textContent; the [html] ones are ours
   }));
+
+  // Switch to a language, fetching its file first. When two switches overlap, the later one wins.
+  let wanted = null;
+  function use(code) {
+    if (!LANGS.includes(code)) code = 'en';
+    wanted = code;
+    return Promise.all([ready, file(code)]).then(([, texts]) => {
+      if (!i18next.hasResourceBundle(code, 'translation')) i18next.addResourceBundle(code, 'translation', texts);
+      if (wanted === code) return i18next.changeLanguage(code);
+    });
+  }
 
   function localize(root = document) {
     for (const node of root.querySelectorAll('[data-i18n]')) {
@@ -52,5 +71,5 @@ const I18N = (() => {
     }
   }
 
-  return { LANGS, detect, fromUrl, ready, localize };
+  return { NAMES, LANGS, detect, fromUrl, use, localize };
 })();

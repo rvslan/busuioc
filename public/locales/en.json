@@ -1,7 +1,7 @@
 {
   "lang": {
-    "other": "RO",
-    "switch": "Switch language to Romanian"
+    "title": "Language",
+    "choose": "Choose language"
   },
   "menu": {
     "label": "Menu",
