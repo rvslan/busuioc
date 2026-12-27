@@ -2,7 +2,7 @@
 // Every shake fills the grace (har) bar; each full bar drives out one demon (drac).
 import {
   ROUND, WARN, STEP, GO, SHAKE_ON, SHAKE_OFF, MIN_GAP, HAR_TAP, HAR_SHAKE, ZEAL_WINDOW, ZEAL_FULL,
-  IDLE, TAUNT_SWAP, MIRACLE_CHANCE, MIRACLE_LEN, FORCE_MIRACLE, BOSS_BONUS, VERDICTS,
+  IDLE, TAUNT_SWAP, MIRACLE_CHANCE, MIRACLE_LEN, FORCE_MIRACLE, BOSS_BONUS, VERDICTS, FURY, FURY_GAP, FURY_LEN,
 } from './config.js';
 import { $, el, show, t, buzz, save, store, G, drawHar, drawCount, rankOf, card, menuCard } from './core.js';
 import { layout, hasParts, wipe, resetFx, drawParts, spray, burst, flee } from './fx.js';
@@ -68,7 +68,7 @@ function frame(now) {
     if (!G.taunting ? ms - G.lastHit > IDLE : ms - G.tauntAt > TAUNT_SWAP) taunt(ms);
     if (ms >= G.miracleAt) miracle(ms);
     if (G.miracleEnd && ms >= G.miracleEnd) endMiracle();
-    while (G.hits.length && now - G.hits[0] > ZEAL_WINDOW) G.hits.shift();
+    while (G.hits.length && now - G.hits[0].t > ZEAL_WINDOW) G.hits.shift();
     G.zeal += (Math.min(1, G.hits.length / ZEAL_FULL) - G.zeal) * Math.min(1, dt * 8);
     if (Math.abs(G.zeal - G.zs) > .03) { G.zs = G.zeal; S.chantZeal(G.zeal); }
     if (left <= 0) end();
@@ -86,6 +86,12 @@ function frame(now) {
 }
 
 /* ---------- playing ---------- */
+// a random place in a list of n, not the one shown last time
+function fresh(n, last) {
+  let j;
+  do { j = Math.floor(Math.random() * n); } while (n > 1 && j === last);
+  return j;
+}
 let swingDir = 1, swingT = 0;
 function swing(p) {
   swingDir = -swingDir;
@@ -97,7 +103,7 @@ function swing(p) {
 export function sprinkle(p) {
   if (!G.on) return;
   const now = performance.now();
-  G.hits.push(now);
+  G.hits.push({ t: now, p });   // for the chant's swell and for "too hard"
   G.lastHit = now - G.t0;
   if (G.taunting) untaunt();
   G.har += (G.mode === 'motion' ? HAR_SHAKE[0] + (HAR_SHAKE[1] - HAR_SHAKE[0]) * p : HAR_TAP) * (G.miracleEnd ? 2 : 1);
@@ -113,6 +119,29 @@ export function sprinkle(p) {
     drawCount();
   }
   drawHar();
+  tooHard(now);
+}
+
+/* ---------- too hard: a church lady tells you to go easy ---------- */
+let furyT = 0;
+function tooHard(now) {
+  const ms = now - G.t0;
+  if (G.miracleEnd || ms - G.furyAt < FURY_GAP) return;   // in the miracle, the more the better
+  let sum = 0;
+  for (const h of G.hits) if (now - h.t <= ZEAL_WINDOW) sum += h.p;
+  if (sum < FURY) return;
+  G.furyAt = ms;
+  const lines = t('play.tooHard.' + (G.mode === 'motion' ? 'shake' : 'tap'), { returnObjects: true });
+  G.furyIdx = fresh(lines.length, G.furyIdx);
+  el.fury.textContent = lines[G.furyIdx];
+  el.fury.classList.add('on');
+  S.shush();
+  clearTimeout(furyT);
+  furyT = setTimeout(hush, FURY_LEN);
+}
+function hush() {
+  clearTimeout(furyT);
+  el.fury.classList.remove('on');
 }
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -125,6 +154,7 @@ function showCount(text, word) {
 // everything back to the start of a round, or to nothing
 function clearRound() {
   untaunt();
+  hush();
   endMiracle();
   clearImps();
   resetBoss();
@@ -137,7 +167,7 @@ export async function begin() {
   const motion = askMotion();          // called inside the tap, before any await
   const token = ++G.token;
   G.busy = true;
-  Object.assign(G, { n: 0, har: 0, hits: [], zeal: 0, zs: 0, sec: -1, paused: false, boss: bossRound() });
+  Object.assign(G, { n: 0, har: 0, hits: [], zeal: 0, zs: 0, sec: -1, paused: false, furyAt: -Infinity, boss: bossRound() });
   el.paused.hidden = true;
   el.pauseBtn.disabled = true;        // nothing to pause during the countdown
   clearRound();
@@ -192,10 +222,8 @@ export async function begin() {
 /* ---------- idle taunt: a devil peeks in when nobody shakes ---------- */
 function taunt(ms) {
   const lines = t('play.taunts', { returnObjects: true });
-  let i;
-  do { i = Math.floor(Math.random() * lines.length); } while (lines.length > 1 && i === G.tauntIdx);
-  G.tauntIdx = i;
-  el.taunt.textContent = lines[i];
+  G.tauntIdx = fresh(lines.length, G.tauntIdx);
+  el.taunt.textContent = lines[G.tauntIdx];
   el.peek.classList.add('on');
   G.taunting = true;
   G.tauntAt = ms;
@@ -232,12 +260,6 @@ function endMiracle() {
 }
 
 /* ---------- pause: the clock stops, the chant fades, a joke and a fake sponsor ---------- */
-// a random place in a list of n, not the one shown last time
-function fresh(n, last) {
-  let j;
-  do { j = Math.floor(Math.random() * n); } while (n > 1 && j === last);
-  return j;
-}
 export function pause() {
   if (!G.on) return;
   G.on = false;
@@ -245,6 +267,7 @@ export function pause() {
   G.pausedAt = performance.now();
   S.chantHold(true);
   untaunt();
+  hush();
   const jokes = t('pause.jokes', { returnObjects: true }), ads = t('pause.sponsors', { returnObjects: true });
   G.joke = fresh(jokes.length, G.joke);
   el.pzJoke.textContent = jokes[G.joke];

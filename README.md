@@ -30,6 +30,7 @@ Prima și singura aplicație din lume care aduce sfințirea tradițională direc
 - Drăcușori care se adună în jurul busuiocului, sfârâie sub agheasmă și se fac nevăzuți într-un nor de fum, cu ultimul lor cuvânt: „Aoleu!”
 - La fiecare a 10-a rundă vine chiar Scaraoțchi, cu coroană și ochelari de soare: alungă-l înainte să expire timpul și primești 10 draci bonus.
 - Bara de har și un cronometru care se înroșește în ultimele secunde.
+- Dacă scuturi prea tare: „Ușor, părinte, nu e tămâietoare!” Iar dacă dai click ca apucatul: „Nu e concurs de click-uri!”
 - La final, o vorbă după scor: de la „Dracii îți mulțumesc pentru ospitalitate” până la „Dracii au depus plângere la Protecția Consumatorului”.
 - O bară de încărcare în meniu care rămâne la 99% pentru totdeauna: „Se sfințește serverul...”, „Se caută popa...”. Atinge-o de cinci ori și ajunge la 100%... o clipă.
 - Un secret în logo: atinge-l de șapte ori la rând, pe propria răspundere.
@@ -104,6 +105,7 @@ What only you can do:
 - **Dying imps:** little green devils with pitchforks hop in from the edges and crowd around the basil: three, up to five while you shake hard. Every shake or tap throws drops at one of them (two on a hard flick or during the miracle). A hit imp winces and steams (*tsss*); one more and it goes up in a puff of smoke with X eyes, drops its pitchfork, and sometimes shouts a last word (`play.cries` in the locale files: *Aoleu!*, *Mă topesc!*). When the round ends, the ones left all go up in smoke together. They are only for show: the HAR bar still counts the demons. With reduced motion turned on in the phone's settings they fade in and out instead of hopping and spinning.
 - **The boss:** every 10th round you finish, the devils' boss comes himself: *Scaraoțchi* in Romanian, Beelzebub in English, the archdevil or the "main devil" in the other languages (`boss.*` in the locale files). The countdown warns "Runda 10: vine chiar Scaraoțchi!", and the round before, the results say he is coming next. He drops in over the basil in a crown and sunglasses, fists on his hips, with a health bar at the top of the screen. Every shake or tap throws drops up at him (one more on a hard flick, one more during the miracle); he winces, his sunglasses fly up onto his forehead, and once he is half beaten he sways faster. No imps come while he is there. Drive him out (60 splashes) and he goes up in a big puff of smoke, his crown and sunglasses fly off, and he counts for 10 demons: *Scaraoțchi a fugit! +10*. If time runs out first, he laughs and flies off, and the results say he got away. A round you give up doesn't count, so he waits for you.
 - **Idle taunt:** 3 seconds without a shake or tap and a devil peeks in from the right with a speech bubble (`play.taunts` in the locale files). He tries another line every 4.5 seconds and ducks away at your next shake.
+- **Too hard:** shake or tap like mad and a church lady's voice tells you to go easy, in a speech bubble under the pause button, with a soft *shhh* (`play.tooHard` in the locale files). Shaking gets *Ușor, părinte, nu e tămâietoare!* ("Easy, father, it's not a censer!"), *Ușurel, că-ți zboară telefonul în iconostas!* or *Nu e maracas, e busuioc!*; tapping or clicking gets *Nu e concurs de click-uri!* ("It's not a clicking contest!"), *Ușor, că faci bășici pe deget!* or *Mai încet, că se încinge agheasma!*. Each shake counts its strength and each tap half: when the last 1.2 seconds add up to 9 taps or about 5 very hard flicks, she speaks. At most once every 8 seconds, never during the golden-leaf miracle (where more is better), and it doesn't change the score.
 - **Golden-leaf miracle:** in about 4 rounds out of 10, at a random moment, a golden leaf drifts onto the basil: *Minune! Har dublu!* For 3 seconds the basil and the HAR bar glow gold and every shake counts double. It scares off the taunting devil, too. Add `?miracle` to the address to get it 4 seconds into every round.
 - **Results:** the crying demon, "Ai alungat N draci", a line about the score, and the rank card. The line comes from the score's band, two lines each (`end.verdicts` in the locale files, never the same line twice in a row): 0 demons, *Dracii îți mulțumesc pentru ospitalitate* ("The devils thank you for your hospitality"); 1 to 4, *Ai stropit ca la botez, nu ca la exorcizare*; 5 to 11, *Dracii au început să-și facă bagajele*; 12 to 19, *Bunica e mândră de tine*; 20 or more, *Dracii au depus plângere la Protecția Consumatorului*. In the boss's round and the round before it, his news takes its place. When you go up a rank the card turns green ("Ai fost ridicat în rang!"). Below are the Încă am draci and Share!!! buttons. Share uses the phone's share sheet, or copies the text where that isn't available.
 
@@ -150,7 +152,7 @@ To add a language: add `public/locales/xx.json` with the same keys as `en.json`,
 | `game/main.js` | Entry point: the menu, the language list, sharing, the sheets, the sound button, keys and taps, start-up |
 | `game/config.js` | Every tuning number (see Tuning) |
 | `game/core.js` | What the others share: page elements, texts, saved progress, the round's state, the rank card |
-| `game/round.js` | A round: motion sensor, countdown, shakes and the grace bar, the frame loop, idle taunt, golden-leaf miracle, pause (with its joke and fake sponsor), results |
+| `game/round.js` | A round: motion sensor, countdown, shakes and the grace bar, the frame loop, idle taunt, the too-hard line, golden-leaf miracle, pause (with its joke and fake sponsor), results |
 | `game/fx.js` | The effects canvas: water drops, sparkles, smoke, the fleeing demon |
 | `game/imps.js` | The little devils around the basil |
 | `game/boss.js` | The boss of every 10th round |
@@ -188,6 +190,7 @@ In `public/game/config.js`:
 - `ROUND`: seconds per round (30).
 - `WARN`: the last seconds of a round (5). The timer turns red and the grace bar pulses red once a second, the store listing's "visual warning when danger is approaching".
 - `IDLE`, `TAUNT_SWAP`: ms of doing nothing before the devil taunts (3000), and before he tries another line (4500).
+- `FURY`, `FURY_GAP`, `FURY_LEN`: how much shaking or tapping in the last 1.2 s is too much (4.5: each shake counts its strength from 0 to 1, each tap 0.5), the ms before the church lady speaks again (8000), and how long her line stays (2600).
 - `MIRACLE_CHANCE`, `MIRACLE_LEN`: share of rounds with a golden-leaf miracle (0.4) and how long its double grace lasts (3000 ms).
 - `HAR_TAP`: % of the bar per tap. `HAR_SHAKE`: % per flick, from a soft flick to a hard one.
 - `SHAKE_ON` / `SHAKE_OFF`: how hard a flick must be, in m/s².
@@ -217,7 +220,7 @@ How they were made:
 - All three files share one gain, so their balance is the app's. `VOL` at the top of `public/sound.js` sets the overall level.
 - They are mono WAV, 44.1 kHz. The source was a lossy MP3 of the recording, so for the best quality replace them with the original files from the Android project, keeping the same names. If the app's chant file is not a seamless loop, the start point of the loop may need adjusting.
 
-The recording has no countdown ticks or other sounds during a round, so neither does this version. The sounds it adds are all synthesized in `sound.js`: the imps' soft *tsss* when holy water hits them and the puff and squeak when one goes up in smoke (`sizzle`, `poof`), the boss's growl, his fall and his laugh (`boss`, `bossDown`, `laugh`), the miracle's chime (`miracle`), and the whoosh and slap of the slipper in the logo's easter egg (`whoosh`, `smack`).
+The recording has no countdown ticks or other sounds during a round, so neither does this version. The sounds it adds are all synthesized in `sound.js`: the imps' soft *tsss* when holy water hits them and the puff and squeak when one goes up in smoke (`sizzle`, `poof`), the boss's growl, his fall and his laugh (`boss`, `bossDown`, `laugh`), the miracle's chime (`miracle`), the church lady's *shhh* when you shake or tap too hard (`shush`), and the whoosh and slap of the slipper in the logo's easter egg (`whoosh`, `smack`).
 
 If the files can't load (for example when `index.html` is opened straight from disk), a synthesized chant and a small "plip" for each shake play instead, and buttons are silent.
 

@@ -24,6 +24,13 @@ export const FORCE_MIRACLE = /[?&]miracle\b/.test(location.search);   // add ?mi
 // demons it starts at. A fast tapper gets about 14 a round, hard shaking about 18.
 export const VERDICTS = [['none', 0], ['weak', 1], ['fair', 5], ['strong', 12], ['holy', 20]];
 
+// shaking or tapping too hard: a church lady tells you to go easy (play.tooHard in the locale files).
+// Each shake counts its strength (0 soft .. 1 hard), each tap .5; when the last ZEAL_WINDOW adds up to
+// FURY (9 taps, or 5 very hard flicks), her line comes. Never during the miracle, where more is better.
+export const FURY = 4.5;
+export const FURY_GAP = 8000;       // ms of round time before she says something again
+export const FURY_LEN = 2600;       // ms her line stays up
+
 // imps: the little devils around the basil (imps.js)
 export const IMPS = [3, 5];         // how many: when you shake gently .. hard
 export const IMP_HP = 2;            // splashes an imp takes before it goes up in smoke (some take one; the miracle kills at once)

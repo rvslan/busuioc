@@ -173,6 +173,8 @@ const S = {
     [0, 1, 2].forEach(i => { const f = 150 - i * 12; this.note(f, .13, { type: 'sawtooth', vol: .06, at: i * .17, to: f * .8, attack: .01 }); });
   },
 
+  // shaking or tapping too hard: a church lady's shhh
+  shush() { this.hiss(.5, { vol: .1, type: 'bandpass', freq: 3200, to: 2300, q: .8 }); },
   // the logo's easter egg: the slipper flies through the air...
   whoosh() { this.hiss(.34, { vol: .08, type: 'bandpass', freq: 450, to: 2400, q: 1.3 }); },
   // ...and lands: a leathery slap with a thump under it

@@ -10,7 +10,7 @@ export const el = {
   harBox: document.querySelector('.har'), fx: $('fx'), toast: $('toast'),
   pauseBtn: $('pause'), paused: $('paused'), pzJoke: $('pz-joke'), pzState: $('pz-state'), spName: $('sp-name'), spLine: $('sp-line'),
   peek: $('peek'), taunt: $('taunt'), gleaf: $('gleaf'), miracle: $('miracle'),
-  bossHp: $('boss-hp'), bossFill: $('boss-fill'), bossMsg: $('bossmsg'), bossRes: $('boss-res'), verdict: $('verdict'),
+  bossHp: $('boss-hp'), bossFill: $('boss-fill'), bossMsg: $('bossmsg'), bossRes: $('boss-res'), verdict: $('verdict'), fury: $('fury'),
 };
 const watchers = [];
 // fn(screen) runs each time a screen comes up (the page starts on the menu without a call)
@@ -35,8 +35,8 @@ export function store() { try { localStorage.setItem(KEY, JSON.stringify(save));
 /* ---------- the round ---------- */
 export const G = {
   on: false, busy: false, paused: false, pausedAt: 0, joke: -1, ad: -1, token: 0, t0: 0, sec: -1, n: 0, har: 0, hits: [], zeal: 0, zs: 0, mode: 'tap',
-  // round time in ms (it stops while paused): last shake or tap, the taunt, the miracle
-  lastHit: 0, taunting: false, tauntAt: 0, tauntIdx: -1, miracleAt: Infinity, miracleEnd: 0,
+  // round time in ms (it stops while paused): last shake or tap, the taunt, the miracle, the last "too hard" line
+  lastHit: 0, taunting: false, tauntAt: 0, tauntIdx: -1, miracleAt: Infinity, miracleEnd: 0, furyAt: -Infinity, furyIdx: -1,
   boss: false,   // this round the boss comes
 };
 export function drawHar() {

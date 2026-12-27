@@ -401,9 +401,9 @@ img { max-width: 100%; display: block; }
 /* in the about sheet, while the game can be installed */
 .pwa-link { display: block; margin: 16px 0 2px; padding: 8px 16px; border: 1.5px solid #6e5c2f; border-radius: 99px; background: none; color: var(--gold); font-weight: 800; font-size: 15px; }
 
-/* the logo's easter egg (egg.js): the church lady's line, from off screen on the side the slipper
-   comes from (class "l": the left), her slipper and the stars where it lands */
-.egg-say {
+/* a church lady's line from off screen (class "l": from the left): in the logo's easter egg (egg.js),
+   and when you shake or tap too hard (round.js). Then the egg's slipper and the stars where it lands. */
+.say {
   position: absolute; right: var(--side); z-index: 6; width: max-content; max-width: min(240px, 66vw); margin: 0;
   padding: 9px 13px 8px; background: var(--cream); color: var(--line);
   border: 2px solid var(--line); border-radius: 14px 4px 14px 14px;
@@ -412,8 +412,9 @@ img { max-width: 100%; display: block; }
   opacity: 0; visibility: hidden; transform: scale(.6); transform-origin: 100% 0;
   transition: opacity .2s, transform .25s cubic-bezier(.3, 1.5, .5, 1), visibility 0s .25s;
 }
-.egg-say.l { right: auto; left: var(--side); border-radius: 4px 14px 14px 14px; transform-origin: 0 0; }
-.egg-say.on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.say.l { right: auto; left: var(--side); border-radius: 4px 14px 14px 14px; transform-origin: 0 0; }
+.say.on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.fury { top: calc(var(--top) + 92px); }   /* in the play screen, under the pause button */
 .papuc { position: absolute; left: 0; top: 0; z-index: 7; width: 96px; pointer-events: none; }
 .papuc[hidden] { display: none; }
 .papuc svg { display: block; width: 100%; height: auto; }

@@ -106,7 +106,19 @@
       "I'm melting!",
       "Not fair!"
     ],
-    "miracle": "Miracle! Double grace!"
+    "miracle": "Miracle! Double grace!",
+    "tooHard": {
+      "shake": [
+        "Easy, father, it's not a censer!",
+        "Gently, or your phone ends up in the iconostasis!",
+        "It's basil, not a maraca!"
+      ],
+      "tap": [
+        "It's not a clicking contest!",
+        "Easy, you'll get a blister on your finger!",
+        "Slow down, the holy water's overheating!"
+      ]
+    }
   },
   "boss": {
     "name": "Beelzebub",

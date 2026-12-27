@@ -109,7 +109,19 @@
       "Mă topesc!",
       "Nu e corect!"
     ],
-    "miracle": "Minune! Har dublu!"
+    "miracle": "Minune! Har dublu!",
+    "tooHard": {
+      "shake": [
+        "Ușor, părinte, nu e tămâietoare!",
+        "Ușurel, că-ți zboară telefonul în iconostas!",
+        "Nu e maracas, e busuioc!"
+      ],
+      "tap": [
+        "Nu e concurs de click-uri!",
+        "Ușor, că faci bășici pe deget!",
+        "Mai încet, că se încinge agheasma!"
+      ]
+    }
   },
   "boss": {
     "name": "Scaraoțchi",
