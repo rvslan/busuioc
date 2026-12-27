@@ -173,6 +173,14 @@ const S = {
     [0, 1, 2].forEach(i => { const f = 150 - i * 12; this.note(f, .13, { type: 'sawtooth', vol: .06, at: i * .17, to: f * .8, attack: .01 }); });
   },
 
+  // the logo's easter egg: the slipper flies through the air...
+  whoosh() { this.hiss(.34, { vol: .08, type: 'bandpass', freq: 450, to: 2400, q: 1.3 }); },
+  // ...and lands: a leathery slap with a thump under it
+  smack() {
+    this.hiss(.12, { vol: .34, type: 'lowpass', freq: 3600, to: 450, q: .7 });
+    this.note(150, .18, { vol: .3, to: 52 });
+  },
+
   /* ---------- chant ---------- */
 
   // Starts the chant loop CHANT_DELAY s from now. If the file is still loading, it joins

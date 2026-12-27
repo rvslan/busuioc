@@ -174,5 +174,13 @@
     "later": "Not now",
     "ok": "Got it",
     "menu": "Install the game on your phone"
+  },
+  "egg": {
+    "lines": [
+      "Don't mess with holy things!",
+      "Again? I've got another slipper.",
+      "That's not a button, dear!",
+      "That's it, I'm telling the priest!"
+    ]
   }
 }

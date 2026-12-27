@@ -69,7 +69,9 @@
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.6v.2"/></svg>
       </button>
     </div>
-    <div class="hero"><img class="logo" src="img/logo.webp" width="760" height="680" alt="Busuioc Automat 3000"></div>
+    <div class="hero"><img class="logo" id="logo" src="img/logo.webp" width="760" height="680" alt="Busuioc Automat 3000" draggable="false"></div>
+    <!-- the logo's easter egg (egg.js): seven quick taps and the church lady scolds you, then throws her slipper -->
+    <p class="egg-say" id="egg-say" role="status"></p>
     <p class="sub" data-i18n="menu.sub">Prima aplicație de sfințit cu 99% busuioc</p>
     <!-- a joke: the bar fills up, then sticks at 99% for good (loading.js). The gold layer on top is
          clipped to the progress, so its dark text shows on the gold and the light text on the track. -->
@@ -100,6 +102,22 @@
         <button id="pwa-ok" class="hand pwa-ios" type="button" data-i18n="pwa.ok">Am înțeles</button>
       </div>
     </aside>
+    <!-- her slipper, a checked papuc: it flies across the menu -->
+    <div class="papuc" id="papuc" aria-hidden="true" hidden>
+      <svg viewBox="0 0 120 64">
+        <defs><clipPath id="papuc-top"><path d="M47 47C47 31 53 19 68 17.5C88 16 109 26 115.5 39.5C117.5 44 115.5 47 111 47Z"/></clipPath></defs>
+        <path d="M12 44H109C116 44 119 48 118 52.5C117 57 113 59 106 59H15C8 59 4 56 4 51.5C4 47 7 44 12 44Z" fill="#9a6538" stroke="#1c140c" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M10 47H113" stroke="#edcd98" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M15 54H106" stroke="#5e3a1e" stroke-width="1.6" stroke-dasharray="3.5 3.5" stroke-linecap="round"/>
+        <g clip-path="url(#papuc-top)">
+          <rect x="40" y="10" width="82" height="40" fill="#a3283a"/>
+          <path d="M62 10V50M77 10V50M92 10V50M107 10V50" stroke="#df6a66" stroke-width="5.5" opacity=".85"/>
+          <path d="M40 27H122M40 38.5H122" stroke="#3b2448" stroke-width="4.5" opacity=".75"/>
+          <path d="M47 47C47 32 52 22 61 19C57.5 28 57 38 58 47Z" fill="#561726"/>
+        </g>
+        <path d="M47 47C47 31 53 19 68 17.5C88 16 109 26 115.5 39.5C117.5 44 115.5 47 111 47Z" fill="none" stroke="#1c140c" stroke-width="3" stroke-linejoin="round"/>
+      </svg>
+    </div>
   </section>
 
   <!-- play -->

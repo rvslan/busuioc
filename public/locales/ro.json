@@ -180,5 +180,13 @@
     "later": "Nu acum",
     "ok": "Am înțeles",
     "menu": "Instalează jocul pe telefon"
+  },
+  "egg": {
+    "lines": [
+      "Nu te juca cu cele sfinte!",
+      "Iar? Mai am un papuc.",
+      "Ăsta nu e buton, maică!",
+      "Gata, te spun la popa!"
+    ]
   }
 }

@@ -118,7 +118,7 @@ img { max-width: 100%; display: block; }
 
 /* menu */
 .hero { flex: 1 1 auto; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
-.logo { width: min(100%, 380px); max-height: 100%; object-fit: contain; }
+.logo { width: min(100%, 380px); max-height: 100%; object-fit: contain; -webkit-touch-callout: none; }
 .sub { color: #b9b5c2; font-size: 16px; text-align: center; margin: 2px 0 12px; }
 /* the loading bar that never finishes (loading.js sets --p, the progress in %) */
 .load {
@@ -388,6 +388,28 @@ img { max-width: 100%; display: block; }
 @keyframes pwa-in { from { opacity: 0; transform: translateY(40px); } }
 /* in the about sheet, while the game can be installed */
 .pwa-link { display: block; margin: 16px 0 2px; padding: 8px 16px; border: 1.5px solid #6e5c2f; border-radius: 99px; background: none; color: var(--gold); font-weight: 800; font-size: 15px; }
+
+/* the logo's easter egg (egg.js): the church lady's line, from off screen on the side the slipper
+   comes from (class "l": the left), her slipper and the stars where it lands */
+.egg-say {
+  position: absolute; right: var(--side); z-index: 6; width: max-content; max-width: min(240px, 66vw); margin: 0;
+  padding: 9px 13px 8px; background: var(--cream); color: var(--line);
+  border: 2px solid var(--line); border-radius: 14px 4px 14px 14px;
+  box-shadow: 3px 3px 0 0 var(--edge), 3px 3px 0 2px var(--line);
+  font: 800 15px/1.25 var(--body); pointer-events: none;
+  opacity: 0; visibility: hidden; transform: scale(.6); transform-origin: 100% 0;
+  transition: opacity .2s, transform .25s cubic-bezier(.3, 1.5, .5, 1), visibility 0s .25s;
+}
+.egg-say.l { right: auto; left: var(--side); border-radius: 4px 14px 14px 14px; transform-origin: 0 0; }
+.egg-say.on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.papuc { position: absolute; left: 0; top: 0; z-index: 7; width: 96px; pointer-events: none; }
+.papuc[hidden] { display: none; }
+.papuc svg { display: block; width: 100%; height: auto; }
+.papuc.l svg { transform: scaleX(-1); }
+.egg-star {
+  position: absolute; z-index: 7; width: 16px; height: 16px; margin: -8px 0 0 -8px; background: var(--gold-hi); pointer-events: none;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
 
 .toast {
   position: absolute; left: 50%; bottom: calc(var(--bot) + 16px); z-index: 20;

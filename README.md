@@ -31,6 +31,7 @@ Prima și singura aplicație din lume care aduce sfințirea tradițională direc
 - La fiecare a 10-a rundă vine chiar Scaraoțchi, cu coroană și ochelari de soare: alungă-l înainte să expire timpul și primești 10 draci bonus.
 - Bara de har și un cronometru care se înroșește în ultimele secunde.
 - O bară de încărcare în meniu care rămâne la 99% pentru totdeauna: „Se sfințește serverul...”, „Se caută popa...”. Atinge-o de cinci ori și ajunge la 100%... o clipă.
+- Un secret în logo: atinge-l de șapte ori la rând, pe propria răspundere.
 - Butonul Share, ca să le trimiți prietenilor și familiei raportul de exorcizare.
 - Pe calculator sau pe un telefon fără senzor de mișcare, poți da click, atinge ecranul sau apăsa Space.
 - Se poate instala pe ecranul telefonului, ca o aplicație, și merge și fără internet: „Pune busuiocul la icoane”.
@@ -93,9 +94,10 @@ What only you can do:
 
 ## Screens
 
-- **Menu:** logo, a loading bar that never finishes, Sfințește, Ce e asta?!, the rank card (*Rang canonic*), the language button (RO, EN, EL...: it opens the list of languages), a share button that sends a link to the game, sound toggle (bell) and an about panel (i).
+- **Menu:** logo (with an easter egg), a loading bar that never finishes, Sfințește, Ce e asta?!, the rank card (*Rang canonic*), the language button (RO, EN, EL...: it opens the list of languages), a share button that sends a link to the game, sound toggle (bell) and an about panel (i).
 - **Play:** basil in the middle, a 30-second timer ring, a demon counter and the HAR bar. Each banished demon flies off the screen. In the last 5 seconds the timer turns red and the HAR bar pulses red.
 - **The loading bar:** under the title, a striped bar fills up and sticks at 99% for good, while its line keeps promising progress (`menu.loading` in the locale files: *Se sfințește serverul...*, *Se caută popa...*, *Aproape gata. Pe bune.*). A tap shakes it and shows the next line; every fifth tap it turns green at 100% (*Gata! ...glumeam*) and drops back to 99%. It starts over each time the menu comes back and is idle while you play. Screen readers skip it; with reduced motion it starts at 99% and doesn't shake.
+- **The logo's easter egg:** tap the logo seven times in a row (a pause of more than 1.5 s starts the count over). Each tap wobbles it a little more. The seventh brings a church lady's line from off screen, *Nu te juca cu cele sfinte!* ("Don't mess with holy things!"), and her checked slipper (*papuc*) flies in spinning, lands on the devil's head in the logo with stars, a slap and a buzz, and drops off the bottom of the screen. The logo is left crooked until the next tap or until the menu comes back. Each time brings the next line (`egg.lines` in the locale files: *Iar? Mai am un papuc.*, *Ăsta nu e buton, maică!*, *Gata, te spun la popa!*), and the slipper comes from the other side. With reduced motion nothing moves: the slipper just sits on the devil's head for a moment.
 - **Pause:** the button at the top left (or P, or Esc on a computer) pauses the round. Switching to another app or tab pauses it too. The timer stops, the chant fades out, and the pause screen shows a random joke (`pause.jokes` in the locale files), the seconds left and the devils so far. *Continuă* picks up where you left off; *Las dracii în pace* gives up and goes back to the menu without counting the round. The button is off during the 3-2-1 countdown.
 - **Dying imps:** little green devils with pitchforks hop in from the edges and crowd around the basil: three, up to five while you shake hard. Every shake or tap throws drops at one of them (two on a hard flick or during the miracle). A hit imp winces and steams (*tsss*); one more and it goes up in a puff of smoke with X eyes, drops its pitchfork, and sometimes shouts a last word (`play.cries` in the locale files: *Aoleu!*, *Mă topesc!*). When the round ends, the ones left all go up in smoke together. They are only for show: the HAR bar still counts the demons. With reduced motion turned on in the phone's settings they fade in and out instead of hopping and spinning.
 - **The boss:** every 10th round you finish, the devils' boss comes himself: *Scaraoțchi* in Romanian, Beelzebub in English, the archdevil or the "main devil" in the other languages (`boss.*` in the locale files). The countdown warns "Runda 10: vine chiar Scaraoțchi!", and the round before, the results say he is coming next. He drops in over the basil in a crown and sunglasses, fists on his hips, with a health bar at the top of the screen. Every shake or tap throws drops up at him (one more on a hard flick, one more during the miracle); he winces, his sunglasses fly up onto his forehead, and once he is half beaten he sways faster. No imps come while he is there. Drive him out (60 splashes) and he goes up in a big puff of smoke, his crown and sunglasses fly off, and he counts for 10 demons: *Scaraoțchi a fugit! +10*. If time runs out first, he laughs and flies off, and the results say he got away. A round you give up doesn't count, so he waits for you.
@@ -151,6 +153,7 @@ To add a language: add `public/locales/xx.json` with the same keys as `en.json`,
 | `game/imps.js` | The little devils around the basil |
 | `game/boss.js` | The boss of every 10th round |
 | `game/loading.js` | The menu's loading bar, stuck at 99% |
+| `game/egg.js` | The logo's easter egg: seven taps, a scolding and a flying slipper |
 | `game/pwa.js` | The install banner and the about sheet's install button; registers the service worker |
 | `game/sprites.js` | Helpers that draw the devils in SVG and turn each drawing into a ready-to-draw canvas |
 | `scripts/check-modules.js` | Part of `npm run check`: each module's syntax, and that every import exists and is used |
@@ -211,7 +214,7 @@ How they were made:
 - All three files share one gain, so their balance is the app's. `VOL` at the top of `public/sound.js` sets the overall level.
 - They are mono WAV, 44.1 kHz. The source was a lossy MP3 of the recording, so for the best quality replace them with the original files from the Android project, keeping the same names. If the app's chant file is not a seamless loop, the start point of the loop may need adjusting.
 
-The recording has no countdown ticks or other sounds during a round, so neither does this version. The only sounds it adds are the imps' soft *tsss* when holy water hits them and the puff and squeak when one goes up in smoke, both synthesized in `sound.js` (`sizzle`, `poof`) and quieter than the bells.
+The recording has no countdown ticks or other sounds during a round, so neither does this version. The sounds it adds are all synthesized in `sound.js`: the imps' soft *tsss* when holy water hits them and the puff and squeak when one goes up in smoke (`sizzle`, `poof`), the boss's growl, his fall and his laugh (`boss`, `bossDown`, `laugh`), the miracle's chime (`miracle`), and the whoosh and slap of the slipper in the logo's easter egg (`whoosh`, `smack`).
 
 If the files can't load (for example when `index.html` is opened straight from disk), a synthesized chant and a small "plip" for each shake play instead, and buttons are silent.
 
