@@ -6,6 +6,7 @@
 
   /* ---------- tuning ---------- */
   const ROUND = 30;            // seconds per round
+  const WARN = 5;              // last seconds: the timer turns red and the grace bar pulses red
   const SHAKE_ON = 12;         // m/s² of acceleration that counts as a flick
   const SHAKE_OFF = 6;         // must drop below this before the next flick counts
   const MIN_GAP = 110;         // ms between two flicks from the sensor
@@ -41,7 +42,7 @@
     menu: $('menu'), play: $('play'), end: $('end'), sheet: $('sheet'),
     basil: $('basil'), count: $('count'), hint: $('hint'), har: $('har'), pct: $('pct'),
     ring: $('ring'), arc: $('arc'), time: $('time'), count3: $('count3'), c3: $('c3'), c3hint: $('c3hint'),
-    fx: $('fx'), toast: $('toast'),
+    harBox: document.querySelector('.har'), fx: $('fx'), toast: $('toast'),
   };
   function show(screen) {
     for (const s of [el.menu, el.play, el.end]) s.classList.toggle('on', s === screen);
@@ -179,7 +180,9 @@
       if (sec !== G.sec) {
         G.sec = sec;
         el.time.textContent = ':' + String(sec).padStart(2, '0');
-        el.ring.classList.toggle('low', sec <= 5);
+        // the warning starts as the second ticks over, so each pulse lands on a second
+        el.ring.classList.toggle('low', sec <= WARN);
+        el.harBox.classList.toggle('low', sec <= WARN);
       }
       while (G.hits.length && t - G.hits[0] > ZEAL_WINDOW) G.hits.shift();
       G.zeal += (Math.min(1, G.hits.length / ZEAL_FULL) - G.zeal) * Math.min(1, dt * 8);
@@ -255,6 +258,7 @@
     el.time.textContent = ':' + ROUND;
     el.arc.style.strokeDashoffset = '0';
     el.ring.classList.remove('low');
+    el.harBox.classList.remove('low');
     el.hint.textContent = '';
     el.c3.textContent = '';
     el.c3hint.textContent = '';

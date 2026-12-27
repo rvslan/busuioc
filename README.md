@@ -56,7 +56,7 @@ Either:
 ## Screens
 
 - **Menu:** logo, Sfințește, Ce e asta?!, the rank card (*Rang canonic*), the language button (RO/EN), sound toggle (bell) and an about panel (i).
-- **Play:** basil in the middle, a 30-second timer ring, a demon counter and the HAR bar. Each banished demon flies off the screen.
+- **Play:** basil in the middle, a 30-second timer ring, a demon counter and the HAR bar. Each banished demon flies off the screen. In the last 5 seconds the timer turns red and the HAR bar pulses red.
 - **Results:** the crying demon, "Ai alungat N draci", and the rank card. When you go up a rank the card turns green ("Ai fost ridicat în rang!"). Below are the Încă am draci and Share!!! buttons. Share uses the phone's share sheet, or copies the text where that isn't available.
 
 ## Languages
@@ -99,9 +99,10 @@ To add a language, add `public/locales/xx.json` with the same keys, add `'xx'` t
 At the top of `public/game.js`:
 
 - `ROUND`: seconds per round (30).
+- `WARN`: the last seconds of a round (5). The timer turns red and the grace bar pulses red once a second, the store listing's "visual warning when danger is approaching".
 - `HAR_TAP`: % of the bar per tap. `HAR_SHAKE`: % per flick, from a soft flick to a hard one.
 - `SHAKE_ON` / `SHAKE_OFF`: how hard a flick must be, in m/s².
-- `RANKS`: the 30 rank names. Only ranks 1 (Enoriaș), 5 (Clopotar musculos), 6 (Cântăreț bisericesc afon) and 30 (Super-preot) come from the app. **The others are stand-ins: replace them with the app's list.**
+- Rank names are `rank.names` in `public/locales/ro.json` and `en.json` (see Languages). Only ranks 1 (Enoriaș), 5 (Clopotar musculos), 6 (Cântăreț bisericesc afon) and 30 (Super-preot) come from the app. **The others are stand-ins: replace them with the app's list.**
 - `need(r)`: demons needed to leave rank r. It's `10 × (r + 2)`, which matches the screenshots (70 at rank 5, 80 at rank 6). Change it if the app uses a different rule.
 
 Progress (total demons, best round, mute) is saved in the browser's `localStorage`, under the key `busuioc-3000-v1`.
