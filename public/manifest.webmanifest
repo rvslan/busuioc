@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "Busuioc Automat 3000",
+  "short_name": "Busuioc",
+  "description": "Scutură telefonul ca pe un mănunchi de busuioc și alungă dracii!",
+  "lang": "ro",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#17161b",
+  "theme_color": "#17161b",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

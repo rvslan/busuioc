@@ -42,6 +42,10 @@
 <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
 <link rel="icon" type="image/webp" href="img/demon-cry.webp">
 <link rel="apple-touch-icon" href="img/icon-180.png">
+<!-- installable as an app (see pwa.js and sw.js); on iPhone it runs under the status bar, like the screens' safe-area padding expects -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Busuioc">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Patrick+Hand&family=Playpen+Sans:wght@600;700&family=Neucha&family=Mynerve&display=swap">
@@ -83,6 +87,19 @@
       <div class="c-bar"><i id="m-bar"></i></div>
       <div class="c-foot"><span id="m-left"></span><b id="m-frac"></b></div>
     </div>
+    <!-- install as an app (pwa.js): over the bottom of the menu, after the first finished round. On iPhone
+         (class "ios") it shows Safari's steps instead of the install button. -->
+    <aside class="pwa" id="pwa" aria-labelledby="pwa-h" hidden>
+      <img src="img/icon-192.png" width="56" height="56" alt="">
+      <p class="pwa-h" id="pwa-h" data-i18n="pwa.title">Постав базилік до ікон</p>
+      <p class="pwa-p pwa-app" data-i18n="pwa.text">Додай його на головний екран: відкриється як застосунок і працюватиме без інтернету.</p>
+      <p class="pwa-p pwa-ios" data-i18n="[html]pwa.ios">Натисни <i class="ios-share"></i> (у Safari на iOS 26 — під ⋯), потім <b>На Початковий екран</b>.</p>
+      <div class="pwa-btns">
+        <button id="pwa-no" class="pwa-app" type="button" data-i18n="pwa.later">Не зараз</button>
+        <button id="pwa-yes" class="hand pwa-app" type="button" data-i18n="pwa.install">Встановити</button>
+        <button id="pwa-ok" class="hand pwa-ios" type="button" data-i18n="pwa.ok">Зрозуміло</button>
+      </div>
+    </aside>
   </section>
 
   <!-- play -->
@@ -176,6 +193,7 @@
         <p data-i18n="sheet.about1">Busuioc Automat 3000, вебверсія.</p>
         <p data-i18n="sheet.about2">Для трусіння використовується датчик руху телефона. На iPhone застосунок попросить дозволу, коли ти вперше натиснеш «Освяти».</p>
         <p class="fine" data-i18n="sheet.about3">Звуки взяті із застосунку Busuioc Automat 3000 для Android.</p>
+        <button id="pwa-menu" class="pwa-link" type="button" data-i18n="pwa.menu" hidden>Встановити гру на телефон</button>
       </div>
       <button id="sh-ok" class="hand small" type="button" data-i18n="sheet.ok">Зрозуміло</button>
     </div>

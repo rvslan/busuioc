@@ -12,8 +12,12 @@ export const el = {
   peek: $('peek'), taunt: $('taunt'), gleaf: $('gleaf'), miracle: $('miracle'),
   bossHp: $('boss-hp'), bossFill: $('boss-fill'), bossMsg: $('bossmsg'), bossRes: $('boss-res'),
 };
+const watchers = [];
+// fn(screen) runs each time a screen comes up (the page starts on the menu without a call)
+export const onShow = fn => { watchers.push(fn); };
 export function show(screen) {
   for (const s of [el.menu, el.play, el.end]) s.classList.toggle('on', s === screen);
+  for (const fn of watchers) fn(screen);
 }
 
 // texts come from i18next (see i18n.js)
@@ -21,7 +25,7 @@ export const t = (key, opts) => i18next.t(key, opts);
 export const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) { /* ignore */ } };
 
 /* ---------- saved progress ---------- */
-export const save = { draci: 0, best: 0, games: 0, mute: false, lang: null };   // lang: null follows the browser
+export const save = { draci: 0, best: 0, games: 0, mute: false, lang: null, pwaLater: 0 };   // lang: null follows the browser; pwaLater: when the install banner was put away (pwa.js)
 export function load(d) {
   try { Object.assign(save, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* storage unavailable */ }
   if (d && d.save) Object.assign(save, d.save);

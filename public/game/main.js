@@ -2,11 +2,12 @@
 // Shake the phone (or tap) for 30 seconds to drive out demons; they raise your rank, 40 steps.
 // The modules: config.js (tuning), core.js (shared state), round.js (a round), fx.js (effects canvas),
 // imps.js and boss.js (the devils on it), sprites.js (their drawings), loading.js (the menu's stuck
-// loading bar). sound.js and i18n.js load first.
+// loading bar), pwa.js (installing as an app, the offline copy). sound.js and i18n.js load first.
 import { RANKS } from './config.js';
 import { $, el, show, t, save, load, store, G, rankOf, menuCard } from './core.js';
 import { begin, pause, resume, quit, sprinkle } from './round.js';
 import { paintLoad } from './loading.js';
+import { install, paint as paintPwa } from './pwa.js';
 
 /* ---------- language (i18next, see i18n.js) ---------- */
 // The browser picks the language on the first visit; a choice from the language list is saved and wins.
@@ -112,6 +113,7 @@ document.addEventListener('click', e => { if (e.target.closest('button')) { S.in
 $('info').addEventListener('click', e => openSheet('about', e.currentTarget));
 $('what').addEventListener('click', e => openSheet('what', e.currentTarget));
 $('sh-ok').addEventListener('click', closeSheet);
+$('pwa-menu').addEventListener('click', () => { closeSheet(); install(); });
 $('go').addEventListener('click', begin);
 $('again').addEventListener('click', begin);
 $('pause').addEventListener('click', pause);
@@ -143,6 +145,7 @@ addEventListener('keydown', e => {
 function start(d) {
   load(d);
   paintMute();
+  paintPwa();
   // setLang also fills in the rank card. Without the locale files the menu keeps its Romanian text.
   // ?lang=mk in the address wins for this visit; then the saved choice, then the browser
   setLang(I18N.fromUrl() || save.lang || I18N.detect()).catch(err => console.error('Translations did not load:', err));

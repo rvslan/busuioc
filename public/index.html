@@ -41,6 +41,10 @@
 <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
 <link rel="icon" type="image/webp" href="img/demon-cry.webp">
 <link rel="apple-touch-icon" href="img/icon-180.png">
+<!-- installable as an app (see pwa.js and sw.js); on iPhone it runs under the status bar, like the screens' safe-area padding expects -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Busuioc">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Patrick+Hand&family=Playpen+Sans:wght@600;700&family=Neucha&family=Mynerve&display=swap">
@@ -82,6 +86,19 @@
       <div class="c-bar"><i id="m-bar"></i></div>
       <div class="c-foot"><span id="m-left"></span><b id="m-frac"></b></div>
     </div>
+    <!-- install as an app (pwa.js): over the bottom of the menu, after the first finished round. On iPhone
+         (class "ios") it shows Safari's steps instead of the install button. -->
+    <aside class="pwa" id="pwa" aria-labelledby="pwa-h" hidden>
+      <img src="img/icon-192.png" width="56" height="56" alt="">
+      <p class="pwa-h" id="pwa-h" data-i18n="pwa.title">Pune busuiocul la icoane</p>
+      <p class="pwa-p pwa-app" data-i18n="pwa.text">Pune-l pe ecranul telefonului: se deschide ca o aplicație și merge și fără internet.</p>
+      <p class="pwa-p pwa-ios" data-i18n="[html]pwa.ios">Apasă <i class="ios-share"></i> (în Safari pe iOS 26 e sub ⋯), apoi <b>Adaugă pe ecranul principal</b>.</p>
+      <div class="pwa-btns">
+        <button id="pwa-no" class="pwa-app" type="button" data-i18n="pwa.later">Nu acum</button>
+        <button id="pwa-yes" class="hand pwa-app" type="button" data-i18n="pwa.install">Instalează</button>
+        <button id="pwa-ok" class="hand pwa-ios" type="button" data-i18n="pwa.ok">Am înțeles</button>
+      </div>
+    </aside>
   </section>
 
   <!-- play -->
@@ -168,13 +185,14 @@
       <div id="sh-what">
         <p data-i18n="[html]sheet.what1"><b>Busuioc Automat 3000</b> e prima aplicație de sfințit cu 99% busuioc și 100% har.</p>
         <p data-i18n="sheet.what2">Ia telefonul ca pe un mănunchi de busuioc și scutură-l cu râvnă 30 de secunde. Fiecare stropitură umple bara de har. Când bara ajunge la 100%, un drac o ia la fugă.</p>
-        <p data-i18n="sheet.what3">Cu cât alungi mai mulți draci, cu atât urci în rang: 30 de trepte, de la Enoriaș la Super-preot.</p>
+        <p data-i18n="sheet.what3">Cu cât alungi mai mulți draci, cu atât urci în rang: 40 de trepte, de la Enoriaș la Super-preot.</p>
         <p class="fine" data-i18n="sheet.what4">Pe calculator: dă click sau apasă Space. Ține telefonul strâns, nu răspundem de ecrane sparte.</p>
       </div>
       <div id="sh-about">
         <p data-i18n="sheet.about1">Busuioc Automat 3000, versiunea web.</p>
         <p data-i18n="sheet.about2">Scuturatul folosește senzorul de mișcare al telefonului. Pe iPhone, aplicația îți cere voie prima dată când apeși Sfințește.</p>
         <p class="fine" data-i18n="sheet.about3">Sunetele sunt cele din aplicația Busuioc Automat 3000 pentru Android.</p>
+        <button id="pwa-menu" class="pwa-link" type="button" data-i18n="pwa.menu" hidden>Instalează jocul pe telefon</button>
       </div>
       <button id="sh-ok" class="hand small" type="button" data-i18n="sheet.ok">Am înțeles</button>
     </div>

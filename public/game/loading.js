@@ -1,7 +1,7 @@
 // The menu's loading bar, a joke: it fills up, then sticks at 99% for good while its line keeps
 // promising progress. A tap shows the next line; every fifth tap it reaches 100%... for a moment.
 // It runs only while the menu is on screen.
-import { $, el, t } from './core.js';
+import { $, el, t, onShow } from './core.js';
 import { calm } from './fx.js';
 
 const STUCK = 99;
@@ -85,7 +85,5 @@ box.addEventListener('click', () => {
   swapEvery();
 });
 
-// The menu is on screen while it has the class "on" (see show in core.js).
-const menuOn = () => el.menu.classList.contains('on');
-new MutationObserver(() => (menuOn() ? start() : stop())).observe(el.menu, { attributes: true, attributeFilter: ['class'] });
-if (menuOn()) start();
+onShow(screen => (screen === el.menu ? start() : stop()));
+if (el.menu.classList.contains('on')) start();

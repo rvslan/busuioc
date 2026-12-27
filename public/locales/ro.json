@@ -171,5 +171,14 @@
     "title": "Busuioc Automat 3000: alungă dracii cu busuiocul",
     "description": "Scutură telefonul ca pe un mănunchi de busuioc și alungă dracii! Joc amuzant de sfințit, gratuit, în browser, fără instalare. 40 de ranguri.",
     "imageAlt": "Logo Busuioc Automat 3000, un mănunchi de busuioc și un drac care plânge"
+  },
+  "pwa": {
+    "title": "Pune busuiocul la icoane",
+    "text": "Pune-l pe ecranul telefonului: se deschide ca o aplicație și merge și fără internet.",
+    "ios": "Apasă <i class=\"ios-share\"></i> (în Safari pe iOS 26 e sub ⋯), apoi <b>Adaugă pe ecranul principal</b>.",
+    "install": "Instalează",
+    "later": "Nu acum",
+    "ok": "Am înțeles",
+    "menu": "Instalează jocul pe telefon"
   }
 }

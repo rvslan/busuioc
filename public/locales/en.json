@@ -165,5 +165,14 @@
     "title": "Busuioc Automat 3000: shake out the devils with basil",
     "description": "Shake your phone like a bunch of basil and cast out the devils! A free, silly consecration game in your browser, nothing to install. 40 church ranks.",
     "imageAlt": "The Busuioc Automat 3000 logo, a bunch of basil and a crying devil"
+  },
+  "pwa": {
+    "title": "Keep the basil by the icons",
+    "text": "Put it on your home screen: it opens like an app and works offline too.",
+    "ios": "Tap <i class=\"ios-share\"></i> (in Safari on iOS 26 it's under ⋯), then <b>Add to Home Screen</b>.",
+    "install": "Install",
+    "later": "Not now",
+    "ok": "Got it",
+    "menu": "Install the game on your phone"
   }
 }

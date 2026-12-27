@@ -10,10 +10,14 @@
 //   vercel.json                its "routes": /?lang=<code> to public/index.<code>.html (server.js follows them too).
 //                              They are routes, not rewrites, because Vercel applies rewrites only after looking
 //                              for a file, and / always finds index.html. Other routes in the file are kept.
+//   public/sw.js               the service worker's list of files to keep for offline play, and VERSION, a hash
+//                              of their contents: any change to the game makes installed copies update. So run
+//                              npm run pages after changing anything in public/ (npm run check reminds you).
 //
 // The languages are the NAMES in public/i18n.js; the texts are the locale files (seo.* for the search block).
 // Change SITE if the game moves to its own domain.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import i18next from 'i18next';
 
 const SITE = 'https://busuioc.vercel.app';
@@ -163,6 +167,27 @@ vercel.routes = [
   { handle: 'filesystem' },
 ];
 files['vercel.json'] = JSON.stringify(vercel, null, 2) + '\n';
+
+// The service worker's copy of the game: every file in public/ but what only crawlers, link previews
+// and the install dialog ask for. Pages written above count as written now, not as on disk.
+const SW = /\/\* files: [^*]*\*\/[\s\S]*?\/\* \/files \*\//;
+const NOT_OFFLINE = /^(sw\.js|sitemap\.xml|robots\.txt|google\w*\.html|img\/share\.jpg|img\/icon-(?!192\.)[\w-]+\.png|vendor\/.*\.txt)$|(^|\/)\./;
+const walk = (dir, base = '') => readdirSync(new URL(dir, root), { withFileTypes: true })
+  .flatMap(d => (d.isDirectory() ? walk(`${dir}${d.name}/`, `${base}${d.name}/`) : [base + d.name]));
+const ours = Object.keys(files).filter(p => p.startsWith('public/')).map(p => p.slice('public/'.length));
+const offline = [...new Set([...walk('public/'), ...ours])].filter(f => !NOT_OFFLINE.test(f)).sort();
+const hash = createHash('sha256');
+for (const f of offline) hash.update(f + '\0').update(files['public/' + f] ?? readFileSync(new URL('public/' + f, root))).update('\0');
+const sw = read('public/sw.js');
+if (!SW.test(sw)) throw new Error('public/sw.js: no /* files: ... */ ... /* /files */ block');
+files['public/sw.js'] = sw.replace(SW, () => [
+  '/* files: written by scripts/build-pages.js (npm run pages) */',
+  `const VERSION = '${hash.digest('hex').slice(0, 12)}';`,
+  'const FILES = [',
+  ...offline.map(f => `  '/${f}',`),
+  '];',
+  '/* /files */',
+].join('\n'));
 
 const stale = [];
 for (const [path, text] of Object.entries(files)) {

@@ -49,9 +49,11 @@ for (const f of files) {
     const from = m[2], names = m[1].split(',').map(s => s.trim()).filter(Boolean);
     if (!exportsOf[from]) { problems.push(`${f}: imports from ${from}, which is not in public/game/`); continue; }
     const body = src.slice(m.index + m[0].length);
-    for (const n of names) {
+    for (const spec of names) {
+      // `paint as paintPwa`: the export is paint, the module uses paintPwa
+      const [n, local = n] = spec.split(/\s+as\s+/);
       if (!exportsOf[from].has(n)) problems.push(`${f}: imports ${n} from ${from}, which does not export it`);
-      else if (!new RegExp(`(^|[^\\w$.])${n.replace('$', '\\$')}(?![\\w$])`).test(body)) problems.push(`${f}: imports ${n} from ${from} but never uses it`);
+      else if (!new RegExp(`(^|[^\\w$.])${local.replace('$', '\\$')}(?![\\w$])`).test(body)) problems.push(`${f}: imports ${spec} from ${from} but never uses it`);
     }
   }
 }

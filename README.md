@@ -33,6 +33,7 @@ Prima și singura aplicație din lume care aduce sfințirea tradițională direc
 - O bară de încărcare în meniu care rămâne la 99% pentru totdeauna: „Se sfințește serverul...”, „Se caută popa...”. Atinge-o de cinci ori și ajunge la 100%... o clipă.
 - Butonul Share, ca să le trimiți prietenilor și familiei raportul de exorcizare.
 - Pe calculator sau pe un telefon fără senzor de mișcare, poți da click, atinge ecranul sau apăsa Space.
+- Se poate instala pe ecranul telefonului, ca o aplicație, și merge și fără internet: „Pune busuiocul la icoane”.
 
 Scutură cu credință și alungă toate grijile!
 
@@ -44,7 +45,7 @@ You need Node 18 or newer. There's nothing to install to run it: the one library
 npm run dev         # http://localhost:3000, tap mode on phones
 npm run dev:https   # https on port 3443, so phones allow the motion sensor
 npm run check       # syntax-check all scripts, check the game modules' imports, compare the locale files with en.json, check the language pages are up to date
-npm run pages       # after changing index.html or a locale file: rewrite the language pages (see SEO)
+npm run pages       # after changing anything in public/: rewrite the language pages (see SEO) and the offline copy's list (see Install and offline)
 npm run vendor      # after npm install or an i18next update: copy its browser build to public/vendor/
 ```
 
@@ -61,7 +62,18 @@ Either:
 
 Production is **https://busuioc.vercel.app** (the Vercel project is named `busuioc`, like the repository). The project's first address, busuioc-automat-3000.vercel.app, still works.
 
+After changing anything in `public/`, run `npm run pages` before you commit: it gives the service worker a new version, so installed copies update (see Install and offline). `npm run check` fails until you do.
+
 `server.js` is only for local testing. Vercel doesn't run it, but it follows the `routes` in `vercel.json` the way Vercel does, so `/?lang=el` gets the Greek page locally too.
+
+## Install and offline
+
+The game is a PWA: it installs on the phone's home screen like an app and plays without internet.
+
+- **The install banner:** after the first finished round, a card over the bottom of the menu says *Pune busuiocul la icoane* (keep the basil by the icons, where Orthodox homes keep it; `pwa.*` in the locale files). In Chrome and Edge, on Android and on computers, its **Instalează** button opens the browser's own install dialog. iPhone has no such dialog, so there the card shows where Safari keeps *Add to Home Screen* (the share button, under ⋯ on iOS 26). *Nu acum*, or *Am înțeles* on iPhone, puts it away for 30 days. The about sheet (i) keeps an *Instalează jocul pe telefon* button for later. Nothing shows once the game is installed, or in a browser that can't install it (Firefox, the built-in browsers of Facebook and Instagram).
+- **`public/manifest.webmanifest`** gives the app's name, icons (`img/icon-192.png`, `icon-512.png`, and `icon-maskable-512.png` for Android's round and squircle masks), dark colours and portrait screen. It opens at `/`, so it starts in the language last chosen.
+- **`public/sw.js`**, the service worker, keeps a copy of the whole game (about 2 MB, most of it the chant), so the installed app opens at once and plays offline in every language. `npm run pages` writes its list of files and `VERSION`, a hash of their contents. Each version has its own copy: a new one is downloaded in the background and takes over when it is complete, and an open app reloads into it the next time it comes back to the menu from the background. Pages and files always come from the same copy, so they never mix versions. The Google fonts are kept as they are used.
+- **While developing** on your computer or local network (`npm run dev`), there is no service worker, so your edits show up at once. Add `?sw` to the address to try it locally; the next visit without it removes it.
 
 ## SEO
 
@@ -139,6 +151,7 @@ To add a language: add `public/locales/xx.json` with the same keys as `en.json`,
 | `game/imps.js` | The little devils around the basil |
 | `game/boss.js` | The boss of every 10th round |
 | `game/loading.js` | The menu's loading bar, stuck at 99% |
+| `game/pwa.js` | The install banner and the about sheet's install button; registers the service worker |
 | `game/sprites.js` | Helpers that draw the devils in SVG and turn each drawing into a ready-to-draw canvas |
 | `scripts/check-modules.js` | Part of `npm run check`: each module's syntax, and that every import exists and is used |
 | `public/i18n.js` | The list of languages; loads the locale files into i18next, picks the browser's language, fills in `data-i18n` texts |
@@ -146,10 +159,12 @@ To add a language: add `public/locales/xx.json` with the same keys as `en.json`,
 | `scripts/check-locales.js` | Part of `npm run check`: compares the locale files with `en.json` |
 | `public/vendor/` | `i18next.min.js`, i18next's browser build, and its MIT license; copied by `npm run vendor` |
 | `public/sound.js` | Sound: plays the app's recordings, with a synthesized chant as a fallback |
-| `public/img/` | `logo.webp`, `demon-cry.webp`, `basil.webp`; `share.jpg` (the 1200×630 link-preview image) and `icon-180.png`, `icon-192.png` (phone and search icons), made from the same art |
+| `public/img/` | `logo.webp`, `demon-cry.webp`, `basil.webp`; `share.jpg` (the 1200×630 link-preview image) and `icon-180.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` (phone, search and app icons), made from the same art |
+| `public/manifest.webmanifest` | The app's name, icons and colours, for installing (see Install and offline) |
+| `public/sw.js` | The service worker: the offline copy; its file list and version are written by `npm run pages` |
 | `public/index.<code>.html` | One page per language, written by `npm run pages` (see SEO): don't edit them by hand |
 | `public/sitemap.xml`, `public/robots.txt` | For search engines; the sitemap is written by `npm run pages` |
-| `scripts/build-pages.js` | Writes the language pages, the sitemap, the search block in `index.html` and the language routes in `vercel.json` |
+| `scripts/build-pages.js` | Writes the language pages, the sitemap, the search block in `index.html`, the language routes in `vercel.json` and the service worker's file list |
 | `art/` | `basil.svg`, the basil drawing, and `draw-basil.mjs`, the script that draws it |
 | `public/sounds/` | The app's chant loop, jingle and click (see Sound) |
 | `server.js` | Local server (HTTP or HTTPS) for testing on a computer or phone |
