@@ -22,7 +22,15 @@
       "Se încălzește agheasma...",
       "Aproape gata. Pe bune."
     ],
-    "loadDone": "Gata! ...glumeam"
+    "loadDone": "Gata! ...glumeam",
+    "taunts": [
+      "Ce aștepți, invitație?",
+      "Alo? E cineva acasă?",
+      "Busuiocul se usucă, părinte!",
+      "Hai, apasă pe „$t(menu.go)”. Dacă ai curaj.",
+      "Ne-am făcut o cafea. Vrei și tu?",
+      "Bine, așteptăm. Avem toată veșnicia."
+    ]
   },
   "rank": {
     "canon": "Rang canonic",

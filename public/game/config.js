@@ -16,6 +16,8 @@ export const ZEAL_FULL = 6;         // shakes in that window for the full swell
 // jokes
 export const IDLE = 3000;           // ms without a shake or tap before a devil peeks in to taunt you
 export const TAUNT_SWAP = 4500;     // ms before the devil tries another line, if you still do nothing
+export const MENU_IDLE = 12000;     // ms of nothing on the menu before the devil peeks in there too (lurk.js)
+export const MENU_SWAP = 6000;      // ms before his next, ruder line on the menu
 export const MIRACLE_CHANCE = .4;   // share of rounds with a golden-leaf miracle
 export const MIRACLE_LEN = 3000;    // ms of double grace
 export const FORCE_MIRACLE = /[?&]miracle\b/.test(location.search);   // add ?miracle to the address to see it every round

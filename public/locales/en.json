@@ -22,7 +22,15 @@
       "Warming the holy water...",
       "Almost done. Honestly."
     ],
-    "loadDone": "Done! ...just kidding"
+    "loadDone": "Done! ...just kidding",
+    "taunts": [
+      "What are you waiting for, an invitation?",
+      "Hello? Anyone home?",
+      "The basil's drying out, father!",
+      "Go on, press “$t(menu.go)”. If you dare.",
+      "We've made coffee. Want a cup?",
+      "Fine, we'll wait. We've got all eternity."
+    ]
   },
   "rank": {
     "canon": "Canonical rank",
