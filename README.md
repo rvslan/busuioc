@@ -1,4 +1,4 @@
-# Busuioc Automat 3000 (web)
+# Busuioc (web)
 
 The web version of [Busuioc Automat 3000 for Android](https://play.google.com/store/apps/details?id=ro.symphonyapps.busuioc&hl=en) (*Automatic Basil 3000* in the English listing). It runs in the phone's browser, with nothing to install.
 
