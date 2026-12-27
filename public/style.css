@@ -192,6 +192,20 @@ img { max-width: 100%; display: block; }
 }
 .plus { position: absolute; font: 700 26px/1 var(--display); color: var(--gold-hi); pointer-events: none; animation: plus .8s ease-out forwards; }
 @keyframes plus { to { transform: translateY(-60px); opacity: 0; } }
+/* a dying imp's last word: a little speech bubble that pops up and floats away */
+.cry {
+  position: absolute; z-index: 4; margin: 0; padding: 4px 9px 3px;
+  background: var(--cream); color: var(--line); border: 2px solid var(--line); border-radius: 10px;
+  font: 800 14px/1.2 var(--body); white-space: nowrap; pointer-events: none;
+  transform: translate(-50%, -100%);
+  animation: cry .95s ease-out forwards;
+}
+@keyframes cry {
+  0% { transform: translate(-50%, -100%) scale(.4); opacity: 0; }
+  14% { transform: translate(-50%, -100%) scale(1.1); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translate(-50%, calc(-100% - 28px)); opacity: 0; }
+}
 
 .count3 { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: #0d0d10b3; padding: 0 24px; }
 .count3[hidden] { display: none; }

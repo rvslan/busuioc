@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://busuioc-automat-3000.vercel.app/sitemap.xml
+Sitemap: https://busuioc.vercel.app/sitemap.xml

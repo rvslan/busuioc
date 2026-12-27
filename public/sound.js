@@ -2,6 +2,7 @@
 //   chant-loop.wav  the chant that plays during a round, one seamless 16.796 s loop
 //   jingle.wav      the jingle bells (clopoței) played on every shake
 //   click.wav       the button click
+// The imps' sizzle and poof are synthesized here (hiss, sizzle, poof).
 // The three files keep the app's balance between them, so they all play at one volume (VOL).
 // Files are decoded as soon as the page loads; an AudioContext can only start from a tap,
 // so init() is called from a button. If the files can't load (for example when index.html
@@ -124,6 +125,36 @@ const S = {
   miracle() {
     this.jingle();
     [1047, 1319, 1568, 2093].forEach((f, i) => this.note(f, .55, { type: 'triangle', vol: .09, at: .04 + i * .075 }));
+  },
+
+  // A burst of filtered white noise; `to` slides the filter. The noise is made once and reused.
+  hiss(dur, { vol, type = 'highpass', freq, to = 0, q = .7 }) {
+    const c = this.ctx;
+    if (!c || this.muted) return;
+    if (!this.noiseBuf) {
+      const n = Math.floor(c.sampleRate * .5), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+      this.noiseBuf = b;
+    }
+    const t = c.currentTime, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    s.buffer = this.noiseBuf;
+    f.type = type;
+    f.frequency.setValueAtTime(freq, t);
+    if (to) f.frequency.exponentialRampToValueAtTime(to, t + dur);
+    f.Q.value = q;
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    s.connect(f).connect(g).connect(this.master);
+    s.start(t, Math.random() * (.5 - dur - .03));
+    s.stop(t + dur + .02);
+  },
+  // holy water on an imp: tsss
+  sizzle() { this.hiss(.26, { vol: .06, freq: 3800 }); },
+  // an imp goes up in smoke: a soft puff and a little squeak
+  poof() {
+    this.hiss(.24, { vol: .14, type: 'bandpass', freq: 1100, to: 260, q: 1.1 });
+    const f = 1000 + Math.random() * 500;
+    this.note(f, .17, { type: 'triangle', vol: .05, to: f * .35 });
   },
 
   /* ---------- chant ---------- */

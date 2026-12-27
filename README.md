@@ -1,8 +1,10 @@
 # Busuioc (web)
 
-The web version of [Busuioc Automat 3000 for Android](https://play.google.com/store/apps/details?id=ro.symphonyapps.busuioc&hl=en) (*Automatic Basil 3000* in the English listing). It runs in the phone's browser, with nothing to install.
+The web version of [Busuioc Automat 3000 for Android](https://play.google.com/store/apps/details?id=ro.symphonyapps.busuioc&hl=en) (*Automatic Basil 3000* in the English listing), which is also on the App Store as [Busuioc for iOS](https://apps.apple.com/us/app/busuioc/id6813050251). It runs in the phone's browser, with nothing to install.
 
-Shake your phone like a bunch of basil for 30 seconds. Every shake fills the grace bar (*har*). Each time the bar reaches 100%, a demon (*drac*) runs away. The demons you drive out raise your rank, 30 steps from Enoriaș to Super-preot.
+Play it at **https://busuioc.vercel.app**.
+
+Shake your phone like a bunch of basil for 30 seconds. Every shake fills the grace bar (*har*). Each time the bar reaches 100%, a demon (*drac*) runs away. The demons you drive out raise your rank, 40 steps from Enoriaș to Super-preot: the app's 30, plus ten new joke ranks such as the sexton with a vacuum cleaner and the egg-tapping champion. While you shake, little devils crowd around the basil and go up in smoke under the holy water.
 
 On a computer, or on a phone with no motion sensor, you can tap, click or press Space instead.
 
@@ -12,7 +14,7 @@ It plays in Romanian, English, Greek, Bulgarian, Serbian, Macedonian, Russian an
 
 Simți că te urmărește ghinionul? Ți s-a terminat maioneza sau ți s-a blocat calculatorul la muncă? Nu mai căuta o sticlă de plastic de 2 litri pentru agheasmă: a venit Busuioc Automat 3000!
 
-Prima și singura aplicație din lume care aduce sfințirea tradițională direct pe ecranul telefonului, garantat cu 99% busuioc digital autentic și 100% har curat. Aceasta este versiunea web a [aplicației pentru Android](https://play.google.com/store/apps/details?id=ro.symphonyapps.busuioc&hl=ro): merge direct în browser, fără instalare.
+Prima și singura aplicație din lume care aduce sfințirea tradițională direct pe ecranul telefonului, garantat cu 99% busuioc digital autentic și 100% har curat. Aceasta este versiunea web a aplicației pentru [Android](https://play.google.com/store/apps/details?id=ro.symphonyapps.busuioc&hl=ro) și [iOS](https://apps.apple.com/us/app/busuioc/id6813050251): merge direct în browser, fără instalare, la **https://busuioc.vercel.app**.
 
 **Cum funcționează:**
 
@@ -24,7 +26,8 @@ Prima și singura aplicație din lume care aduce sfințirea tradițională direc
 **Ce găsești în joc:**
 
 - Sunetele aplicației: cântarea bisericească și clopoțeii de la fiecare scuturătură.
-- 30 de ranguri canonice de deblocat, de la Enoriaș și Clopotar musculos până la Super-preot.
+- 40 de ranguri canonice de deblocat, de la Enoriaș, Clopotar musculos și Paracliser cu aspirator până la Arhanghel stagiar și Super-preot.
+- Drăcușori care se adună în jurul busuiocului, sfârâie sub agheasmă și se fac nevăzuți într-un nor de fum, cu ultimul lor cuvânt: „Aoleu!”
 - Bara de har și un cronometru care se înroșește în ultimele secunde.
 - Butonul Share, ca să le trimiți prietenilor și familiei raportul de exorcizare.
 - Pe calculator sau pe un telefon fără senzor de mișcare, poți da click, atinge ecranul sau apăsa Space.
@@ -54,6 +57,8 @@ Either:
 - **From this folder:** run `npx vercel` and follow the prompts. `npx vercel --prod` makes the production deployment.
 - **From Git:** push the project to GitHub, GitLab or Bitbucket, then import the repository at vercel.com/new. Keep the defaults: `vercel.json` already sets the output directory. Every push then deploys automatically.
 
+Production is **https://busuioc.vercel.app** (the Vercel project is named `busuioc`, like the repository). The project's first address, busuioc-automat-3000.vercel.app, still works.
+
 `server.js` is only for local testing. Vercel doesn't run it, but it follows the `routes` in `vercel.json` the way Vercel does, so `/?lang=el` gets the Greek page locally too.
 
 ## SEO
@@ -61,15 +66,15 @@ Either:
 So that people find the game on Google (and Bing, DuckDuckGo, Yandex) in every language, and so shared links preview in the sharer's language:
 
 - **One address per language:** `/?lang=ro`, `/?lang=el` and so on, and `/`, which follows the browser. Each language has its own page, `public/index.<code>.html`, served for its address by the `routes` in `vercel.json`. It is `index.html` with that language's title and description and the menu, sheets and buttons already translated, so search engines and link previews (WhatsApp, Facebook, Telegram, Viber) see the right language even without running the scripts. Routes, not rewrites: Vercel applies rewrites only after looking for a file, and `/` always finds `index.html`.
-- **In every page's head:** title and description (`seo.title`, `seo.description` in the locale files), the canonical address, `hreflang` links to all the languages (`x-default` is `/`), Open Graph and Twitter tags with `img/share.jpg`, and schema.org `VideoGame` data linking the Play Store app. When the language changes in the game, the tab title and description follow.
+- **In every page's head:** title and description (`seo.title`, `seo.description` in the locale files), the canonical address, `hreflang` links to all the languages (`x-default` is `/`), Open Graph and Twitter tags with `img/share.jpg`, and schema.org `VideoGame` data linking the Play Store and App Store apps. When the language changes in the game, the tab title and description follow.
 - **`robots.txt` and `sitemap.xml`** list every language's address.
 - **`npm run pages`** writes all of this from `index.html` and the locale files: run it after changing either. `npm run check` fails while a page is out of date. The site address is `SITE` at the top of `scripts/build-pages.js`: change it there, and in `robots.txt`, if the game gets its own domain.
 
 What only you can do:
 
-1. **Google Search Console** (search.google.com/search-console): add the site as a URL-prefix property for `https://busuioc-automat-3000.vercel.app/`. To verify it, Google offers an HTML file to upload (put it in `public/`) or a meta tag (put it in `index.html` next to the other meta tags and run `npm run pages`). Then submit `sitemap.xml` under Sitemaps, and ask for indexing of `/` and a few `?lang=` addresses with URL Inspection. Indexing takes days to weeks.
+1. **Google Search Console** (search.google.com/search-console): add the site as a URL-prefix property for `https://busuioc.vercel.app/`. To verify it, Google offers an HTML file to upload (put it in `public/`) or a meta tag (put it in `index.html` next to the other meta tags and run `npm run pages`). Then submit `sitemap.xml` under Sitemaps, and ask for indexing of `/` and a few `?lang=` addresses with URL Inspection. Indexing takes days to weeks.
 2. **Bing Webmaster Tools** (bing.com/webmasters) can import the site from Search Console; Bing also feeds DuckDuckGo. For Russian and Ukrainian searches, **Yandex Webmaster** works the same way.
-3. **Links help most:** link the game from the Play Store listing, the GitHub repository's website field, and anywhere you post about it.
+3. **Links help most:** link the game from the Play Store and App Store listings, the GitHub repository's website field, and anywhere you post about it.
 4. **A domain of your own** (like busuioc3000.ro) ranks better and is easier to share than a vercel.app address. Vercel connects one under Project, Settings, Domains; then change `SITE`.
 
 ## Screens
@@ -77,6 +82,7 @@ What only you can do:
 - **Menu:** logo, Sfințește, Ce e asta?!, the rank card (*Rang canonic*), the language button (RO, EN, EL...: it opens the list of languages), a share button that sends a link to the game, sound toggle (bell) and an about panel (i).
 - **Play:** basil in the middle, a 30-second timer ring, a demon counter and the HAR bar. Each banished demon flies off the screen. In the last 5 seconds the timer turns red and the HAR bar pulses red.
 - **Pause:** the button at the top left (or P, or Esc on a computer) pauses the round. Switching to another app or tab pauses it too. The timer stops, the chant fades out, and the pause screen shows a random joke (`pause.jokes` in the locale files), the seconds left and the devils so far. *Continuă* picks up where you left off; *Las dracii în pace* gives up and goes back to the menu without counting the round. The button is off during the 3-2-1 countdown.
+- **Dying imps:** little green devils with pitchforks hop in from the edges and crowd around the basil: three, up to five while you shake hard. Every shake or tap throws drops at one of them (two on a hard flick or during the miracle). A hit imp winces and steams (*tsss*); one more and it goes up in a puff of smoke with X eyes, drops its pitchfork, and sometimes shouts a last word (`play.cries` in the locale files: *Aoleu!*, *Mă topesc!*). When the round ends, the ones left all go up in smoke together. They are only for show: the HAR bar still counts the demons. With reduced motion turned on in the phone's settings they fade in and out instead of hopping and spinning.
 - **Idle taunt:** 3 seconds without a shake or tap and a devil peeks in from the right with a speech bubble (`play.taunts` in the locale files). He tries another line every 4.5 seconds and ducks away at your next shake.
 - **Golden-leaf miracle:** in about 4 rounds out of 10, at a random moment, a golden leaf drifts onto the basil: *Minune! Har dublu!* For 3 seconds the basil and the HAR bar glow gold and every shake counts double. It scares off the taunting devil, too. Add `?miracle` to the address to get it 4 seconds into every round.
 - **Results:** the crying demon, "Ai alungat N draci", and the rank card. When you go up a rank the card turns green ("Ai fost ridicat în rang!"). Below are the Încă am draci and Share!!! buttons. Share uses the phone's share sheet, or copies the text where that isn't available.
@@ -101,7 +107,7 @@ The four Balkan languages were picked because priests there bless with basil too
 - **First visit:** the first of the browser's languages that the game has (`el-GR`, `sr-Latn-RS` and so on); English if none.
 - **The language button** at the top left of the menu shows the current language (RO, EN, EL...) and opens a list of all eight, each in its own name. The choice is saved on the device with the progress, and from then on it wins over the browser. It also puts the language in the address, so a copied address opens in it.
 - **A link with `?lang=xx`** (`?lang=mk`, `?lang=el`...) opens the game in that language for that visit, ahead of the saved choice and the browser (any case, and `mk-MK` works too; other values are ignored). It doesn't change the saved choice.
-- **Both share buttons** (the menu's and Share!!! on the results) send a link with the sharer's language, like `https://busuioc-automat-3000.vercel.app/?lang=ro`, so friends get the game the way you play it.
+- **Both share buttons** (the menu's and Share!!! on the results) send a link with the sharer's language, like `https://busuioc.vercel.app/?lang=ro`, so friends get the game the way you play it.
 
 The texts are in `public/locales/<code>.json`, loaded with [i18next](https://www.i18next.com/). A page loads only English (the fallback) and its own language; the others load when picked.
 
@@ -109,7 +115,7 @@ The texts are in `public/locales/<code>.json`, loaded with [i18next](https://www
 - **`npm run check`** compares every locale file with `en.json`: same keys, same `{{placeholders}}`, lists of the same length, and every plural form the language needs.
 - **In `index.html`,** `data-i18n="key"` sets an element's text, `"[aria-label]key"` an attribute and `"[html]key"` its markup. Join several with `;`.
 - **`index.html` keeps the Romanian text,** so the page reads right before the files load. Each language also has its own pre-translated page (see SEO). Opened straight from disk, the files can't load: the menu stays Romanian and the texts during a round are blank. Use `npm run dev`.
-- **The rank names** in the other languages are translations of the Romanian stand-ins. Replace all the lists with the app's ranks.
+- **The rank names** in the other languages are translations of the Romanian stand-ins and joke ranks, adapted to each country (Greek *κόλλυβα*, Bulgarian *помени*, Serbian *даће*, Russian and Ukrainian *поминки* for the funeral-feast regular). Replace all the lists with the app's ranks.
 - **Fonts:** Fredoka (titles, numbers) and Patrick Hand (the hand-lettered buttons) have no Greek or Cyrillic letters. In every language but Romanian and English, the missing letters come from Playpen Sans (titles), Neucha (Cyrillic buttons) and Mynerve (Greek buttons); Romanian and English pages never download them. Playpen Sans is a handwriting font: its д looks like g and its т like m, as in Russian italics, and in Serbian and Bulgarian it also switches to those countries' own handwritten letters (Serbian т looks like ш̄ and п like ū). To turn those Serbian and Bulgarian letters off, add `font-feature-settings: "locl" 0` to the `[lang]` rule at the top of `style.css`.
 
 To add a language: add `public/locales/xx.json` with the same keys as `en.json`, add it with its own name to `NAMES` in `public/i18n.js`, add it to `OG_LOCALE` in `scripts/build-pages.js`, and run `npm run pages` and `npm run check`. Greek and Cyrillic letters need nothing more. If its alphabet isn't Latin, Greek or Cyrillic, it also needs fonts. A Latin-alphabet language whose accents Fredoka lacks (as with ă, ș and ț) may look better added to the `[lang]:lang(ro), [lang]:lang(en)` rule in `style.css`.
@@ -151,7 +157,9 @@ At the top of `public/game.js`:
 - `MIRACLE_CHANCE`, `MIRACLE_LEN`: share of rounds with a golden-leaf miracle (0.4) and how long its double grace lasts (3000 ms).
 - `HAR_TAP`: % of the bar per tap. `HAR_SHAKE`: % per flick, from a soft flick to a hard one.
 - `SHAKE_ON` / `SHAKE_OFF`: how hard a flick must be, in m/s².
-- Rank names are `rank.names` in each file in `public/locales/` (see Languages). Only ranks 1 (Enoriaș), 5 (Clopotar musculos), 6 (Cântăreț bisericesc afon) and 30 (Super-preot) come from the app. **The others are stand-ins: replace them with the app's list.**
+- `IMPS`: how many imps stand around the basil, from gentle to hard shaking (3 to 5). `IMP_HP`: splashes an imp takes (2; a quarter of them take one, and in the miracle every splash kills). `CRY_CHANCE`: share of dying imps that shout a last word (0.35).
+- `RANKS`: 40. The app has 30; the web version adds ten joke ranks: 8 (Paracliser cu aspirator), 9 to 13 (the candle seller with no change, the holy-water jerrycan hauler, the egg-tapping champion, the coliva eater, the relic-queue veteran), 21 (Sfințitor de Wi-Fi), 36 (Sfânt cu aureolă LED), 37 (Arhanghel stagiar) and 39 (Busuioc Automat 3000).
+- Rank names are `rank.names` in each file in `public/locales/` (see Languages). Ranks 1 (Enoriaș), 5 (Clopotar musculos), 6 (Cântăreț bisericesc afon) and the top, Super-preot (30 in the app, 40 here), come from the app. **The other names from the first 30 are stand-ins: replace them with the app's list.**
 - `need(r)`: demons needed to leave rank r. It's `10 × (r + 2)`, which matches the screenshots (70 at rank 5, 80 at rank 6). Change it if the app uses a different rule.
 
 Progress (total demons, best round, mute) is saved in the browser's `localStorage`, under the key `busuioc-3000-v1`.
@@ -173,7 +181,7 @@ How they were made:
 - All three files share one gain, so their balance is the app's. `VOL` at the top of `public/sound.js` sets the overall level.
 - They are mono WAV, 44.1 kHz. The source was a lossy MP3 of the recording, so for the best quality replace them with the original files from the Android project, keeping the same names. If the app's chant file is not a seamless loop, the start point of the loop may need adjusting.
 
-The recording has no countdown ticks or other sounds during a round, so neither does this version.
+The recording has no countdown ticks or other sounds during a round, so neither does this version. The only sounds it adds are the imps' soft *tsss* when holy water hits them and the puff and squeak when one goes up in smoke, both synthesized in `sound.js` (`sizzle`, `poof`) and quieter than the bells.
 
 If the files can't load (for example when `index.html` is opened straight from disk), a synthesized chant and a small "plip" for each shake play instead, and buttons are silent.
 

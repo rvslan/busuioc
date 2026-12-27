@@ -16,8 +16,9 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import i18next from 'i18next';
 
-const SITE = 'https://busuioc-automat-3000.vercel.app';
+const SITE = 'https://busuioc.vercel.app';
 const PLAY_STORE = 'https://play.google.com/store/apps/details?id=ro.symphonyapps.busuioc';
+const APP_STORE = 'https://apps.apple.com/us/app/busuioc/id6813050251';
 const IMAGE = { src: `${SITE}/img/share.jpg`, width: 1200, height: 630 };
 const OG_LOCALE = { ro: 'ro_RO', en: 'en_US', el: 'el_GR', bg: 'bg_BG', sr: 'sr_RS', mk: 'mk_MK', ru: 'ru_RU', uk: 'uk_UA' };
 const DEFAULT = 'ro';   // the language index.html is written in
@@ -62,7 +63,7 @@ function seoBlock(code) {
     playMode: 'SinglePlayer',
     isAccessibleForFree: true,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
-    sameAs: PLAY_STORE,
+    sameAs: [PLAY_STORE, APP_STORE],
   };
   return [
     '<!-- seo: written by scripts/build-pages.js from the locale files (seo.*); edit those and run npm run pages -->',

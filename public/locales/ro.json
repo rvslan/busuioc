@@ -32,6 +32,12 @@
       "Clopotar musculos",
       "Cântăreț bisericesc afon",
       "Paracliser somnoros",
+      "Paracliser cu aspirator",
+      "Vânzător de lumânări fără rest",
+      "Cărător de agheasmă la bidon",
+      "Campion la ciocnit ouă",
+      "Mâncător profesionist de colivă",
+      "Veteran al cozii la moaște",
       "Purtător de prapur",
       "Ipodiacon",
       "Diacon cu voce de tunet",
@@ -39,6 +45,7 @@
       "Preot cu Logan",
       "Duhovnic de bloc",
       "Sfințitor de mașini",
+      "Sfințitor de Wi-Fi",
       "Protopop",
       "Iconom stavrofor",
       "Exorcist de weekend",
@@ -53,7 +60,10 @@
       "Patriarh în probă",
       "Patriarh",
       "Sfânt în devenire",
+      "Sfânt cu aureolă LED",
+      "Arhanghel stagiar",
       "Mega-preot",
+      "Busuioc Automat 3000",
       "Super-preot"
     ]
   },
@@ -80,6 +90,13 @@
       "Busuiocul tău e de plastic?",
       "Hi-hi! Nu mai stropește nimeni?",
       "Dracii râd de tine."
+    ],
+    "cries": [
+      "Aoleu!",
+      "Arde!",
+      "Mămicăăă!",
+      "Mă topesc!",
+      "Nu e corect!"
     ],
     "miracle": "Minune! Har dublu!"
   },
@@ -123,7 +140,7 @@
     "whatTitle": "Ce e asta?!",
     "what1": "<b>Busuioc Automat 3000</b> e prima aplicație de sfințit cu 99% busuioc și 100% har.",
     "what2": "Ia telefonul ca pe un mănunchi de busuioc și scutură-l cu râvnă 30 de secunde. Fiecare stropitură umple bara de har. Când bara ajunge la 100%, un drac o ia la fugă.",
-    "what3": "Cu cât alungi mai mulți draci, cu atât urci în rang: 30 de trepte, de la $t(rank.names.0) la $t(rank.names.29).",
+    "what3": "Cu cât alungi mai mulți draci, cu atât urci în rang: 40 de trepte, de la $t(rank.names.0) la $t(rank.names.39).",
     "what4": "Pe calculator: dă click sau apasă Space. Ține telefonul strâns, nu răspundem de ecrane sparte.",
     "aboutTitle": "Despre",
     "about1": "Busuioc Automat 3000, versiunea web.",
@@ -133,7 +150,7 @@
   },
   "seo": {
     "title": "Busuioc Automat 3000: alungă dracii cu busuiocul",
-    "description": "Scutură telefonul ca pe un mănunchi de busuioc și alungă dracii! Joc amuzant de sfințit, gratuit, în browser, fără instalare. 30 de ranguri.",
+    "description": "Scutură telefonul ca pe un mănunchi de busuioc și alungă dracii! Joc amuzant de sfințit, gratuit, în browser, fără instalare. 40 de ranguri.",
     "imageAlt": "Logo Busuioc Automat 3000, un mănunchi de busuioc și un drac care plânge"
   }
 }
