@@ -25,6 +25,8 @@ export const ROW = 5;               // every 5th round in a row, the countdown h
 export const ROW_GAP = 120000;      // ms after a round ends before the next one no longer counts as in a row
 export const BABEL = 4;             // language changes within BABEL_IN ms that bring the tower of Babel (lang.babel)
 export const BABEL_IN = 20000;
+export const PAUSE_LONG = 20000;    // ms of pause before the devils make themselves at home (pause.long)
+export const PAUSE_NEXT = 15000;    // ms before each next line of it
 
 // the results screen's line about the score (end.verdicts in the locale files): each band and the fewest
 // demons it starts at. A fast tapper gets about 14 a round, hard shaking about 18. A few scores have a

@@ -27,6 +27,14 @@ export function show(screen: HTMLElement) {
 export const t = (key: string, opts: TOptions = {}): string => i18next.t(key, opts) as string;
 export const list = <T = string>(key: string): T[] => i18next.t(key, { returnObjects: true }) as unknown as T[];
 export const buzz = (p: number | number[]) => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) { /* ignore */ } };
+// a line in the bubble at the bottom of the screen, for ms
+let toastT = 0;
+export function toast(text: string, ms = 2200) {
+  el.toast.textContent = text;
+  el.toast.classList.add('on');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => el.toast.classList.remove('on'), ms);
+}
 
 /* ---------- saved progress ---------- */
 // a shared score still to be saved on the server (dare.ts)

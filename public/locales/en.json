@@ -42,6 +42,13 @@
     "leftEnd_one": "{{count}} more devil to the next rank",
     "leftEnd_other": "{{count}} more devils to the next rank",
     "top": "You can't go any higher than this.",
+    "office": [
+      "Promotion request received. The bishopric replies within 40 working years.",
+      "Ranks aren't for sale. Candles are, by the door.",
+      "Submit your request in triplicate, stamped by the sexton.",
+      "Ranks are earned with devils, not with your finger."
+    ],
+    "officeTop": "Higher than this? Only heaven. Be patient.",
     "names": [
       "Parishioner",
       "Parishioner with a Candle",
@@ -157,6 +164,12 @@
       "Breaks don't count against your penance.",
       "One devil asked if he can go to the bathroom.",
       "The muscular bell ringer is on a protein break."
+    ],
+    "long": [
+      "Still on a break? The devils ordered pizza.",
+      "The devils started a card game. They're winning.",
+      "The devils unpacked and put up curtains.",
+      "The devils are asking if you're still alive."
     ],
     "sponsorBy": "Brought to you by",
     "sponsors": [
@@ -316,5 +329,9 @@
   "away": {
     "gone": "The devils party while you're away!",
     "back": "Welcome back! The devils hid."
+  },
+  "net": {
+    "off": "No internet? The basil works offline. The devils have no signal.",
+    "on": "The internet's back. The devils are checking their messages."
   }
 }

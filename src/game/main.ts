@@ -3,11 +3,12 @@
 // The modules: config.ts (tuning), core.ts (shared state), round.ts (a round), fx.ts (effects canvas),
 // imps.ts and boss.ts (the devils on it), sprites.ts (their drawings), loading.ts (the menu's stuck
 // loading bar), egg.ts (the logo's easter egg), days.ts (holy days on the menu), lurk.ts (the devil who
-// peeks in when the menu is left alone), poke.ts (poking the crying devil on the results), pwa.ts
-// (installing as an app, the offline copy), dare.ts (a friend's score to beat, from a shared link).
+// peeks in when the menu is left alone), poke.ts (poking the crying devil on the results), office.ts (the
+// rank card's answer to a tap), away.ts (the tab's title while you're away), pwa.ts (installing as an app,
+// the offline copy), dare.ts (a friend's score to beat, from a shared link).
 // sound.ts and i18n.ts load first.
 import { RANKS, BABEL, BABEL_IN } from './config.js';
-import { $, el, show, t, list, save, load, store, G, rankOf, menuCard } from './core.js';
+import { $, el, show, t, list, toast, save, load, store, G, rankOf, menuCard } from './core.js';
 import { begin, pause, resume, quit, sprinkle } from './round.js';
 import { paintLoad } from './loading.js';
 import { paintDay } from './days.js';
@@ -18,6 +19,7 @@ import './egg.js';
 import './lurk.js';
 import './poke.js';
 import './away.js';
+import './office.js';
 
 /* ---------- language (i18next, see i18n.ts) ---------- */
 // The browser picks the language on the first visit; a choice from the language list is saved and wins.
@@ -107,13 +109,6 @@ function chooseLang(code: string) {
 }
 
 /* ---------- share ---------- */
-let toastT = 0;
-function toast(text: string, ms = 2200) {
-  el.toast.textContent = text;
-  el.toast.classList.add('on');
-  clearTimeout(toastT);
-  toastT = setTimeout(() => el.toast.classList.remove('on'), ms);
-}
 // Shared links carry the sharer's language (?lang=ro), so friends get the game in it, and from the
 // results the round's score, as an id (&p=k7m2x9qa4c): a challenge for whoever opens it (dare.ts).
 const shareUrl = (n: number, name: string) => `${location.origin}${location.pathname}?lang=${i18next.language}${n > 0 ? `&${dareParam(n, name)}` : ''}`;

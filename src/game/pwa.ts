@@ -3,7 +3,7 @@
 // the about sheet keeps a button for later. Chrome and Edge (Android, computers) have an install dialog of
 // their own, which the banner's button opens. iPhone has none, so there the banner shows where Safari keeps
 // "Add to Home Screen". Once installed, or in an app's built-in browser (which can't install), nothing shows.
-import { $, el, save, store, onShow } from './core.js';
+import { $, el, t, toast, save, store, G, onShow } from './core.js';
 
 const LATER = 30 * 864e5;   // ms: "Nu acum" puts the banner away for 30 days
 
@@ -17,6 +17,14 @@ const installed = () => matchMedia('(display-mode: standalone)').matches || navi
 let offer: BeforeInstallPromptEvent | null = null;   // Chrome's install dialog, held for our button (it opens once)
 let asked = false;    // the about sheet's button asked for the iPhone steps
 const banner = $('pwa'), aboutBtn = $('pwa-menu');
+
+// Losing the connection, and getting it back: a word from the devils (net.* in the locale files). Not in a
+// round or its pause, where the bubble would sit over the game; the game plays on offline anyway.
+function netJoke(kind: 'off' | 'on') {
+  if (i18next.isInitialized && !G.on && !G.busy && !G.paused) toast(t(`net.${kind}`), 3200);
+}
+addEventListener('offline', () => netJoke('off'));
+addEventListener('online', () => netJoke('on'));
 
 // Shows or hides the banner and the about sheet's button. main.ts calls it once the progress is loaded.
 export function paint() {

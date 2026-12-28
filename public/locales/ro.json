@@ -44,6 +44,13 @@
     "leftEnd_few": "Mai ai {{count}} draci până la următorul rang",
     "leftEnd_other": "Mai ai {{count}} de draci până la următorul rang",
     "top": "Mai sus de atât nu se poate.",
+    "office": [
+      "Cererea de avansare a fost înregistrată. Episcopia răspunde în 40 de ani lucrători.",
+      "Rangurile nu se vând. Lumânările, da, la pangar.",
+      "Depune cererea în trei exemplare, cu ștampila paracliserului.",
+      "Rangul se câștigă cu draci, nu cu degetul."
+    ],
+    "officeTop": "Mai sus de atât? Doar cerul. Mai ai răbdare.",
     "names": [
       "Enoriaș",
       "Enoriaș cu lumânare",
@@ -161,6 +168,12 @@
       "Pauza nu se scade din canon.",
       "Un drac a întrebat dacă are voie la toaletă.",
       "Clopotarul musculos ia o pauză de proteine."
+    ],
+    "long": [
+      "Încă în pauză? Dracii au comandat pizza.",
+      "Dracii s-au apucat de un joc de cărți. Câștigă ei.",
+      "Dracii au despachetat și au pus perdele.",
+      "Dracii întreabă dacă mai trăiești."
     ],
     "sponsorBy": "Pauză oferită de",
     "sponsors": [
@@ -325,5 +338,9 @@
   "away": {
     "gone": "Dracii fac chef cât lipsești!",
     "back": "Ai revenit! Dracii s-au ascuns."
+  },
+  "net": {
+    "off": "Fără internet? Busuiocul merge și offline. Dracii n-au semnal.",
+    "on": "Internetul e înapoi. Dracii își verifică mesajele."
   }
 }

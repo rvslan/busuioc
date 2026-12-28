@@ -3,6 +3,7 @@
 import {
   ROUND, WARN, STEP, GO, SHAKE_ON, SHAKE_OFF, MIN_GAP, HAR_TAP, HAR_SHAKE, ZEAL_WINDOW, ZEAL_FULL,
   IDLE, TAUNT_SWAP, MIRACLE_CHANCE, MIRACLE_LEN, FORCE_MIRACLE, BOSS_BONUS, VERDICTS, FURY, FURY_GAP, FURY_LEN, ROW, ROW_GAP,
+  PAUSE_LONG, PAUSE_NEXT,
 } from './config.js';
 import { $, el, show, t, list, buzz, save, store, G, drawHar, drawCount, rankOf, card, menuCard } from './core.js';
 import { layout, hasParts, wipe, resetFx, drawParts, spray, burst, flee, calm } from './fx.js';
@@ -271,6 +272,16 @@ function endMiracle() {
 }
 
 /* ---------- pause: the clock stops, the chant fades, a joke and a fake sponsor ---------- */
+// A long pause: after PAUSE_LONG ms the joke gives way to the devils making themselves at home (pause.long),
+// a line further every PAUSE_NEXT ms, and the last one stays. By the wall clock, so a phone that slept
+// through the pause (switching apps pauses too) comes back to the last line.
+let pzSince = 0, pzTick = 0;
+function settle() {
+  const lines = list('pause.long'), k = Math.floor((Date.now() - pzSince - PAUSE_LONG) / PAUSE_NEXT);
+  const line = k < 0 ? '' : lines[Math.min(k, lines.length - 1)];
+  if (line && el.pzJoke.textContent !== line) el.pzJoke.textContent = line;
+}
+function unsettle() { clearInterval(pzTick); }
 export function pause() {
   if (!G.on) return;
   G.on = false;
@@ -287,11 +298,15 @@ export function pause() {
   el.spLine.textContent = ads[G.ad].line;
   el.pzState.textContent = `${t('pause.left', { count: Math.max(1, G.sec) })} · ${t('play.count', { count: G.n })}`;
   el.paused.hidden = false;
+  pzSince = Date.now();
+  unsettle();
+  pzTick = setInterval(settle, 1000);
   $('resume').focus();
 }
 export function resume() {
   if (!G.paused) return;
   G.paused = false;
+  unsettle();
   el.paused.hidden = true;
   (document.activeElement as HTMLElement | null)?.blur();   // so Space sprinkles instead of pressing a button
   G.t0 += performance.now() - G.pausedAt;
@@ -306,6 +321,7 @@ export function resume() {
 export function quit() {
   G.token += 1;
   lastOver = performance.now();
+  unsettle();
   G.on = false;
   G.busy = false;
   G.paused = false;
