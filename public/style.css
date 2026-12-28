@@ -481,7 +481,9 @@ img { max-width: 100%; display: block; }
 .toast {
   position: absolute; left: 50%; bottom: calc(var(--bot) + 16px); z-index: 20;
   transform: translate(-50%, 10px);
-  max-width: calc(100% - 32px);
+  /* as wide as its text, up to the screen less a margin (left: 50% alone would leave it half the screen) */
+  width: max-content; max-width: calc(100% - 32px);
+  text-wrap: balance; overflow-wrap: anywhere;   /* a shared link, when it can't be copied, breaks too */
   background: var(--cream); color: var(--line);
   border: 2px solid var(--line);
   border-radius: 12px;

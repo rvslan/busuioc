@@ -6,7 +6,7 @@
 // peeks in when the menu is left alone), poke.ts (poking the crying devil on the results), pwa.ts
 // (installing as an app, the offline copy), dare.ts (a friend's score to beat, from a shared link).
 // sound.ts and i18n.ts load first.
-import { RANKS } from './config.js';
+import { RANKS, BABEL, BABEL_IN } from './config.js';
 import { $, el, show, t, list, save, load, store, G, rankOf, menuCard } from './core.js';
 import { begin, pause, resume, quit, sprinkle } from './round.js';
 import { paintLoad } from './loading.js';
@@ -85,11 +85,23 @@ function openLangs() {
   (langButtons.find(b => b.dataset.lang === i18next.language) || langButtons[0]).focus();
 }
 function closeLangs() { el.langs.hidden = true; $('lang').focus(); }
+// Changing the language again and again (BABEL times in BABEL_IN ms) brings the tower of Babel (lang.babel),
+// in the language you end on.
+let changes: number[] = [];
+function babel() {
+  const now = performance.now();
+  changes = changes.filter(c => now - c < BABEL_IN).concat(now);
+  if (changes.length < BABEL) return false;
+  changes = [];
+  return true;
+}
 function chooseLang(code: string) {
   closeLangs();
+  const tower = code !== i18next.language && babel();
   save.lang = code;
   store();
-  setLang(code).catch(err => console.error('Translations did not load:', err));
+  setLang(code).then(() => { if (tower) toast(t('lang.babel'), 3200); })
+    .catch(err => console.error('Translations did not load:', err));
   // keep the address in step, so a copied address opens in this language too
   try { const u = new URL(location.href); u.searchParams.set('lang', code); history.replaceState(history.state, '', u); } catch (e) { /* ignore */ }
 }

@@ -21,9 +21,14 @@ export const MENU_SWAP = 6000;      // ms before his next, ruder line on the men
 export const MIRACLE_CHANCE = .4;   // share of rounds with a golden-leaf miracle
 export const MIRACLE_LEN = 3000;    // ms of double grace
 export const FORCE_MIRACLE = /[?&]miracle\b/.test(location.search);   // add ?miracle to the address to see it every round
+export const ROW = 5;               // every 5th round in a row, the countdown has a word about your arm (play.row)
+export const ROW_GAP = 120000;      // ms after a round ends before the next one no longer counts as in a row
+export const BABEL = 4;             // language changes within BABEL_IN ms that bring the tower of Babel (lang.babel)
+export const BABEL_IN = 20000;
 
 // the results screen's line about the score (end.verdicts in the locale files): each band and the fewest
-// demons it starts at. A fast tapper gets about 14 a round, hard shaking about 18.
+// demons it starts at. A fast tapper gets about 14 a round, hard shaking about 18. A few scores have a
+// line of their own instead (end.numbers: 1, 7, 13).
 export const VERDICTS: [string, number][] = [['none', 0], ['weak', 1], ['fair', 5], ['strong', 12], ['holy', 20]];
 
 // shaking or tapping too hard: a church lady tells you to go easy (play.tooHard in the locale files).

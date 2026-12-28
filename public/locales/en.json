@@ -1,7 +1,8 @@
 {
   "lang": {
     "title": "Language",
-    "choose": "Choose language"
+    "choose": "Choose language",
+    "babel": "Tower of Babel! Now even the devils don't understand a thing."
   },
   "menu": {
     "label": "Menu",
@@ -126,7 +127,12 @@
         "Easy, you'll get a blister on your finger!",
         "Slow down, the holy water's overheating!"
       ]
-    }
+    },
+    "row": [
+      "Round {{n}} in a row. Your arm is asking for sick leave.",
+      "Round {{n}} in a row. The neighbours think you're whisking mayonnaise.",
+      "Round {{n}} in a row. Even the devils want a break."
+    ]
   },
   "boss": {
     "name": "Beelzebub",
@@ -209,6 +215,11 @@
         "The devils filed a complaint with Consumer Protection.",
         "Your arm is now a holy relic."
       ]
+    },
+    "numbers": {
+      "1": "Just one devil. He's gone to warn the others.",
+      "7": "Seven devils, one for each deadly sin.",
+      "13": "A devil's dozen! Thirteen, an unlucky number. For them."
     },
     "record": "New record!",
     "recordOld": "old record: {{n}}",

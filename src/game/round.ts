@@ -2,7 +2,7 @@
 // Every shake fills the grace (har) bar; each full bar drives out one demon (drac).
 import {
   ROUND, WARN, STEP, GO, SHAKE_ON, SHAKE_OFF, MIN_GAP, HAR_TAP, HAR_SHAKE, ZEAL_WINDOW, ZEAL_FULL,
-  IDLE, TAUNT_SWAP, MIRACLE_CHANCE, MIRACLE_LEN, FORCE_MIRACLE, BOSS_BONUS, VERDICTS, FURY, FURY_GAP, FURY_LEN,
+  IDLE, TAUNT_SWAP, MIRACLE_CHANCE, MIRACLE_LEN, FORCE_MIRACLE, BOSS_BONUS, VERDICTS, FURY, FURY_GAP, FURY_LEN, ROW, ROW_GAP,
 } from './config.js';
 import { $, el, show, t, list, buzz, save, store, G, drawHar, drawCount, rankOf, card, menuCard } from './core.js';
 import { layout, hasParts, wipe, resetFx, drawParts, spray, burst, flee, calm } from './fx.js';
@@ -163,12 +163,21 @@ function clearRound() {
   resetFx();
 }
 
+// Rounds in a row: those begun less than ROW_GAP after the last one ended or was given up. Every ROW-th,
+// the countdown has a word about your arm (play.row in the locale files) instead of the controls.
+let inRow = 0, lastOver = -Infinity;
+function rowLine() {
+  inRow = performance.now() - lastOver > ROW_GAP ? 1 : inRow + 1;
+  return inRow % ROW ? '' : t(`play.row.${(inRow / ROW - 1) % list('play.row').length}`, { n: inRow });
+}
+
 export async function begin() {
   if (G.busy || G.on) return;
   S.init();
   const motion = askMotion();          // called inside the tap, before any await
   const token = ++G.token;
   G.busy = true;
+  const row = rowLine();
   Object.assign(G, { n: 0, har: 0, hits: [], zeal: 0, zs: 0, sec: -1, paused: false, furyAt: -Infinity, boss: bossRound() });
   el.paused.hidden = true;
   el.pauseBtn.disabled = true;        // nothing to pause during the countdown
@@ -195,7 +204,7 @@ export async function begin() {
     : touch ? (window.isSecureContext ? 'touch' : 'touchHttp')
     : 'desk'));
   // in his round, the countdown warns that the boss is coming instead of explaining the controls
-  const hint3 = () => (G.boss ? t('boss.warn', { n: save.games + 1 }) : hintFor(G.mode));
+  const hint3 = () => (G.boss ? t('boss.warn', { n: save.games + 1 }) : row || hintFor(G.mode));
   el.c3hint.textContent = hint3();
   S.chantStart((3 * STEP + GO) / 1000, ROUND);   // the chant starts half a second after the tap, as in the app
   for (const n of ['3', '2', '1']) {
@@ -296,6 +305,7 @@ export function resume() {
 // give up: back to the menu, the round not counted
 export function quit() {
   G.token += 1;
+  lastOver = performance.now();
   G.on = false;
   G.busy = false;
   G.paused = false;
@@ -307,9 +317,12 @@ export function quit() {
   menuCard();
 }
 
-// the joke about a score: one of its band's lines (end.verdicts), not the one shown last time
+// the joke about a score: its own line for a few scores (end.numbers: 1, 7 for the deadly sins, 13 for the
+// devil's dozen), otherwise one of its band's lines (end.verdicts); never the line shown last time
 let lastVerdict = '';
 function verdict(n: number) {
+  const own = i18next.exists(`end.numbers.${n}`) ? t(`end.numbers.${n}`) : '';
+  if (own && own !== lastVerdict) return (lastVerdict = own);
   let band = VERDICTS[0][0];
   for (const [name, min] of VERDICTS) if (n >= min) band = name;
   const lines = list('end.verdicts.' + band).filter(l => l !== lastVerdict);
@@ -350,6 +363,7 @@ addEventListener('resize', () => { if (!el.stamp.hidden && el.end.classList.cont
 
 function end() {
   G.on = false;
+  lastOver = performance.now();
   S.chantStop(.08);                // the app cuts the chant when the round ends
   untaunt();
   endMiracle();

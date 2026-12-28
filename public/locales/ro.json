@@ -1,7 +1,8 @@
 {
   "lang": {
     "title": "Limba",
-    "choose": "Alege limba"
+    "choose": "Alege limba",
+    "babel": "Turnul Babel! Acum nici dracii nu mai înțeleg nimic."
   },
   "menu": {
     "label": "Meniu",
@@ -129,7 +130,12 @@
         "Ușor, că faci bășici pe deget!",
         "Mai încet, că se încinge agheasma!"
       ]
-    }
+    },
+    "row": [
+      "Runda {{n}} la rând. Brațul tău cere concediu medical.",
+      "Runda {{n}} la rând. Vecinii cred că bați maioneză.",
+      "Runda {{n}} la rând. Până și dracii vor pauză."
+    ]
   },
   "boss": {
     "name": "Scaraoțchi",
@@ -214,6 +220,11 @@
         "Dracii au depus plângere la Protecția Consumatorului.",
         "Brațul tău e de acum relicvă."
       ]
+    },
+    "numbers": {
+      "1": "Un singur drac. S-a dus să-i anunțe pe ceilalți.",
+      "7": "Șapte draci, câte unul pentru fiecare păcat capital.",
+      "13": "Duzina dracului! Treisprezece, număr cu ghinion. Pentru ei."
     },
     "record": "Record nou!",
     "recordOld": "vechiul record: {{n}}",
