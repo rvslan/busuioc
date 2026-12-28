@@ -11,7 +11,7 @@ import { $, el, show, t, save, load, store, G, rankOf, menuCard } from './core.j
 import { begin, pause, resume, quit, sprinkle } from './round.js';
 import { paintLoad } from './loading.js';
 import { paintDay } from './days.js';
-import { DARE, takeDare, paintDare } from './dare.js';
+import { takeDare, paintDare, dareParam, sendPending, cleanName } from './dare.js';
 import { install, paint as paintPwa } from './pwa.js';
 import './egg.js';
 import './lurk.js';
@@ -77,20 +77,39 @@ function toast(text) {
   toastT = setTimeout(() => el.toast.classList.remove('on'), 2200);
 }
 // Shared links carry the sharer's language (?lang=ro), so friends get the game in it, and from the
-// results the round's score (&draci=12): a challenge for whoever opens it (dare.js).
-const shareUrl = n => `${location.origin}${location.pathname}?lang=${i18next.language}${n > 0 ? `&${DARE}=${n}` : ''}`;
-async function shareOut(text, copied, n = 0) {
-  const url = shareUrl(n);
+// results the round's score, as an id (&p=k7m2x9qa4c): a challenge for whoever opens it (dare.js).
+const shareUrl = (n, name) => `${location.origin}${location.pathname}?lang=${i18next.language}${n > 0 ? `&${dareParam(n, name)}` : ''}`;
+async function shareOut(text, copied, n = 0, name = '') {
+  const url = shareUrl(n, name);
   if (navigator.share) {
     try { await navigator.share({ title: 'Busuioc Automat 3000', text, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
   }
   try { await navigator.clipboard.writeText(`${text} ${url}`); toast(copied); } catch (e) { toast(`${text} ${url}`); }
 }
-// results: your score and rank, and a dare; the score goes in the link too
+// results: your score and rank, and a dare; the link stands for the score, and your name, which
+// Share!!! asks first (filled in from last time, or none). Its Send is a tap of its own, so the
+// phone's share sheet still opens.
+const named = $('named'), nameIn = $('nm-in');
 function share() {
-  const k = rankOf(save.draci);
-  shareOut(`${t('share.text', { count: G.n, rank: k.name, r: k.r, of: RANKS })} ${t('dare.ask')}`, t('share.copied'), G.n);
+  if (!(G.n > 0)) { shareScore(''); return; }   // no score in the link, so no name to go with it
+  nameIn.value = save.name || '';
+  named.hidden = false;
+  (nameIn.value ? $('nm-send') : nameIn).focus();   // with no name yet, the keyboard comes up for it
 }
+function closeNamed() { named.hidden = true; $('share').focus(); }
+function shareScore(name) {
+  closeNamed();
+  const k = rankOf(save.draci);
+  shareOut(`${t('share.text', { count: G.n, rank: k.name, r: k.r, of: RANKS })} ${t('dare.ask')}`, t('share.copied'), G.n, name);
+}
+$('nm-form').addEventListener('submit', e => {
+  e.preventDefault();
+  save.name = cleanName(nameIn.value);
+  store();
+  shareScore(save.name);
+});
+$('nm-skip').addEventListener('click', () => shareScore(''));
+named.addEventListener('click', e => { if (e.target === named) closeNamed(); });
 // menu: an invitation to the game
 const shareGame = () => shareOut(t('share.invite'), t('share.linkCopied'));
 
@@ -143,6 +162,7 @@ el.play.addEventListener('pointerdown', e => {
 addEventListener('keydown', e => {
   if (e.key === 'Escape' && !el.sheet.hidden) { closeSheet(); return; }
   if (e.key === 'Escape' && !el.langs.hidden) { closeLangs(); return; }
+  if (e.key === 'Escape' && !named.hidden) { closeNamed(); return; }
   const pauseKey = e.key === 'Escape' || e.key === 'p' || e.key === 'P';
   if (pauseKey && G.paused) { e.preventDefault(); resume(); return; }
   if (pauseKey && G.on) { e.preventDefault(); pause(); return; }
@@ -161,6 +181,7 @@ if (document.readyState === 'complete') warm(); else addEventListener('load', wa
 function start(d) {
   load(d);
   takeDare();
+  sendPending();
   paintMute();
   paintPwa();
   // setLang also fills in the rank card. Without the locale files the menu keeps its Romanian text.

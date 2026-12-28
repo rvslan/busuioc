@@ -238,6 +238,7 @@
     "title_few": "Am alungat {{count}} draci!",
     "title_other": "Am alungat {{count}} de draci!",
     "ask": "Poți mai mult?",
+    "you": "Tu câți alungi?",
     "menu_one": "Un prieten a alungat {{count}} drac. Tu câți alungi?",
     "menu_few": "Un prieten a alungat {{count}} draci. Tu câți alungi?",
     "menu_other": "Un prieten a alungat {{count}} de draci. Tu câți alungi?",
@@ -288,5 +289,12 @@
     "halloween": "Azi dracii umblă deghizați. Fii atent!",
     "unlucky": "Vineri 13: dracii fac ore suplimentare.",
     "aprilFools": "1 aprilie: dracii au plecat. Păcăleală!"
+  },
+  "name": {
+    "title": "Cum te cheamă?",
+    "hint": "Prietenii îl văd lângă scorul tău, în linkul trimis. Îl păstrăm 30 de zile.",
+    "placeholder": "Numele tău",
+    "send": "Trimite",
+    "skip": "Fără nume"
   }
 }

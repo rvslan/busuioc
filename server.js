@@ -24,6 +24,10 @@ const ROOT = dirname(fileURLToPath(import.meta.url));
 const PUBLIC = join(ROOT, 'public');
 const CERTS = join(ROOT, '.certs');
 
+// The functions' keys (the Upstash Redis database, see lib/redis.js) come from .env when there is one.
+// On Vercel they are the project's environment variables. Node 20.12 or later reads the file.
+if (existsSync(join(ROOT, '.env'))) process.loadEnvFile?.(join(ROOT, '.env'));
+
 const args = process.argv.slice(2);
 const opt = (name, fallback) => { const i = args.indexOf(name); return i >= 0 && args[i + 1] ? args[i + 1] : fallback; };
 const useHttps = args.includes('--https');
@@ -98,17 +102,29 @@ async function callApi(name, req, res, search) {
   const mod = await import(pathToFileURL(join(ROOT, 'api', `${name}.js`)).href);
   const fn = mod[req.method];
   if (!fn) { res.writeHead(405).end(); return; }
-  const request = new Request(`http://${req.headers.host || 'localhost'}/api/${name}${search}`, { method: req.method, headers: Object.entries(req.headers).filter(([, v]) => typeof v === 'string') });
+  const headers = Object.entries(req.headers).filter(([, v]) => typeof v === 'string');
+  // like Vercel: the client's address in x-forwarded-for (api/score.js limits saves by it)
+  if (!req.headers['x-forwarded-for']) headers.push(['x-forwarded-for', req.socket.remoteAddress || '']);
+  const body = req.method === 'GET' || req.method === 'HEAD' ? undefined : await readBody(req);
+  const request = new Request(`http://${req.headers.host || 'localhost'}/api/${name}${search}`, { method: req.method, headers, body });
   const answer = await fn(request);
   res.writeHead(answer.status, Object.fromEntries(answer.headers));
   res.end(req.method === 'HEAD' || !answer.body ? undefined : Buffer.from(await answer.arrayBuffer()));
 }
 
+// a request's body, up to 64 KB (the functions take far less)
+const readBody = req => new Promise((done, fail) => {
+  const parts = [];
+  let size = 0;
+  req.on('data', chunk => {
+    size += chunk.length;
+    if (size > 65536) { fail(new Error('body too large')); req.destroy(); } else parts.push(chunk);
+  });
+  req.on('end', () => done(Buffer.concat(parts)));
+  req.on('error', fail);
+});
+
 async function handle(req, res) {
-  if (req.method !== 'GET' && req.method !== 'HEAD') {
-    res.writeHead(405, { Allow: 'GET, HEAD' }).end();
-    return;
-  }
   let path, url;
   try {
     url = new URL(req.url, 'http://localhost');
@@ -120,6 +136,10 @@ async function handle(req, res) {
   const api = /^\/api\/([a-z][\w-]*)$/.exec(path);   // not api/_card/: folders starting with _ hold no functions
   if (api && existsSync(join(ROOT, 'api', `${api[1]}.js`))) {
     try { await callApi(api[1], req, res, url.search); } catch (e) { console.error(e); if (!res.headersSent) res.writeHead(500).end(); }
+    return;
+  }
+  if (req.method !== 'GET' && req.method !== 'HEAD') {   // files only take GET and HEAD; the functions say for themselves
+    res.writeHead(405, { Allow: 'GET, HEAD' }).end();
     return;
   }
   if (path.endsWith('/')) path += 'index.html';

@@ -1,21 +1,44 @@
-// What a link preview shows for a shared score (the results' Share!!! link, /?lang=ro&draci=123):
-// the title says the score and dares whoever reads it, "Am alungat 123 de draci! Poți mai mult?", and
-// the picture is that score's card (card.js). Only the bots that make link previews (WhatsApp,
+// What a link preview shows for a shared score (the results' Share!!! link: /?lang=ro&p=k7m2x9qa4c, the
+// id of a score saved on the server, see lib/scores.js; or /?lang=ro&draci=123 from offline and older links):
+// the title says the score and dares whoever reads it, "Am alungat 123 de draci! Poți mai mult?", with
+// the sharer's name in front when they gave one ("Ion: Am alungat..."), and the picture is that
+// score's card (card.js). Only the bots that make link previews (WhatsApp,
 // Facebook, Telegram...) come here: a route in vercel.json picks them by their user agent. Players
 // get the game's own page, which reads the score itself (public/game/dare.js). Should a browser
 // come here (an in-app browser that names itself like a bot), a script sends it on to the game,
 // with &play, which the route lets through; bots don't run scripts.
 import { LANGS, langOf, scoreOf, text, headline, dare } from './_card/texts.js';
+import { ID, LINK, findScore } from '../lib/scores.js';
 
 const OG_LOCALE = { ro: 'ro_RO', en: 'en_US', el: 'el_GR', bg: 'bg_BG', sr: 'sr_RS', mk: 'mk_MK', ru: 'ru_RU', uk: 'uk_UA' };
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-export function GET(request) {
-  const url = new URL(request.url), code = langOf(url.searchParams.get('lang')), n = scoreOf(url.searchParams.get('draci'));
+const wait = ms => new Promise(go => setTimeout(go, ms));
+
+// the score in the link: an id's from the database, or the number itself
+async function scoreIn(url) {
+  const id = url.searchParams.get(LINK);
+  if (id === null) { const n = scoreOf(url.searchParams.get('draci')); return n && { n, param: `draci=${n}` }; }
+  if (!ID.test(id)) return null;
+  try {
+    // a preview can come right after the share, while the game is still saving: one more look a moment later
+    const v = (await findScore(id)) || (await wait(1500), await findScore(id));
+    return v && { n: v.n, name: v.name || '', param: `${LINK}=${id}` };
+  } catch (e) {
+    console.error(e);
+    return null;
+  }
+}
+
+export async function GET(request) {
+  const url = new URL(request.url), code = langOf(url.searchParams.get('lang')), score = await scoreIn(url);
   const page = `${url.origin}/?lang=${code}`;
-  if (!n) return Response.redirect(page, 302);   // not a score the game takes: the language's own page
-  const title = `${headline(code, n)} ${dare(code)}`, desc = text(code, 'seo.description');
-  const link = `${page}&draci=${n}`, image = `${url.origin}/api/card?n=${n}&lang=${code}`, play = `/?lang=${code}&draci=${n}&play`;
+  if (!score) return Response.redirect(page, 302);   // no score the game takes: the language's own page
+  const { n, name = '', param } = score;
+  const title = `${name ? `${name}: ` : ''}${headline(code, n)} ${dare(code)}`, desc = text(code, 'seo.description');
+  // a named card comes by the id, so the name in it is always one the database has
+  const image = `${url.origin}/api/card?${name ? param : `n=${n}`}&lang=${code}`;
+  const link = `${page}&${param}`, play = `/?lang=${code}&${param}&play`;
   const meta = [
     ['name', 'description', desc],
     ['property', 'og:type', 'website'],
