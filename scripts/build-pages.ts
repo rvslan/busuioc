@@ -16,11 +16,14 @@
 //   public/sw.js               the service worker as tsc wrote it from src/sw/sw.ts, with its list of files to
 //                              keep for offline play and VERSION, a hash of their contents: any change to the
 //                              game makes installed copies update. Build output, so --check skips it too.
+//   public/game/build.js       when this build was made and from which commit, for the about sheet (see
+//                              src/game/build.ts). Build output too.
 //
 // The languages are the NAMES in src/i18n.ts; the texts are the locale files (seo.* for the search block).
 // Change SITE if the game moves to its own domain.
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import i18next, { type TOptions } from 'i18next';
 
 const SITE = 'https://busuioc.vercel.app';
@@ -185,7 +188,7 @@ function serviceWorker() {
   const onDisk = walk('public/').filter(f => !/^index\.\w+\.html$/.test(f));
   const offline = [...new Set([...onDisk, ...ours])].filter(f => !NOT_OFFLINE.test(f)).sort();
   const hash = createHash('sha256');
-  for (const f of offline) hash.update(f + '\0').update(files['public/' + f] ?? readFileSync(new URL('public/' + f, root))).update('\0');
+  for (const f of offline) if (f !== BUILD) hash.update(f + '\0').update(files['public/' + f] ?? readFileSync(new URL('public/' + f, root))).update('\0');
   const sw = read('public/sw.js');
   if (!SW.test(sw)) throw new Error('public/sw.js: no /* files: ... */ ... /* /files */ block (run tsc -p src/sw first)');
   return sw.replace(SW, () => [
@@ -197,7 +200,24 @@ function serviceWorker() {
     '/* /files */',
   ].join('\n'));
 }
-if (!check) files['public/sw.js'] = serviceWorker();
+
+// The about sheet's build line (src/game/build.ts): now, and the commit Vercel builds, or locally git's
+// HEAD. It changes on every build, so it stays out of VERSION's hash above: a deploy that changes nothing
+// in the game (the README, say) doesn't make installed copies download the whole game again. An installed
+// copy keeps the line of the build it came from, which has the same game.
+const BUILD = 'game/build.js';
+function buildInfo() {
+  let commit = process.env.VERCEL_GIT_COMMIT_SHA || '';
+  if (!commit) {
+    try { commit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { /* not a git checkout */ }
+  }
+  const built = { date: new Date().toISOString(), commit: /^[0-9a-f]{7,40}$/.test(commit) ? commit : '' };
+  return `// Written by scripts/build-pages.ts (npm run build), see src/game/build.ts.\nexport const BUILT = ${JSON.stringify(built)};\n`;
+}
+if (!check) {
+  files['public/' + BUILD] = buildInfo();
+  files['public/sw.js'] = serviceWorker();
+}
 
 // the language pages aren't kept in git, so a check doesn't ask for them (npm run build writes them)
 const built = (path: string) => /^public\/index\.\w+\.html$/.test(path);

@@ -257,6 +257,8 @@
     "about1": "Busuioc Automat 3000, versiunea web.",
     "about2": "Scuturatul folosește senzorul de mișcare al telefonului. Pe iPhone, aplicația îți cere voie prima dată când apeși Sfințește.",
     "about3": "Sunetele sunt cele din aplicația Busuioc Automat 3000 pentru Android.",
+    "updated": "Actualizat pe {{date}}",
+    "build": "versiunea {{id}}",
     "ok": "Am înțeles"
   },
   "seo": {

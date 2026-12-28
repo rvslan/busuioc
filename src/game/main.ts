@@ -13,6 +13,7 @@ import { paintLoad } from './loading.js';
 import { paintDay } from './days.js';
 import { takeDare, paintDare, dareParam, sendPending, cleanName } from './dare.js';
 import { install, paint as paintPwa } from './pwa.js';
+import { BUILT } from './build.js';
 import './egg.js';
 import './lurk.js';
 import './poke.js';
@@ -35,7 +36,31 @@ function setLang(code: string) {
     paintMute();
     menuCard();
     paintLoad();
+    paintBuild();
   });
+}
+
+// The about sheet's last line: when this version was built (on Vercel, the deploy), in the reader's language
+// and time zone, and its commit, which opens the code on GitHub. Left out when the build didn't say.
+const REPO = 'https://github.com/rvslan/busuioc';
+function paintBuild() {
+  const line = $('build'), date = new Date(BUILT.date);
+  line.hidden = !BUILT.commit || Number.isNaN(date.getTime());
+  if (line.hidden) return;
+  const when = dateIn(i18next.language, date);
+  const link = document.createElement('a');
+  link.href = `${REPO}/commit/${BUILT.commit}`;
+  link.target = '_blank';
+  link.rel = 'noopener';
+  link.textContent = t('sheet.build', { id: BUILT.commit.slice(0, 7) });
+  line.replaceChildren(`${t('sheet.updated', { date: when })} · `, link);
+}
+// A date and time in a language. A browser without that language's dates (Chrome has no Macedonian ones)
+// would write it in its own language instead, so it gets the numbers: 28.12.2026, 13:05.
+function dateIn(lang: string, date: Date) {
+  if (Intl.DateTimeFormat.supportedLocalesOf(lang).length) return new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeStyle: 'short' }).format(date);
+  const two = (n: number) => String(n).padStart(2, '0');
+  return `${date.getDate()}.${two(date.getMonth() + 1)}.${date.getFullYear()}, ${two(date.getHours())}:${two(date.getMinutes())}`;
 }
 
 // The language list: every language under its own name, the current one marked.

@@ -248,6 +248,8 @@
     "about1": "Busuioc Automat 3000, the web version.",
     "about2": "Shaking uses the phone's motion sensor. On iPhone, the app asks for permission the first time you press Consecrate.",
     "about3": "The sounds are the ones from the Busuioc Automat 3000 app for Android.",
+    "updated": "Updated {{date}}",
+    "build": "build {{id}}",
     "ok": "Got it"
   },
   "seo": {

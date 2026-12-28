@@ -372,6 +372,9 @@ img { max-width: 100%; display: block; }
   font: 600 24px/1.2 var(--display); color: #fff; text-align: center;
 }
 #named .fine { text-wrap: balance; }
+/* the about sheet's last line: when this version was built, and its commit on GitHub */
+.panel .build { margin-top: 16px; text-wrap: balance; }
+.build a { color: inherit; text-underline-offset: 2px; }
 .name-in::placeholder { color: #6f6a80; }
 .name-in:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px #f5c54240; }
 /* the pause's fake sponsor: a made-up brand on a gold sticker, and its slogan */
