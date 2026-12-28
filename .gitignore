@@ -5,5 +5,11 @@ node_modules/
 .vercel
 .env*
 
-# the language pages: written by npm run pages (and by Vercel on every deploy), see scripts/build-pages.js
+# the language pages: written by npm run build (and by Vercel on every deploy), see scripts/build-pages.ts
 public/index.*.html
+
+# build output: tsc writes the game's .js files into public/ from src/ (npm run build, and Vercel on every deploy)
+public/game/
+public/sound.js
+public/i18n.js
+public/sw.js

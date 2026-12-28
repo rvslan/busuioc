@@ -1,0 +1,23 @@
+{
+  // The Node side: the Vercel functions (api/), lib/, the dev server and the scripts. Node runs the .ts
+  // files as they are (it strips the types), and Vercel compiles the functions, so this config only
+  // checks them (npm run check: tsc --noEmit). The game in the browser has its own, src/tsconfig.json.
+  // Imports name the .ts file, as Node needs; rewriteRelativeImportExtensions turns them into .js
+  // wherever the code is compiled.
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": ["ES2023"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "types": ["node"],
+    "rewriteRelativeImportExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true
+  },
+  "include": ["api", "lib", "scripts", "art", "server.ts"]
+}

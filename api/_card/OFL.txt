@@ -1,5 +1,5 @@
 The fonts in this folder are Google Fonts files, unchanged: Fredoka and Playpen Sans, bold (700), as
-TrueType for the link preview's picture (card.js). They are under the SIL Open Font License 1.1, copied
+TrueType for the link preview's picture (card.ts). They are under the SIL Open Font License 1.1, copied
 below; each one's copyright:
 
 Copyright 2016 The Fredoka Project Authors (https://github.com/hafontia/Fredoka-One)

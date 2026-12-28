@@ -44,7 +44,7 @@ The game is in Romanian (the original), English, Greek, Bulgarian, Serbian, Mace
 
 - Price: free. No account, no sign-in, no ads, no analytics.
 - Progress (devils driven out, best round, rounds played, the sound setting and the chosen language) is saved only in the browser, on the device.
-- Built with plain HTML, CSS and JavaScript (ES modules, the Web Audio API, the DeviceMotion API, i18next), with no build step. Hosted on Vercel.
+- Built with HTML, CSS and TypeScript, compiled to JavaScript ES modules (with the Web Audio API, the DeviceMotion API and i18next). Hosted on Vercel.
 - The code is under the MIT license. The name, logo, images and sounds of Busuioc Automat 3000 are © 2026 RUSLAN, all rights reserved.
 
 ## Optional

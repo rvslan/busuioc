@@ -1,13 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "npm run pages && npm run check",
+  "buildCommand": "npm run build && npm run check",
   "outputDirectory": "public",
   "regions": [
     "fra1"
   ],
   "functions": {
-    "api/*.js": {
+    "api/*.ts": {
       "includeFiles": "{public/locales/*.json,api/_card/*}"
     }
   },

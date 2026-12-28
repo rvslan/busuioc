@@ -5,17 +5,19 @@
   "description": "Busuioc Automat 3000 for the web: shake your phone like a bunch of basil and drive out the demons.",
   "type": "module",
   "engines": {
-    "node": ">=18"
+    "node": ">=22.18"
   },
   "scripts": {
-    "dev": "node scripts/build-pages.js && node server.js",
-    "dev:https": "node scripts/build-pages.js && node server.js --https",
-    "check": "node --check server.js && node --check api/dare.js && node --check api/card.js && node --check api/_card/texts.js && node --check api/score.js && node --check lib/redis.js && node --check lib/scores.js && node --check scripts/build-pages.js && node --check public/sound.js && node --check public/i18n.js && node --check public/sw.js && node --check scripts/check-modules.js && node scripts/check-modules.js && node scripts/check-locales.js && node scripts/build-pages.js --check",
-    "pages": "node scripts/build-pages.js",
+    "build": "tsc -p src && tsc -p src/sw && node scripts/build-pages.ts",
+    "dev": "npm run build && node server.ts",
+    "dev:https": "npm run build && node server.ts --https",
+    "check": "tsc --noEmit && tsc -p src --noEmit && tsc -p src/sw --noEmit && node scripts/check-locales.ts && node scripts/build-pages.ts --check",
     "vendor": "cp node_modules/i18next/dist/umd/i18next.min.js public/vendor/ && cp node_modules/i18next/LICENSE public/vendor/i18next.LICENSE.txt"
   },
   "devDependencies": {
-    "i18next": "^27.2.17"
+    "@types/node": "^22.20.8",
+    "i18next": "^27.2.17",
+    "typescript": "~5.9"
   },
   "dependencies": {
     "@upstash/ratelimit": "^2.2.4",

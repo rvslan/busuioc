@@ -1,0 +1,19 @@
+{
+  // The service worker: a classic script in a worker scope, so it gets the WebWorker library
+  // instead of the DOM. tsc writes public/sw.js; the build then fills in its VERSION and FILES.
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ES2022",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2023", "WebWorker"],
+    "types": [],
+    "rootDir": ".",
+    "outDir": "../../public",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "skipLibCheck": true
+  },
+  "include": ["sw.ts"]
+}

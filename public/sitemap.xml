@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Written by scripts/build-pages.js: run npm run pages after changing the languages. -->
+<!-- Written by scripts/build-pages.ts: run npm run build after changing the languages. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://busuioc.vercel.app/</loc>
