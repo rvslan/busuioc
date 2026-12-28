@@ -281,7 +281,8 @@
     "easter": "Christ is risen! The devils are on holiday.",
     "halloween": "Devils in costume today. Watch out!",
     "unlucky": "Friday the 13th: devils on overtime.",
-    "aprilFools": "April Fools': the devils left. Not really!"
+    "aprilFools": "April Fools': the devils left. Not really!",
+    "devilsHour": "3 a.m., the devils' hour. Why aren't you asleep?"
   },
   "name": {
     "title": "What's your name?",
@@ -289,5 +290,20 @@
     "placeholder": "Your name",
     "send": "Send",
     "skip": "No name"
+  },
+  "sound": {
+    "off": [
+      "Sound off. The devils thank you for the quiet.",
+      "No chanting? The devils take their earplugs out.",
+      "Silence in church! Only the devils are pleased."
+    ],
+    "on": [
+      "The chant is back. The devils put their earplugs back in.",
+      "Sound on. The bells are ready for battle."
+    ]
+  },
+  "away": {
+    "gone": "The devils party while you're away!",
+    "back": "Welcome back! The devils hid."
   }
 }

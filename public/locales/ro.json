@@ -290,7 +290,8 @@
     "easter": "Hristos a înviat! Dracii sunt în concediu.",
     "halloween": "Azi dracii umblă deghizați. Fii atent!",
     "unlucky": "Vineri 13: dracii fac ore suplimentare.",
-    "aprilFools": "1 aprilie: dracii au plecat. Păcăleală!"
+    "aprilFools": "1 aprilie: dracii au plecat. Păcăleală!",
+    "devilsHour": "Ora 3 noaptea, ora dracilor. Tu de ce nu dormi?"
   },
   "name": {
     "title": "Cum te cheamă?",
@@ -298,5 +299,20 @@
     "placeholder": "Numele tău",
     "send": "Trimite",
     "skip": "Fără nume"
+  },
+  "sound": {
+    "off": [
+      "Sunet oprit. Dracii îți mulțumesc pentru liniște.",
+      "Fără cântare? Dracii își scot dopurile din urechi.",
+      "Liniște în biserică! Numai dracii se bucură."
+    ],
+    "on": [
+      "Cântarea e înapoi. Dracii își pun dopurile la loc.",
+      "Sunet pornit. Clopoțeii sunt gata de luptă."
+    ]
+  },
+  "away": {
+    "gone": "Dracii fac chef cât lipsești!",
+    "back": "Ai revenit! Dracii s-au ascuns."
   }
 }

@@ -7,7 +7,7 @@
 // (installing as an app, the offline copy), dare.ts (a friend's score to beat, from a shared link).
 // sound.ts and i18n.ts load first.
 import { RANKS } from './config.js';
-import { $, el, show, t, save, load, store, G, rankOf, menuCard } from './core.js';
+import { $, el, show, t, list, save, load, store, G, rankOf, menuCard } from './core.js';
 import { begin, pause, resume, quit, sprinkle } from './round.js';
 import { paintLoad } from './loading.js';
 import { paintDay } from './days.js';
@@ -17,6 +17,7 @@ import { BUILT } from './build.js';
 import './egg.js';
 import './lurk.js';
 import './poke.js';
+import './away.js';
 
 /* ---------- language (i18next, see i18n.ts) ---------- */
 // The browser picks the language on the first visit; a choice from the language list is saved and wins.
@@ -95,11 +96,11 @@ function chooseLang(code: string) {
 
 /* ---------- share ---------- */
 let toastT = 0;
-function toast(text: string) {
+function toast(text: string, ms = 2200) {
   el.toast.textContent = text;
   el.toast.classList.add('on');
   clearTimeout(toastT);
-  toastT = setTimeout(() => el.toast.classList.remove('on'), 2200);
+  toastT = setTimeout(() => el.toast.classList.remove('on'), ms);
 }
 // Shared links carry the sharer's language (?lang=ro), so friends get the game in it, and from the
 // results the round's score, as an id (&p=k7m2x9qa4c): a challenge for whoever opens it (dare.ts).
@@ -158,7 +159,13 @@ function paintMute() {
   b.setAttribute('aria-pressed', String(save.mute));
   if (i18next.isInitialized) b.setAttribute('aria-label', t(save.mute ? 'menu.soundOn' : 'menu.soundOff'));
 }
-$('snd1').addEventListener('click', () => { save.mute = !save.mute; store(); S.init(); paintMute(); });
+// and it says something about the devils, a different line each time (sound.* in the locale files)
+const soundSaid = { off: 0, on: 0 };
+function soundJoke() {
+  const kind = save.mute ? 'off' : 'on', lines = list(`sound.${kind}`);
+  if (lines.length) toast(lines[soundSaid[kind]++ % lines.length], 3200);
+}
+$('snd1').addEventListener('click', () => { save.mute = !save.mute; store(); S.init(); paintMute(); soundJoke(); });
 $('lang').addEventListener('click', openLangs);
 langList.addEventListener('click', e => { const b = (e.target as Element).closest('button'); if (b) chooseLang(b.dataset.lang!); });
 // a tap on the dark backdrop closes the list
@@ -174,8 +181,11 @@ $('again').addEventListener('click', begin);
 $('pause').addEventListener('click', pause);
 $('resume').addEventListener('click', resume);
 $('giveup').addEventListener('click', quit);
-// switching apps or tabs mid-round pauses it
-document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+// switching apps or tabs mid-round pauses it; coming back, the menu's subtitle may have a new hour to tell (days.ts)
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) pause();
+  else if (i18next.isInitialized) { paintDay(); paintDare(); }
+});
 $('home').addEventListener('click', () => { show(el.menu); menuCard(); });
 $('share').addEventListener('click', share);
 $('share-game').addEventListener('click', shareGame);

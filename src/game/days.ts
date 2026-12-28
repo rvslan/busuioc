@@ -1,7 +1,8 @@
 // Holy days, and a few unholy ones: on these days the menu's subtitle is a joke about the day, in gold
 // (days.* in the locale files). Christmas and Epiphany follow each language's church: Russian, Serbian and
 // Macedonian keep the old (Julian) calendar, so theirs fall on 7 and 19 January. Greeks fear Tuesday the
-// 13th, everyone else Friday. Add ?day=2027-01-06 to the address to see a given day.
+// 13th, everyone else Friday. From 3 to 4 at night it's the devils' hour, whatever the day. Add ?day=2027-01-06
+// to the address to see a given day, or ?day=2027-01-06T03:30 a given time.
 import { t } from './core.js';
 
 const OLD = ['ru', 'sr', 'mk'];
@@ -13,13 +14,14 @@ function easter(y: number) {
   return new Date(y, Math.floor(n / 31) - 1, (n % 31) + 1 + 13);
 }
 function today() {
-  const m = /[?&]day=(\d{4})-(\d\d)-(\d\d)/.exec(location.search);
-  return m ? new Date(+m[1], +m[2] - 1, +m[3]) : new Date();
+  const m = /[?&]day=(\d{4})-(\d\d)-(\d\d)(?:T(\d\d):(\d\d))?/.exec(location.search);
+  return m ? new Date(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0)) : new Date();
 }
 
 // the day's key in days.*, or '' on an ordinary day (the first that fits wins)
 export function dayOf(date: Date, lang: string) {
   const md = (date.getMonth() + 1) * 100 + date.getDate(), old = OLD.includes(lang), e = easter(date.getFullYear());
+  if (date.getHours() === 3) return 'devilsHour';
   if (date.getMonth() === e.getMonth() && date.getDate() === e.getDate()) return 'easter';
   if (md === (old ? 107 : 1225)) return 'christmas';
   if (md === (old ? 119 : 106)) return 'epiphany';
@@ -30,9 +32,10 @@ export function dayOf(date: Date, lang: string) {
   return '';
 }
 
-// Called when the language changes (main.ts), after the page's texts are filled in.
+// Called when the language changes (main.ts), after the page's texts are filled in, and when the game comes
+// back into view, since the hour may have changed meanwhile.
 export function paintDay() {
   const day = dayOf(today(), i18next.language);
   sub.classList.toggle('day', !!day);
-  if (day) sub.textContent = t('days.' + day);
+  sub.textContent = t(day ? 'days.' + day : 'menu.sub');
 }
