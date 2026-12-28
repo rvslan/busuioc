@@ -86,10 +86,10 @@ async function shareOut(text, copied, n = 0) {
   }
   try { await navigator.clipboard.writeText(`${text} ${url}`); toast(copied); } catch (e) { toast(`${text} ${url}`); }
 }
-// results: your score and rank, and the score in the link
+// results: your score and rank, and a dare; the score goes in the link too
 function share() {
   const k = rankOf(save.draci);
-  shareOut(t('share.text', { count: G.n, rank: k.name, r: k.r, of: RANKS }), t('share.copied'), G.n);
+  shareOut(`${t('share.text', { count: G.n, rank: k.name, r: k.r, of: RANKS })} ${t('dare.ask')}`, t('share.copied'), G.n);
 }
 // menu: an invitation to the game
 const shareGame = () => shareOut(t('share.invite'), t('share.linkCopied'));

@@ -10,11 +10,14 @@
   "scripts": {
     "dev": "node scripts/build-pages.js && node server.js",
     "dev:https": "node scripts/build-pages.js && node server.js --https",
-    "check": "node --check server.js && node --check scripts/build-pages.js && node --check public/sound.js && node --check public/i18n.js && node --check public/sw.js && node --check scripts/check-modules.js && node scripts/check-modules.js && node scripts/check-locales.js && node scripts/build-pages.js --check",
+    "check": "node --check server.js && node --check api/dare.js && node --check api/card.js && node --check api/_card/texts.js && node --check scripts/build-pages.js && node --check public/sound.js && node --check public/i18n.js && node --check public/sw.js && node --check scripts/check-modules.js && node scripts/check-modules.js && node scripts/check-locales.js && node scripts/build-pages.js --check",
     "pages": "node scripts/build-pages.js",
     "vendor": "cp node_modules/i18next/dist/umd/i18next.min.js public/vendor/ && cp node_modules/i18next/LICENSE public/vendor/i18next.LICENSE.txt"
   },
   "devDependencies": {
     "i18next": "^27.2.17"
+  },
+  "dependencies": {
+    "@vercel/og": "^1.4.0"
   }
 }

@@ -9,13 +9,15 @@ export const DARE = 'draci';   // the address's key for the score
 const sub = document.querySelector('#menu .sub');
 
 // After the saved game loads: a score in the address becomes the challenge (a newer link replaces an
-// older one), and it leaves the address, so a reload after beating it doesn't bring it back.
+// older one), and it leaves the address, so a reload after beating it doesn't bring it back; so does
+// &play, which the link preview's page adds when it sends a browser on (api/dare.js).
 export function takeDare() {
   try {
     const u = new URL(location.href), v = u.searchParams.get(DARE);
     if (v === null) return;
     if (/^\d{1,4}$/.test(v) && +v > 0) { save.dare = +v; store(); }
     u.searchParams.delete(DARE);
+    u.searchParams.delete('play');
     history.replaceState(history.state, '', u);
   } catch (e) { /* ignore */ }
 }

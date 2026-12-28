@@ -19,7 +19,7 @@ The joke comes from an Orthodox custom: in Romania, Moldova and the Balkans, the
 - Little devils around the basil that go up in smoke under the holy water, a golden-leaf miracle that doubles grace for a few seconds, and a devil who taunts you when you stop shaking, or when you leave the menu alone.
 - Jokes everywhere: a menu loading bar stuck at 99%, a secret in the logo (tap it seven times), a crying devil you can poke on the results screen, a line about your score, a RECORD stamp when you beat your best, a church lady who tells you to go easy when you shake too hard, and menu jokes on holidays (Christmas, Easter, Epiphany, Friday the 13th...).
 - The "sponsors" on the pause screen are made-up joke brands, not ads. The game has no real ads.
-- A share button that sends friends a link in your language, with your score as a challenge: they see "A friend cast out 15 devils. How many can you?" until they beat it.
+- A share button that sends friends a link in your language, with your score as a challenge: the link's preview shows a card with the score, and they see "A friend cast out 15 devils. How many can you?" until they beat it.
 - It installs on the phone's home screen like an app (a PWA) and then plays offline.
 
 ## Languages

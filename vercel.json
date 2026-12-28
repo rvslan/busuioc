@@ -3,6 +3,11 @@
   "framework": null,
   "buildCommand": "npm run pages && npm run check",
   "outputDirectory": "public",
+  "functions": {
+    "api/*.js": {
+      "includeFiles": "{public/locales/*.json,api/_card/*}"
+    }
+  },
   "routes": [
     {
       "src": "/sounds/(.*)",
@@ -17,6 +22,27 @@
         "Cache-Control": "public, max-age=31536000, immutable"
       },
       "continue": true
+    },
+    {
+      "src": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "draci"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(facebookexternalhit|Facebot|meta-externalagent|WhatsApp|TelegramBot|Twitterbot|Slackbot|Discordbot|LinkedInBot|Viber|SkypeUriPreview|vkShare|Pinterestbot|redditbot|Mastodon|Bluesky|Embedly|Iframely|Snap URL Preview|kakaotalk-scrap).*"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "play"
+        }
+      ],
+      "dest": "/api/dare"
     },
     {
       "src": "/",
