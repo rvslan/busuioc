@@ -450,7 +450,7 @@ img { max-width: 100%; display: block; }
 }
 @keyframes pwa-in { from { opacity: 0; transform: translateY(40px); } }
 /* in the about sheet, while the game can be installed */
-.pwa-link { display: block; margin: 16px 0 2px; padding: 8px 16px; border: 1.5px solid #6e5c2f; border-radius: 99px; background: none; color: var(--gold); font-weight: 800; font-size: 15px; }
+.pwa-link { display: block; margin: 16px auto 2px; padding: 8px 16px; border: 1.5px solid #6e5c2f; border-radius: 99px; background: none; color: var(--gold); font-weight: 800; font-size: 15px; }
 
 /* a church lady's line from off screen (class "l": from the left): in the logo's easter egg (egg.js),
    and when you shake or tap too hard (round.js). Then the egg's slipper and the stars where it lands. */
